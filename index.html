@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sinky Sub</title>
-<meta name="description" content="Fifty-one submarines to collect, earned by how deep you get, and five slots to draw your own. A one-life diving game for iPhone.">
+<meta name="description" content="Fifty-one submarines to collect, earned by how deep you get, and five slots to draw your own. A one-life diving game for iPhone and iPad.">
 <meta property="og:title" content="Sinky Sub">
-<meta property="og:description" content="Fifty-one submarines to collect, earned by how deep you get, and five slots to draw your own. A one-life diving game for iPhone.">
+<meta property="og:description" content="Fifty-one submarines to collect, earned by how deep you get, and five slots to draw your own. A one-life diving game for iPhone and iPad.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sinkysub.com/">
 <meta property="og:image" content="https://sinkysub.com/shot-title.png">
@@ -103,11 +103,12 @@ main{background:var(--deep)}
 }
 .row.flip{flex-direction:row-reverse}
 .row figure{margin:0; flex:0 0 auto}
-.row figure img{
+.row figure img,.row figure video{
   width:clamp(170px,30vw,264px); height:auto; display:block;
   border-radius:14px; border:3px solid rgba(8,47,61,.7);
   box-shadow:0 20px 44px -16px rgba(2,14,19,.85);
 }
+.row figure video{width:clamp(200px,34vw,300px); background:var(--night)}
 .copy{flex:1 1 auto; min-width:0}
 .copy h2{
   font-family:Silkscreen,monospace; font-weight:700; margin:0 0 14px;
@@ -184,7 +185,7 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
 
     <div class="cta">
       <a class="badge" href="https://apps.apple.com/app/id6800868309">Download on the App&nbsp;Store</a>
-      <small>iPhone · iOS 16+</small>
+      <small>iPhone &amp; iPad · iOS 16+</small>
     </div>
 
     <div class="shots">
@@ -200,6 +201,27 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
 
   <section class="band">
     <div class="row">
+      <figure>
+        <video id="dive" poster="preview-poster.png" width="886" height="1920"
+               data-src="preview.mp4" muted loop playsinline preload="none"
+               aria-label="Twenty-seven seconds of one dive, from the coral at the surface down to the dark past 800 metres."></video>
+      </figure>
+      <div class="copy">
+        <h2>Watch one go down</h2>
+        <p>Twenty-seven seconds, and five kinds of water. Coral off the
+        surface, <strong>kelp</strong> at 200 M, a moored
+        <strong>minefield</strong> at 400, a <strong>kraken's arms</strong> at
+        600, and past 800 a dark the boat's own lamp has to find a way
+        through.</p>
+        <p>Every piece of it is cut from one continuous descent rather than
+        five separate takes, so what you are watching is a single submarine
+        going the whole way down.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="row flip">
       <figure>
         <img src="shot-hangar.png" alt="The Hangar: twelve submarine hulls on a shelf, the yellow one badged as equipped." width="440" height="956" loading="lazy">
       </figure>
@@ -219,7 +241,7 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
   </section>
 
   <section class="band">
-    <div class="row flip">
+    <div class="row">
       <figure>
         <img src="shot-designer.png" alt="The sub designer: a hand-drawn cyan submarine on a pixel grid, above three rows of colour swatches and the brush, fill, undo, save and cancel tools." width="440" height="956" loading="lazy">
       </figure>
@@ -235,6 +257,43 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
         against.</p>
         <p>Save it and you are diving it. Your designs follow you to your
         other devices. The first slot comes with the game.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="row">
+      <figure>
+        <img src="shot-world.png" alt="The world board: DEEPER THAN 77 per cent, rank 284 of 1240, over the seven deepest dives and the names that made them." width="440" height="956" loading="lazy">
+      </figure>
+      <div class="copy">
+        <h2>See where you stand</h2>
+        <p>The board does not open with ten names you will never catch. It
+        opens with <strong>how deep you are compared to everyone who
+        plays</strong>, because that is the question you were asking.</p>
+        <p>Two boards: all time, and one that starts again every week, so
+        there is always something reachable. Signing in is up to you and the
+        game never waits for it. You can share the board, your last dive or
+        your record, as a picture of the real screen rather than a line of
+        text.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="row flip">
+      <figure>
+        <img src="shot-ipad.png" alt="Sinky Sub on a 13 inch iPad: the game drawn down the middle of the screen at the same shape as on a phone, with a margin of deep water either side." width="1032" height="1376" loading="lazy">
+      </figure>
+      <div class="copy">
+        <h2>The same dive on every screen</h2>
+        <p>The game is drawn on one fixed canvas, scaled to fit whatever
+        screen it is on and centred. A 13&nbsp;inch iPad and the smallest
+        iPhone are handed <strong>the same water, the same gaps and the same
+        warning</strong> before a column arrives.</p>
+        <p>Whatever the screen has left over is a margin, not more room to
+        fly in. Nothing is easier for owning a bigger device, and the small
+        phones are no longer quietly the hardest.</p>
       </div>
     </div>
   </section>
@@ -320,5 +379,28 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
   <p>Sinky Sub and the Sinky Sub logo are trademarks of James Bergeron.</p>
 </footer>
 
+<script>
+// The dive loop weighs more than the rest of the page together, so it is not
+// fetched until it is about to be looked at, and not at all for a reader who
+// has asked the system for less movement: they get the poster frame and a
+// play button instead.
+(function () {
+  var video = document.getElementById('dive');
+  if (!video) return;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still) { video.controls = true; video.preload = 'metadata'; }
+  var start = function () {
+    video.src = video.dataset.src;
+    if (!still) video.play().catch(function () { video.controls = true; });
+  };
+  if (!('IntersectionObserver' in window)) { start(); return; }
+  var watch = new IntersectionObserver(function (entries) {
+    if (!entries[0].isIntersecting) return;
+    watch.disconnect();
+    start();
+  }, { rootMargin: '200px' });
+  watch.observe(video);
+})();
+</script>
 </body>
 </html>
