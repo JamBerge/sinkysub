@@ -165,7 +165,7 @@ main{background:var(--deep)}
 /* ---------- the game's own sprites, at whole multiples ---------- */
 /* One art pixel to `--s` CSS pixels, never anything in between, so every
    pixel stays a hard square at every size the page draws them at. */
-.hull,.medal{display:block; background-repeat:no-repeat; image-rendering:pixelated}
+.hull,.medal,.coin{display:block; background-repeat:no-repeat; image-rendering:pixelated}
 .hull{
   width:calc(51px*var(--s)); height:calc(36px*var(--s));
   background-image:url(hulls.png);
@@ -178,6 +178,25 @@ main{background:var(--deep)}
   background-size:calc(396px*var(--s)) calc(33px*var(--s));
   background-position:calc(-33px*var(--s)*var(--i,0)) 0;
 }
+
+.coin{
+  width:calc(21px*var(--s)); height:calc(21px*var(--s));
+  background-image:url(coin.png); background-size:100% 100%;
+}
+
+/* ---------- the ATLAS coin, under the lap it pays for ---------- */
+.lap-coin{
+  display:flex; align-items:center; justify-content:center;
+  gap:clamp(16px,3vw,28px); max-width:640px; margin:38px auto 0;
+}
+.lap-coin .coin{--s:4; flex:0 0 auto}
+.lap-coin h3{
+  font-family:Silkscreen,monospace; font-weight:700; margin:0 0 8px;
+  font-size:1rem; color:#FFE27A; letter-spacing:.02em; line-height:1.3;
+}
+.lap-coin p{margin:0; color:#BFD9E1}
+.lap-coin strong{color:#EAF7FA}
+@media (max-width:520px){.lap-coin{flex-direction:column; text-align:center}}
 
 /* ---------- the twelve anchors ---------- */
 .anchors{
@@ -221,9 +240,10 @@ main{background:var(--deep)}
 }
 .stage .cost{
   display:flex; align-items:center; justify-content:center; gap:8px;
-  min-height:40px; margin:8px 0 2px; color:#EAF7FA; font-weight:800; font-size:.98rem;
+  min-height:42px; margin:8px 0 2px; color:#EAF7FA; font-weight:800; font-size:.98rem;
 }
 .stage .cost .medal{--s:1}
+.stage .cost .coin{--s:2}
 .stage .where{margin:0; color:#0A3644; font-weight:800; font-size:.86rem}
 .stage nav{display:flex; align-items:center; justify-content:space-between; margin-top:16px}
 .stage nav span{font-family:Silkscreen,monospace; font-size:.7rem; color:#EAF7FA}
@@ -313,7 +333,7 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
   <section class="band">
     <div class="row">
       <figure>
-        <video id="dive" poster="preview-poster.png" width="886" height="1920"
+        <video id="dive" poster="preview-poster.jpg" width="886" height="1920"
                data-src="preview.mp4" muted loop playsinline preload="none"
                aria-label="Twenty-seven seconds of one dive, from the coral at the surface to the molten vents past 2100 metres."></video>
       </figure>
@@ -483,9 +503,9 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
     <div class="bands">
       <div class="copy bands-head">
         <h2>Twelve waters, and they loop</h2>
-        <p>Each band is a little tighter and a little quicker than the one
-        above it, and every dive meets the same water at the same distance,
-        so nobody's run is luckier than anybody else's.</p>
+        <p>On the first lap the gaps close up and the water picks up speed
+        on the way down, and every dive meets the same water at the same
+        distance, so nobody's run is luckier than anybody else's.</p>
         <p>At 2500 M the route comes back to the reef and goes round again,
         so it never runs out of water, and a full lap pays you an ATLAS
         coin.</p>
@@ -532,7 +552,7 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
           <h3>The Rigs</h3><p>1850 M</p>
         </li>
         <li>
-          <img src="shot-core.png" alt="The core: black rock with molten seams running down it, sparks blowing up from the vents." width="440" height="956" loading="lazy">
+          <img src="shot-core.png" alt="The core: dark basalt columns split by glowing molten seams, under a roof of cracked rock, with chimneys standing in the gloom behind." width="440" height="956" loading="lazy">
           <h3>The Core</h3><p>2050 M</p>
         </li>
         <li>
@@ -540,6 +560,17 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
           <h3>The Glaciers</h3><p>2300 M</p>
         </li>
       </ol>
+      <div class="lap-coin">
+        <i class="coin" role="img" aria-label="The ATLAS coin: the earth, with its sea and land, in a gold rim."></i>
+        <div>
+          <h3>The ATLAS coin</h3>
+          <p>Every 2500 M of a dive pays one, the moment the lap is done, and
+          it is yours even if the dive ends a metre later. It is the earth in
+          a gold rim, because a lap of the route is a turn of the world.
+          <strong>Five buy the ATLAS hull</strong>, and the DIVES card keeps
+          count.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -574,9 +605,9 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
       </div>
       <div class="fact">
         <h3>Kind, then harder</h3>
-        <p>The first lap is a notch kinder than the game has ever been. The
-        second is the game exactly as it shipped, and every lap from 5000 M
-        on is a notch tighter than the one before.</p>
+        <p>The first lap is wider than the game has ever been, and never
+        faster. The second is exactly the water 1.1 shipped with, and every
+        lap from 5000 M on is a notch tighter than the one before.</p>
       </div>
       <div class="fact">
         <h3>Comes with you</h3>
@@ -650,6 +681,11 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
       medal.className = 'medal';
       medal.style.setProperty('--i', h.medal);
       cost.appendChild(medal);
+    } else if (groups[h.band].name === 'Atlas') {
+      var coin = document.createElement('i');
+      coin.className = 'coin';
+      coin.setAttribute('aria-hidden', 'true');
+      cost.appendChild(coin);
     }
     cost.appendChild(document.createTextNode(h.cost));
     where.textContent = place(h.band);
