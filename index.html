@@ -232,7 +232,21 @@ main{background:var(--deep)}
     linear-gradient(98deg,transparent 58%,rgba(255,255,255,.1) 61%,transparent 66%);
 }
 .stage > *{position:relative}
-.stage .hull{--s:5; margin:6px auto 22px}
+/* The hull's berth on the stage. Its font size is one art pixel, so the bob
+   and the bubbles are written in em and never need to know the scale. */
+.berth{
+  --s:5; position:relative; font-size:calc(1px*var(--s));
+  width:calc(51px*var(--s)); height:calc(36px*var(--s)); margin:6px auto 22px;
+}
+.berth .hull{position:relative; z-index:1; animation:bob .55s ease-in-out infinite alternate paused}
+.berth.afloat .hull{animation-play-state:running}
+/* What the game's Hangar does: up two and a half pixels and back. */
+@keyframes bob{to{transform:translateY(-2.5em)}}
+.bubble{
+  position:absolute; left:0; top:0; width:7em; height:7em; pointer-events:none;
+  background:url(bubbles.png) no-repeat; background-size:14em 7em;
+  background-position:calc(-7em*var(--b,0)) 0; image-rendering:pixelated;
+}
 .stage h3{
   font-family:Silkscreen,monospace; font-weight:700; margin:0;
   font-size:1.18rem; color:#FFE27A; letter-spacing:.03em; line-height:1.2;
@@ -281,7 +295,7 @@ main{background:var(--deep)}
 .slot small{display:block; margin-top:3px; color:#8FB3BD; font-size:.7rem; font-weight:700; line-height:1.25}
 @media (max-width:760px){
   .hangar{grid-template-columns:1fr}
-  .stage .hull{--s:4}
+  .berth{--s:4}
   .shelf{max-height:470px}
 }
 
@@ -321,7 +335,7 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
 
     <div class="shots">
       <img src="shot-title.png" alt="The Sinky Sub title screen: the yellow submarine bobbing under the logo in sunlit water, over a reef, with the DIVE button below." width="440" height="956" loading="eager">
-      <img src="shot-kelp.png" alt="Diving at 332 metres, the yellow submarine heading for the gap between two kelp stalks under a mossy rock roof." width="440" height="956" loading="eager">
+      <img src="shot-kelp.png" alt="Diving at 341 metres, the yellow submarine among kelp stalks under a mossy rock roof." width="440" height="956" loading="eager">
       <img src="shot-hangar.png" alt="The Hangar: the yellow submarine on the stand in a steel bay, over a shelf of twenty hulls." width="440" height="956" loading="eager">
     </div>
   </div>
@@ -335,18 +349,20 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
       <figure>
         <video id="dive" poster="preview-poster.jpg" width="886" height="1920"
                data-src="preview.mp4" muted loop playsinline preload="none"
-               aria-label="Twenty-seven seconds of one dive, from the coral at the surface to the molten vents past 2100 metres."></video>
+               aria-label="Twenty-nine seconds of one dive, a moment in each of the twelve waters, from the coral near the surface to the glaciers past 2300 metres."></video>
       </figure>
       <div class="copy">
         <h2>Watch one go down</h2>
-        <p>Twenty-seven seconds, and five of the twelve waters: coral off the
-        surface, a moored <strong>minefield</strong> at 400 M,
-        <strong>mangrove roots</strong> at 1300, a <strong>drowned
-        city</strong> at 1700, and the <strong>volcanic core</strong> past
-        2100, lit by its own molten rock.</p>
+        <p>Twenty-nine seconds, and all twelve waters in the order you meet
+        them: coral off the surface, the kelp, a moored
+        <strong>minefield</strong>, the kraken's arms, a
+        <strong>grotto</strong> lit by your lamp and whatever glows in it,
+        the sargasso, <strong>mangrove roots</strong>, a shipwreck, a <strong>drowned
+        city</strong>, the rigs, the <strong>volcanic core</strong> in
+        eruption, and the <strong>glaciers</strong> past 2300 M.</p>
         <p>Every piece of it is cut from one continuous descent rather than
-        five separate takes, so what you are watching is a single submarine
-        going the whole way down.</p>
+        twelve separate takes, so what you are watching is a single submarine
+        going the whole way round.</p>
       </div>
     </div>
   </section>
@@ -387,7 +403,9 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
     </div>
     <div class="hangar">
       <div class="stage" aria-live="polite">
-        <div class="hull" id="stage-hull" role="img" aria-label="YELLOW"></div>
+        <div class="berth" id="stage-berth">
+          <div class="hull" id="stage-hull" role="img" aria-label="YELLOW"></div>
+        </div>
         <h3 id="stage-name">YELLOW</h3>
         <p class="cost" id="stage-cost">Yours from the start</p>
         <p class="where" id="stage-where">The Reef</p>
@@ -530,15 +548,15 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
           <h3>The Minefield</h3><p>400 M</p>
         </li>
         <li>
-          <img src="shot-kraken.png" alt="The kraken: purple suckered arms reaching down from the roof and up from the seabed, in dark water." width="440" height="956" loading="lazy">
+          <img src="shot-kraken.png" alt="The kraken: purple suckered arms reaching down from the roof and up from the seabed, in deep blue water, with fish and jellyfish drifting by and a nautilus on the seabed." width="440" height="956" loading="lazy">
           <h3>The Kraken</h3><p>600 M</p>
         </li>
         <li>
-          <img src="shot-grotto.png" alt="The grotto: stone spires from the roof and the floor, almost black, lit only by the submarine's own lamp." width="440" height="956" loading="lazy">
+          <img src="shot-grotto.png" alt="The grotto: stone spires from the roof and the floor in almost black water, their tips and the rock behind them traced in glowing plankton, a glowing jellyfish by the submarine, and its own lamp lighting the way." width="440" height="956" loading="lazy">
           <h3>The Grotto</h3><p>800 M</p>
         </li>
         <li>
-          <img src="shot-sargasso.png" alt="The sargasso: strands of golden weed hanging in murky green water, a jellyfish drifting by." width="440" height="956" loading="lazy">
+          <img src="shot-sargasso.png" alt="The sargasso: strands of golden weed hanging from a weed roof and rising from the silt, in murky green water, with jellyfish drifting beside the submarine." width="440" height="956" loading="lazy">
           <h3>The Sargasso</h3><p>1050 M</p>
         </li>
         <li>
@@ -558,7 +576,7 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
           <h3>The Rigs</h3><p>1850 M</p>
         </li>
         <li>
-          <img src="shot-core.png" alt="The core: dark basalt columns split by glowing molten seams, under a roof of cracked rock, and behind them a volcano laced with magma, throwing up a fountain of magma, with skeleton fish swimming past." width="440" height="956" loading="lazy">
+          <img src="shot-core.png" alt="The core: a dark basalt column split by a glowing molten seam, rising from the floor under a roof of cracked rock, and behind it a volcano laced with magma, throwing up a fountain of magma, with skeleton fish swimming past." width="440" height="956" loading="lazy">
           <h3>The Core</h3><p>2050 M</p>
         </li>
         <li>
@@ -771,17 +789,47 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
   });
   choose(-1);
 
-  // The screw turns the way it does in the game, one, two, three, two, and
-  // only while the stage can be seen.
-  if (still) return;
-  var frames = [0, 1, 2, 1], frame = 0, timer = null;
+  // The screw turns the way it does in the game, one, two, three, two, the
+  // hull bobs on the stand the way the game's Hangar bobs it, and every
+  // second or so the screw kicks out three bubbles, as the help card's does.
+  // All of it only while the stage can be seen, and whatever the system's
+  // motion setting: the hull stays where it is, and with Reduce Motion on an
+  // iPhone the stage was a still picture of a boat that is never still.
+  var berth = document.getElementById('stage-berth');
+  var frames = [0, 1, 2, 1], frame = 0, ticks = 0, timer = null;
+  function puff() {
+    if (!berth.animate) return;
+    // Where the bob has the hull now, in art pixels, so the bubbles leave
+    // the screw rather than the place it rests.
+    var lift = new DOMMatrixReadOnly(getComputedStyle(hull).transform).m42 /
+      parseFloat(getComputedStyle(berth).fontSize);
+    for (var n = 0; n < 3; n++) {
+      var bubble = document.createElement('i');
+      bubble.className = 'bubble';
+      bubble.setAttribute('aria-hidden', 'true');
+      bubble.style.setProperty('--b', Math.random() < 0.5 ? 0 : 1);
+      // Thirteen pixels behind the middle of the hull, at the screw, and
+      // the cell is seven across, so three and a half back from that.
+      bubble.style.left = (25.5 - 13 - 3.5 + Math.random() * 4 - 2) + 'em';
+      bubble.style.top = (18 - 3.5 + lift + Math.random() * 6 - 3) + 'em';
+      berth.appendChild(bubble);
+      bubble.animate([
+        { transform: 'translate(0, 0)', opacity: 0.9 },
+        { transform: 'translate(-9em, ' + -(9 + Math.random() * 6) + 'em)', opacity: 0 },
+      ], { duration: 500 + Math.random() * 350, easing: 'ease-out', fill: 'forwards' })
+        .onfinish = (function (gone) { return function () { gone.remove(); }; })(bubble);
+    }
+  }
   function turn() {
     frame = (frame + 1) % frames.length;
     hull.style.setProperty('--f', frames[frame]);
+    ticks = (ticks + 1) % 10;
+    if (ticks === 0) puff();
   }
   function run(on) {
     if (on && !timer) timer = setInterval(turn, 110);
     if (!on && timer) { clearInterval(timer); timer = null; }
+    berth.classList.toggle('afloat', on);
   }
   if (!('IntersectionObserver' in window)) { run(true); return; }
   new IntersectionObserver(function (entries) { run(entries[0].isIntersecting); })
