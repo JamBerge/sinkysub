@@ -239,6 +239,14 @@ main{background:var(--deep)}
   width:calc(51px*var(--s)); height:calc(36px*var(--s)); margin:6px auto 22px;
 }
 .berth .hull{position:relative; z-index:1; animation:bob .55s ease-in-out infinite alternate paused}
+/* A moving hull's paint, laid over its still and stepped through its loop.
+   The sheet's size comes from hulls.js, which knows how many steps the
+   longest loop has. */
+.paint{
+  position:absolute; inset:0; background:url(loops.png) no-repeat; image-rendering:pixelated;
+  background-size:calc(1px*var(--lw)*var(--s)) calc(1px*var(--lh)*var(--s));
+  background-position:calc(-51px*var(--s)*var(--k,0)) calc(-36px*var(--s)*var(--loop,0));
+}
 .berth.afloat .hull{animation-play-state:running}
 /* What the game's Hangar does: up two and a half pixels and back. */
 @keyframes bob{to{transform:translateY(-2.5em)}}
@@ -404,7 +412,7 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
     <div class="hangar">
       <div class="stage" aria-live="polite">
         <div class="berth" id="stage-berth">
-          <div class="hull" id="stage-hull" role="img" aria-label="YELLOW"></div>
+          <div class="hull" id="stage-hull" role="img" aria-label="YELLOW"><i class="paint" id="stage-paint" hidden></i></div>
         </div>
         <h3 id="stage-name">YELLOW</h3>
         <p class="cost" id="stage-cost">Yours from the start</p>
@@ -678,10 +686,16 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
   var cost = document.getElementById('stage-cost');
   var where = document.getElementById('stage-where');
   var count = document.getElementById('stage-count');
+  var paint = document.getElementById('stage-paint');
   var chips = document.getElementById('chips');
   var narrow = window.matchMedia('(max-width: 760px)');
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var filter = -1, current = 0, slots = [];
+  // The loop of the hull on the stage, if its paint has one, the step it is
+  // on and the wait for the next.
+  var loop = null, at = 0, beat = null;
+  paint.style.setProperty('--lw', data.loops.width);
+  paint.style.setProperty('--lh', data.loops.height);
 
   function place(group) {
     var g = groups[group];
@@ -701,6 +715,15 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
     var h = hulls[i];
     hull.style.setProperty('--row', i);
     hull.setAttribute('aria-label', h.name);
+    clearTimeout(beat);
+    beat = null;
+    loop = h.loop ? h.loop.steps : null;
+    at = 0;
+    paint.hidden = !loop;
+    if (loop) {
+      paint.style.setProperty('--loop', h.loop.row);
+      play();
+    }
     name.textContent = h.name;
     cost.textContent = '';
     if (h.medal !== null) {
@@ -721,6 +744,17 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
     for (var s = 0; s < slots.length; s++) {
       slots[s].setAttribute('aria-current', s === i ? 'true' : 'false');
     }
+  }
+  // A hull whose paint plays a loop of its own in the game plays it here, at
+  // the game's pace, step by step, each held as long as the game holds it.
+  // Only while the stage turns: out of sight it holds the step it is on.
+  function play() {
+    paint.style.setProperty('--k', loop[at][0]);
+    if (!timer) return;
+    beat = setTimeout(function () {
+      at = (at + 1) % loop.length;
+      play();
+    }, loop[at][1]);
   }
   function step(by) {
     var list = shown();
@@ -792,8 +826,9 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
   choose(-1);
 
   // The screw turns the way it does in the game, one, two, three, two, the
-  // hull bobs on the stand the way the game's Hangar bobs it, and every
-  // second or so the screw kicks out three bubbles, as the help card's does.
+  // hull bobs on the stand the way the game's Hangar bobs it, a moving
+  // hull's paint plays its loop, and every second or so the screw kicks out
+  // three bubbles, as the help card's does.
   // All of it only while the stage can be seen, and whatever the system's
   // motion setting: the hull stays where it is, and with Reduce Motion on an
   // iPhone the stage was a still picture of a boat that is never still.
@@ -829,8 +864,16 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
     if (ticks === 0) puff();
   }
   function run(on) {
-    if (on && !timer) timer = setInterval(turn, 110);
-    if (!on && timer) { clearInterval(timer); timer = null; }
+    if (on && !timer) {
+      timer = setInterval(turn, 110);
+      if (loop) play();
+    }
+    if (!on && timer) {
+      clearInterval(timer);
+      timer = null;
+      clearTimeout(beat);
+      beat = null;
+    }
     berth.classList.toggle('afloat', on);
   }
   if (!('IntersectionObserver' in window)) { run(true); return; }
