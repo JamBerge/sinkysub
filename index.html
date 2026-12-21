@@ -240,20 +240,22 @@ main{background:var(--deep)}
 }
 .berth .hull{position:relative; z-index:1; animation:bob .55s ease-in-out infinite alternate paused}
 /* A moving hull's paint, laid over its still and stepped through its loop.
-   The sheet's size comes from hulls.js, which knows how many steps the
-   longest loop has. */
+   Which sheet it is on, the sheet's size and the box of the hull that the
+   sheet's steps are pictures of come from hulls.js, all in the hull's cells. */
 .paint{
-  position:absolute; inset:0; background:url(loops.png) no-repeat; image-rendering:pixelated;
+  position:absolute; left:calc(1px*var(--bx)*var(--s)); top:calc(1px*var(--by)*var(--s));
+  width:calc(1px*var(--bw)*var(--s)); height:calc(1px*var(--bh)*var(--s));
+  background-repeat:no-repeat; image-rendering:pixelated;
   background-size:calc(1px*var(--lw)*var(--s)) calc(1px*var(--lh)*var(--s));
-  background-position:calc(-51px*var(--s)*var(--k,0)) calc(-36px*var(--s)*var(--loop,0));
+  background-position:calc(-1px*var(--bw)*var(--s)*var(--k,0)) calc(-1px*var(--bh)*var(--s)*var(--loop,0));
 }
 .berth.afloat .hull{animation-play-state:running}
 /* What the game's Hangar does: up two and a half pixels and back. */
 @keyframes bob{to{transform:translateY(-2.5em)}}
 .bubble{
-  position:absolute; left:0; top:0; width:7em; height:7em; pointer-events:none;
-  background:url(bubbles.png) no-repeat; background-size:14em 7em;
-  background-position:calc(-7em*var(--b,0)) 0; image-rendering:pixelated;
+  position:absolute; left:0; top:0; width:7.5em; height:7.5em; pointer-events:none;
+  background:url(bubbles.png) no-repeat; background-size:15em 7.5em;
+  background-position:calc(-7.5em*var(--b,0)) 0;
 }
 .stage h3{
   font-family:Silkscreen,monospace; font-weight:700; margin:0;
@@ -343,7 +345,7 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
 
     <div class="shots">
       <img src="shot-title.png" alt="The Sinky Sub title screen: the yellow submarine bobbing under the logo in sunlit water, over a reef, with the DIVE button below." width="440" height="956" loading="eager">
-      <img src="shot-kelp.png" alt="Diving at 341 metres, the yellow submarine among kelp stalks under a mossy rock roof." width="440" height="956" loading="eager">
+      <img src="shot-kelp.png" alt="Diving at 352 metres, the yellow submarine among kelp stalks under a mossy rock roof." width="440" height="956" loading="eager">
       <img src="shot-hangar.png" alt="The Hangar: the yellow submarine on the stand in a steel bay, over a shelf of twenty hulls." width="440" height="956" loading="eager">
     </div>
   </div>
@@ -435,7 +437,7 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
   <section class="band">
     <div class="row">
       <figure>
-        <img src="shot-dives.png" alt="The DIVES card: furthest dive 2140 metres, then the anchors one band at a time, 23 REEF, 17 KELP, 11 MINEFIELD, 8 KRAKEN, 5 GROTTO and 4 SARGASSO in view, over the ATLAS coin count." width="440" height="956" loading="lazy">
+        <img src="shot-dives.png" alt="The DIVES card: furthest dive 2140 metres, then the anchors one band at a time, 23 REEF, 17 KELP, 11 MINEFIELD, 8 KRAKEN and 5 GROTTO in view, over the ATLAS coin count." width="440" height="956" loading="lazy">
       </figure>
       <div class="copy">
         <h2>An anchor for every band</h2>
@@ -559,7 +561,7 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
           <h3>The Minefield</h3><p>400 M</p>
         </li>
         <li>
-          <img src="shot-kraken.png" alt="The kraken: purple suckered arms reaching down from the roof and up from the seabed, in deep blue water, with fish and jellyfish drifting by and a nautilus on the seabed." width="440" height="956" loading="lazy">
+          <img src="shot-kraken.png" alt="The kraken: purple suckered arms reaching down from the roof and up from the seabed, in deep blue water, with fish and a jellyfish drifting by and a sunken ship behind." width="440" height="956" loading="lazy">
           <h3>The Kraken</h3><p>600 M</p>
         </li>
         <li>
@@ -567,7 +569,7 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
           <h3>The Grotto</h3><p>800 M</p>
         </li>
         <li>
-          <img src="shot-sargasso.png" alt="The sargasso: strands of golden weed hanging from a weed roof and rising from the silt, in murky green water, with jellyfish drifting beside the submarine." width="440" height="956" loading="lazy">
+          <img src="shot-sargasso.png" alt="The sargasso: strands of golden weed hanging from a weed roof and rising from the silt, in murky green water, with jellyfish drifting above the submarine." width="440" height="956" loading="lazy">
           <h3>The Sargasso</h3><p>1050 M</p>
         </li>
         <li>
@@ -696,8 +698,6 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
   // The loop of the hull on the stage, if its paint has one, the step it is
   // on and the wait for the next.
   var loop = null, at = 0, beat = null;
-  paint.style.setProperty('--lw', data.loops.width);
-  paint.style.setProperty('--lh', data.loops.height);
 
   function place(group) {
     var g = groups[group];
@@ -723,6 +723,14 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
     at = 0;
     paint.hidden = !loop;
     if (loop) {
+      var sheet = data.loops[h.loop.sheet];
+      paint.style.backgroundImage = 'url(' + sheet.file + ')';
+      paint.style.setProperty('--lw', sheet.width);
+      paint.style.setProperty('--lh', sheet.height);
+      paint.style.setProperty('--bx', sheet.box[0]);
+      paint.style.setProperty('--by', sheet.box[1]);
+      paint.style.setProperty('--bw', sheet.box[2]);
+      paint.style.setProperty('--bh', sheet.box[3]);
       paint.style.setProperty('--loop', h.loop.row);
       play();
     }
@@ -848,9 +856,9 @@ footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
       bubble.setAttribute('aria-hidden', 'true');
       bubble.style.setProperty('--b', Math.random() < 0.5 ? 0 : 1);
       // Thirteen pixels behind the middle of the hull, at the screw, and
-      // the cell is seven across, so three and a half back from that.
-      bubble.style.left = (25.5 - 13 - 3.5 + Math.random() * 4 - 2) + 'em';
-      bubble.style.top = (18 - 3.5 + lift + Math.random() * 6 - 3) + 'em';
+      // the cell is seven and a half across, so half of that back again.
+      bubble.style.left = (25.5 - 13 - 3.75 + Math.random() * 4 - 2) + 'em';
+      bubble.style.top = (18 - 3.75 + lift + Math.random() * 6 - 3) + 'em';
       berth.appendChild(bubble);
       bubble.animate([
         { transform: 'translate(0, 0)', opacity: 0.9 },
