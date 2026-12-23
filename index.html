@@ -1,918 +1,355 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="soon">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sinky Sub</title>
-<meta name="description" content="A hundred submarines to collect, earned by how far you get, and five slots to draw your own. A one-life diving game for iPhone and iPad.">
+<meta name="description" content="Take a little submarine all the way round the world under the sea, and collect new subs as you go. Free for iPhone and iPad.">
 <meta property="og:title" content="Sinky Sub">
-<meta property="og:description" content="A hundred submarines to collect, earned by how far you get, and five slots to draw your own. A one-life diving game for iPhone and iPad.">
+<meta property="og:description" content="Take a little submarine all the way round the world under the sea, and collect new subs as you go. Free for iPhone and iPad.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sinkysub.com/">
-<meta property="og:image" content="https://sinkysub.com/shot-title.png">
-<meta name="theme-color" content="#082F3D">
+<meta property="og:image" content="https://sinkysub.com/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#12A7C8">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap">
-<style>
-:root{
-  --deep:#082F3D; --sea:#12667E; --reef:#2E96AC;
-  --sand:#F2DFA8; --shallow:#4FB6C6;
-  --ink:#0A2530; --paper:#FFFFFF;
-  --night:#06202A;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
-body{
-  margin:0; color:var(--ink); background:var(--deep);
-  font-family:Nunito,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased;
-}
-img{max-width:100%}
-
-/* ---------- hero: the water column ---------- */
-.hero{
-  position:relative; overflow:hidden; text-align:center; padding:76px 20px 0;
-  background:linear-gradient(180deg,#5CC2D0 0%,var(--reef) 28%,var(--sea) 66%,var(--deep) 100%);
-}
-/* light shafts, the way the game draws them */
-.hero::before{
-  content:""; position:absolute; inset:0; pointer-events:none;
-  background:
-    linear-gradient(103deg,transparent 18%,rgba(255,255,255,.16) 20%,transparent 24%),
-    linear-gradient(97deg,transparent 44%,rgba(255,255,255,.12) 46%,transparent 51%),
-    linear-gradient(107deg,transparent 68%,rgba(255,255,255,.14) 70%,transparent 75%);
-}
-.hero-inner{position:relative; max-width:1000px; margin:0 auto}
-
-h1{
-  font-family:Silkscreen,"Courier New",monospace; font-weight:700;
-  /* Silkscreen is wide and the name must not break, so the floor here keeps
-     nine characters inside a 320px phone. */
-  font-size:clamp(1.55rem,10.5vw,5.6rem); line-height:.98; margin:0;
-  color:#EAF7FA; letter-spacing:.02em;
-  text-shadow:0 5px 0 #0C4152, 0 9px 0 rgba(8,47,61,.35);
-}
-.tag{
-  margin:22px auto 0; max-width:30ch; color:var(--paper); font-weight:800;
-  font-size:clamp(1.1rem,3vw,1.45rem); line-height:1.4;
-  text-shadow:0 2px 6px rgba(6,32,42,.4);
-}
-.sub{
-  margin:10px auto 0; max-width:34ch; color:#0A3644; font-weight:700;
-  font-size:clamp(.98rem,2.3vw,1.1rem);
-}
-
-.cta{margin:34px 0 0; display:flex; flex-direction:column; align-items:center; gap:11px}
-.badge{
-  display:inline-flex; align-items:center; justify-content:center;
-  background:var(--ink); color:var(--paper); text-decoration:none;
-  padding:14px 30px; border-radius:12px; font-weight:700; font-size:1.02rem;
-  box-shadow:0 4px 0 rgba(4,22,29,.45);
-  transition:transform .12s ease, box-shadow .12s ease;
-}
-.badge:hover,.badge:focus-visible{transform:translateY(-2px); box-shadow:0 6px 0 rgba(4,22,29,.45)}
-.badge:focus-visible{outline:3px solid var(--sand); outline-offset:3px}
-.cta small{
-  font-family:Silkscreen,monospace; font-size:11px; letter-spacing:.13em;
-  text-transform:uppercase; color:#08313F;
-}
-
-/* ---------- the screens ---------- */
-.shots{
-  display:flex; justify-content:center; align-items:flex-end;
-  gap:clamp(7px,2.4vw,30px); margin:54px auto 0; max-width:880px; padding:0 8px;
-}
-/* Sized so all three still fit side by side on a 320px phone: three at the
-   92px floor plus two gaps clears the viewport with room to spare. */
-.shots img{
-  width:clamp(92px,28vw,250px); height:auto; display:block;
-  border-radius:clamp(8px,1.6vw,16px); border:3px solid rgba(8,47,61,.55);
-  box-shadow:0 18px 40px -14px rgba(3,20,27,.75);
-}
-.shots img:nth-child(2){margin-bottom:clamp(10px,3.5vw,38px)}
-.floor{height:96px; background:linear-gradient(180deg,transparent,var(--deep) 62%); margin-top:-30px}
-
-/* ---------- features ---------- */
-main{background:var(--deep)}
-.band{padding:clamp(48px,7vw,86px) 20px; border-top:1px solid rgba(255,255,255,.06)}
-.band:nth-child(even){background:var(--night)}
-.row{
-  max-width:1000px; margin:0 auto;
-  display:flex; align-items:center; gap:clamp(26px,5vw,64px);
-}
-.row.flip{flex-direction:row-reverse}
-.row figure{margin:0; flex:0 0 auto}
-.row figure img,.row figure video{
-  width:clamp(170px,30vw,264px); height:auto; display:block;
-  border-radius:14px; border:3px solid rgba(8,47,61,.7);
-  box-shadow:0 20px 44px -16px rgba(2,14,19,.85);
-}
-.row figure video{width:clamp(200px,34vw,300px); background:var(--night)}
-.copy{flex:1 1 auto; min-width:0}
-.copy h2{
-  font-family:Silkscreen,monospace; font-weight:700; margin:0 0 14px;
-  font-size:clamp(1.12rem,3.1vw,1.72rem); line-height:1.25;
-  color:var(--sand); letter-spacing:.01em;
-}
-.copy p{margin:0 0 14px; color:#BFD9E1}
-.copy p:last-child{margin-bottom:0}
-.copy strong{color:#EAF7FA}
-
-/* the twelve bands, in order, across the page */
-.bands{max-width:1000px; margin:0 auto}
-.bands-head{text-align:center; margin:0 auto 34px; max-width:56ch}
-.strip{
-  list-style:none; margin:0; padding:0 0 6px;
-  display:flex; gap:clamp(10px,1.8vw,20px); align-items:flex-start;
-  /* Twelve on a phone is a page of its own, so there they stay one row
-     and the row scrolls, rather than each one shrinking to a stamp or the
-     section running to six screens. */
-  overflow-x:auto; scroll-snap-type:x proximity;
-  -webkit-overflow-scrolling:touch;
-}
-.strip li{flex:0 0 auto; width:clamp(132px,18vw,180px); scroll-snap-align:center; text-align:center}
-/* Wide enough to lay them out instead: six and six, which is the lap in
-   two halves, the dark in the middle of the top row and the light coming
-   back along the bottom one. */
-@media (min-width:860px){
-  .strip{display:grid; grid-template-columns:repeat(6,1fr); overflow-x:visible}
-  .strip li{width:auto}
-}
-.strip img{
-  width:100%; height:auto; display:block;
-  border-radius:12px; border:3px solid rgba(8,47,61,.7);
-  box-shadow:0 16px 36px -14px rgba(2,14,19,.85);
-}
-.strip h3{
-  font-family:Silkscreen,monospace; font-weight:700; margin:14px 0 2px;
-  font-size:.82rem; color:var(--sand); letter-spacing:.01em;
-}
-.strip p{margin:0; color:#8FB3BD; font-size:.82rem; font-weight:700}
-
-/* ---------- the short facts ---------- */
-.facts{
-  max-width:1000px; margin:0 auto; padding:0;
-  display:grid; gap:clamp(18px,3vw,30px);
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-}
-.fact h3{
-  font-family:Silkscreen,monospace; font-weight:700; margin:0 0 9px;
-  font-size:.96rem; color:var(--shallow); letter-spacing:.02em; line-height:1.35;
-}
-.fact p{margin:0; color:#A8C6D0; font-size:.97rem}
-
-/* ---------- the game's own sprites, at whole multiples ---------- */
-/* One art pixel to `--s` CSS pixels, never anything in between, so every
-   pixel stays a hard square at every size the page draws them at. */
-.hull,.medal,.coin{display:block; background-repeat:no-repeat; image-rendering:pixelated}
-.hull{
-  width:calc(51px*var(--s)); height:calc(36px*var(--s));
-  background-image:url(hulls.png);
-  background-size:calc(153px*var(--s)) auto;
-  background-position:calc(-51px*var(--s)*var(--f,0)) calc(-36px*var(--s)*var(--row,0));
-}
-.medal{
-  width:calc(33px*var(--s)); height:calc(33px*var(--s));
-  background-image:url(anchors.png);
-  background-size:calc(396px*var(--s)) calc(33px*var(--s));
-  background-position:calc(-33px*var(--s)*var(--i,0)) 0;
-}
-
-.coin{
-  width:calc(35px*var(--s)); height:calc(35px*var(--s));
-  background-image:url(coin.png); background-size:100% 100%;
-}
-
-/* ---------- the ATLAS coin, under the lap it pays for ---------- */
-.lap-coin{
-  display:flex; align-items:center; justify-content:center;
-  gap:clamp(16px,3vw,28px); max-width:640px; margin:38px auto 0;
-}
-.lap-coin .coin{--s:3; flex:0 0 auto}
-.lap-coin h3{
-  font-family:Silkscreen,monospace; font-weight:700; margin:0 0 8px;
-  font-size:1rem; color:#FFE27A; letter-spacing:.02em; line-height:1.3;
-}
-.lap-coin p{margin:0; color:#BFD9E1}
-.lap-coin strong{color:#EAF7FA}
-@media (max-width:520px){.lap-coin{flex-direction:column; text-align:center}}
-
-/* ---------- the twelve anchors ---------- */
-.anchors{
-  list-style:none; margin:22px 0 0; padding:0;
-  display:grid; grid-template-columns:repeat(4,1fr); gap:16px 8px;
-}
-/* Three across where four would run SHIPWRECK into its neighbour. */
-@media (max-width:420px){.anchors{grid-template-columns:repeat(3,1fr)}}
-.anchors li{text-align:center}
-.anchors .medal{--s:2; margin:0 auto 6px}
-.anchors b{
-  display:block; font-family:Silkscreen,monospace; font-weight:700;
-  font-size:.6rem; color:#EAF7FA; letter-spacing:.02em; line-height:1.3;
-}
-.anchors span{display:block; color:#8FB3BD; font-size:.74rem; font-weight:700}
-
-/* ---------- the Hangar ---------- */
-.hangar{
-  max-width:1000px; margin:0 auto;
-  display:grid; grid-template-columns:minmax(0,340px) minmax(0,1fr);
-  gap:clamp(20px,3.4vw,34px); align-items:start;
-}
-.stage{
-  position:relative; overflow:hidden; text-align:center;
-  padding:30px 16px 18px; border-radius:14px; border:3px solid rgba(8,47,61,.7);
-  background:linear-gradient(180deg,#5CC2D0 0%,var(--reef) 46%,var(--sea) 100%);
-  box-shadow:0 20px 44px -16px rgba(2,14,19,.85);
-}
-.stage::before{
-  content:""; position:absolute; inset:0; pointer-events:none;
-  background:
-    linear-gradient(103deg,transparent 22%,rgba(255,255,255,.14) 25%,transparent 30%),
-    linear-gradient(98deg,transparent 58%,rgba(255,255,255,.1) 61%,transparent 66%);
-}
-.stage > *{position:relative}
-/* The hull's berth on the stage. Its font size is one art pixel, so the bob
-   and the bubbles are written in em and never need to know the scale. */
-.berth{
-  --s:5; position:relative; font-size:calc(1px*var(--s));
-  width:calc(51px*var(--s)); height:calc(36px*var(--s)); margin:6px auto 22px;
-}
-.berth .hull{position:relative; z-index:1; animation:bob .55s ease-in-out infinite alternate paused}
-/* A moving hull's paint, laid over its still and stepped through its loop.
-   Which sheet it is on, the sheet's size and the box of the hull that the
-   sheet's steps are pictures of come from hulls.js, all in the hull's cells. */
-.paint{
-  position:absolute; left:calc(1px*var(--bx)*var(--s)); top:calc(1px*var(--by)*var(--s));
-  width:calc(1px*var(--bw)*var(--s)); height:calc(1px*var(--bh)*var(--s));
-  background-repeat:no-repeat; image-rendering:pixelated;
-  background-size:calc(1px*var(--lw)*var(--s)) calc(1px*var(--lh)*var(--s));
-  background-position:calc(-1px*var(--bw)*var(--s)*var(--k,0)) calc(-1px*var(--bh)*var(--s)*var(--loop,0));
-}
-.berth.afloat .hull{animation-play-state:running}
-/* What the game's Hangar does: up two and a half pixels and back. */
-@keyframes bob{to{transform:translateY(-2.5em)}}
-.bubble{
-  position:absolute; left:0; top:0; width:7.5em; height:7.5em; pointer-events:none;
-  background:url(bubbles.png) no-repeat; background-size:15em 7.5em;
-  background-position:calc(-7.5em*var(--b,0)) 0;
-}
-.stage h3{
-  font-family:Silkscreen,monospace; font-weight:700; margin:0;
-  font-size:1.18rem; color:#FFE27A; letter-spacing:.03em; line-height:1.2;
-  text-shadow:0 3px 0 rgba(6,32,42,.55);
-}
-.stage .cost{
-  display:flex; align-items:center; justify-content:center; gap:8px;
-  min-height:42px; margin:8px 0 2px; color:#EAF7FA; font-weight:800; font-size:.98rem;
-}
-.stage .cost .medal{--s:1}
-.stage .cost .coin{--s:1}
-.stage .where{margin:0; color:#0A3644; font-weight:800; font-size:.86rem}
-.stage nav{display:flex; align-items:center; justify-content:space-between; margin-top:16px}
-.stage nav span{font-family:Silkscreen,monospace; font-size:.7rem; color:#EAF7FA}
-.step{
-  font:inherit; font-family:Silkscreen,monospace; font-weight:700; font-size:1rem;
-  width:46px; height:40px; border-radius:10px; cursor:pointer;
-  color:var(--paper); background:var(--ink); border:0; box-shadow:0 4px 0 rgba(4,22,29,.45);
-}
-.step:focus-visible,.chip:focus-visible,.slot:focus-visible{outline:3px solid var(--sand); outline-offset:2px}
-.chips{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px; padding:0}
-.chip{
-  font:inherit; font-family:Silkscreen,monospace; font-size:.66rem; letter-spacing:.02em;
-  padding:7px 10px; border-radius:8px; cursor:pointer;
-  color:#BFD9E1; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1);
-}
-.chip[aria-pressed="true"]{color:var(--ink); background:var(--sand); border-color:var(--sand)}
-.shelf{
-  list-style:none; margin:0; padding:4px;
-  display:grid; grid-template-columns:repeat(auto-fill,minmax(112px,1fr)); gap:8px;
-  max-height:600px; overflow-y:auto; overscroll-behavior:contain;
-  border-radius:12px; background:rgba(0,0,0,.16);
-}
-.slot{
-  width:100%; height:100%; font:inherit; cursor:pointer; text-align:center;
-  padding:12px 4px 9px; border-radius:10px;
-  color:#EAF7FA; background:#0E3B4B; border:2px solid rgba(255,255,255,.07);
-}
-.slot:hover{border-color:rgba(255,255,255,.22)}
-.slot[aria-current="true"]{border-color:var(--sand); background:#124657}
-.slot .hull{--s:2; margin:0 auto 9px}
-.slot b{
-  display:block; font-family:Silkscreen,monospace; font-weight:700;
-  font-size:.6rem; letter-spacing:.02em; line-height:1.3; overflow-wrap:anywhere;
-}
-.slot small{display:block; margin-top:3px; color:#8FB3BD; font-size:.7rem; font-weight:700; line-height:1.25}
-@media (max-width:760px){
-  .hangar{grid-template-columns:1fr}
-  .berth{--s:4}
-  .shelf{max-height:470px}
-}
-
-footer{
-  padding:16px 24px 52px; text-align:center;
-  background:var(--night); color:#8FB3BD; font-size:.9rem;
-  border-top:1px solid rgba(255,255,255,.06);
-}
-footer nav{display:flex; flex-wrap:wrap; gap:8px 22px; justify-content:center; margin:28px 0 20px}
-footer a{color:var(--shallow); text-decoration:none; font-weight:700}
-footer a:hover,footer a:focus-visible{text-decoration:underline}
-footer p{margin:5px 0; font-size:.82rem; color:#5E838E}
-
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media (max-width:760px){
-  .row,.row.flip{flex-direction:column; text-align:center}
-  .copy h2{font-size:1.18rem}
-  .pair{justify-content:center}
-}
-@media (max-width:560px){
-  .hero{padding-top:54px}
-}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&amp;display=swap">
+<link rel="preload" href="sinky.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('is-lazy');</script>
 </head>
 <body>
 
-<header class="hero">
-  <div class="hero-inner">
-    <h1>SINKY&nbsp;SUB</h1>
-    <p class="tag">A hundred submarines are down there. You start with one.</p>
-    <p class="sub">One life per dive. How far can you take it?</p>
+<nav class="bar" aria-label="Sinky Sub">
+  <a class="home" href="#top" aria-label="Back to the top"><img src="logo.webp" alt="" width="1050" height="718"></a>
+  <a class="way" href="#waters">The dive</a>
+  <a class="way" href="#hangar">Hangar</a>
+  <a class="way" href="#aquarium">Aquarium</a>
+  <a class="insta" href="https://www.instagram.com/sinkysub/"><img src="sea/icon-camera.webp" alt="" width="90" height="90">Instagram</a>
+  <a class="go" href="https://apps.apple.com/app/id6800868309">Get it</a>
+</nav>
 
-    <div class="cta">
-      <a class="badge" href="https://apps.apple.com/app/id6800868309">Download on the App&nbsp;Store</a>
-      <small>iPhone &amp; iPad · iOS 16+</small>
-    </div>
-
-    <div class="shots">
-      <img src="shot-title.png" alt="The Sinky Sub title screen: the yellow submarine bobbing under the logo in sunlit water, over a reef, with the DIVE button below." width="440" height="956" loading="eager">
-      <img src="shot-kelp.png" alt="Diving at 352 metres, the yellow submarine among kelp stalks under a mossy rock roof." width="440" height="956" loading="eager">
-      <img src="shot-hangar.png" alt="The Hangar: the yellow submarine on the stand in a steel bay, over a shelf of twenty hulls." width="440" height="956" loading="eager">
-    </div>
+<header class="reef" id="top">
+  <div class="surface"></div>
+  <div class="rays" aria-hidden="true">
+    <i style="--x:2%;--w:90px;--lean:24deg;--most:.4;--s:5.2s"></i>
+    <i style="--x:19%;--w:52px;--lean:17deg;--most:.5;--s:4.1s"></i>
+    <i style="--x:31%;--w:120px;--lean:10deg;--most:.34;--s:6.3s"></i>
+    <i style="--x:47%;--w:64px;--lean:2deg;--most:.42;--s:4.7s"></i>
+    <i style="--x:60%;--w:110px;--lean:-8deg;--most:.36;--s:5.8s"></i>
+    <i style="--x:75%;--w:56px;--lean:-16deg;--most:.5;--s:4.4s"></i>
+    <i style="--x:90%;--w:96px;--lean:-24deg;--most:.38;--s:6.7s"></i>
   </div>
-  <div class="floor"></div>
+  <img class="far" src="sea/title-far.webp" alt="" width="1310" height="852">
+  <picture><source media="(max-width:460px)" srcset="sea/title-back-middle.webp"><img class="back" src="sea/title-back.webp" alt="" width="2200" height="739"></picture>
+  <canvas id="reef-life" aria-hidden="true"></canvas>
+  <picture><source media="(max-width:460px)" srcset="sea/title-garden-middle.webp"><img class="garden" src="sea/title-garden.webp" alt="" width="3000" height="962" fetchpriority="high"></picture>
+  <div class="reef-inner">
+    <h1>
+      <span class="said">Sinky Sub</span>
+      <span class="logo" aria-hidden="true">
+        <i class="air" style="--x:259.67;--y:21.67;--d:12;--up:26;--s:4.6;--lag:.5"></i>
+        <i class="air" style="--x:276.17;--y:25.17;--d:7;--up:23;--s:3.7;--lag:.7"></i>
+        <i class="air" style="--x:5.67;--y:204.67;--d:10;--up:35;--s:4.1;--lag:.3"></i>
+        <i class="air" style="--x:1.17;--y:167.17;--d:7;--up:38;--s:3.4;--lag:.2"></i>
+        <i class="air" style="--x:293.17;--y:213.17;--d:11;--up:56;--s:5.6;--lag:.3"></i>
+        <i class="air" style="--x:308.17;--y:206.17;--d:7;--up:44;--s:4.4;--lag:.6"></i>
+        <i class="air" style="--x:161.17;--y:193.17;--d:9;--up:62;--s:4.8;--lag:.55"></i>
+        <i class="scope"></i>
+        <img src="logo.webp" alt="" width="1050" height="718" fetchpriority="high">
+      </span>
+    </h1>
+    <p class="lead">Take a little submarine all the way round the world under the sea.</p>
+    <div class="berth" id="hero-berth"></div>
+    <a class="get" href="https://apps.apple.com/app/id6800868309"><img src="sea/emblem-play.webp" alt="" width="90" height="102"><span>Get the game</span></a>
+    <p class="small">Free on the App Store, for iPhone and iPad</p>
+  </div>
 </header>
 
 <main>
 
-  <section class="band">
+  <section class="layer kelp">
+    <div class="scene"></div>
     <div class="row">
-      <figure>
-        <video id="dive" poster="preview-poster.jpg" width="886" height="1920"
-               data-src="preview.mp4" muted loop playsinline preload="none"
-               aria-label="Twenty-nine seconds of one dive, a moment in each of the twelve waters, from the coral near the surface to the glaciers past 2300 metres."></video>
-      </figure>
-      <div class="copy">
-        <h2>Watch one go down</h2>
-        <p>Twenty-nine seconds, and all twelve waters in the order you meet
-        them: coral off the surface, the kelp, a moored
-        <strong>minefield</strong>, the kraken's arms, a
-        <strong>grotto</strong> lit by your lamp and whatever glows in it,
-        the sargasso, <strong>mangrove roots</strong>, a shipwreck, a <strong>drowned
-        city</strong>, the rigs, the <strong>volcanic core</strong> in
-        eruption, and the <strong>glaciers</strong> past 2300 M.</p>
-        <p>Every piece of it is cut from one continuous descent rather than
-        twelve separate takes, so what you are watching is a single submarine
-        going the whole way round.</p>
+      <video class="phone" id="film" data-poster="preview-poster.jpg" width="886" height="1920"
+             data-src="preview.mp4" muted loop playsinline preload="none"
+             aria-label="One dive in the game, with a moment in each of the twelve waters."></video>
+      <div class="words over">
+        <h2>Tap to dive</h2>
+        <p>Your sub floats up by itself. Tap, and it dives. Keep it off the
+        cave roof, slip through the gaps, and see how far you can get.</p>
+        <p>Bump the roof or the side of a gap and that dive is over, but you
+        can go again straight away. The fish and the sand won't hurt you.</p>
+        <ul class="ticks">
+          <li>No account to make</li>
+          <li>No internet needed</li>
+          <li>No timers, and no lives to wait for</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section class="band">
-    <div class="row flip">
-      <figure>
-        <img src="shot-hangar.png" alt="The Hangar: the yellow submarine on the stand in a steel bay, over a shelf of twenty hulls with the yellow one ticked as equipped." width="440" height="956" loading="lazy">
-      </figure>
-      <div class="copy">
-        <h2>A hundred hulls to collect</h2>
-        <p>Twenty unlock by reaching a depth, four in each of the first five
-        bands of the route. Seventy-seven are bought with anchors, and every
-        band of the route has one, named for it: <strong>REEF</strong> at
-        100 M, then <strong>KELP</strong>, <strong>MINEFIELD</strong> and
-        every band after them from the depth it opens at, down to
-        <strong>GLACIERS</strong> at 2300. Each anchor buys its own band's
-        hulls.</p>
-        <p>Every dive banks the anchor of the band it ended in, not just
-        your best dive, so a bad streak still leaves you something. A
-        fiftieth REEF counts as much as your first.</p>
-        <p>One is bought with <strong>ATLAS coins</strong>, and a coin is paid
-        for a full lap of the route. It is the earth itself, with the sea and
-        the land on it, and it is the rarest thing in here by a long way.</p>
-        <p>Three more, nobody will tell you how to find.</p>
-        <p><a href="#hangar">See every one of them below</a>, and what it
-        costs.</p>
-      </div>
+  <section class="dive" id="waters">
+    <div class="head">
+      <h2>Twelve waters, all the way round</h2>
+      <p>Here's a little of each one. Tap a water to jump straight to it.</p>
     </div>
+    <div class="window">
+      <canvas id="dive" role="img" aria-label="A submarine swimming through the water picked below, with its sea life."></canvas>
+      <div class="gauge" aria-hidden="true"><span id="dive-depth">0</span><small>M</small></div>
+      <button class="hold" id="dive-hold" type="button" aria-label="Pause the dive"></button>
+      <div class="label plate"><b id="dive-name">THE REEF</b><span id="dive-words"></span></div>
+    </div>
+    <ul class="bands" id="dive-bands">
+      <li><button type="button" data-words="Turtles, seahorses and eagle rays, with the sun coming down."><i style="--n:0"></i>Reef</button></li>
+      <li><button type="button" data-words="Sea otters and sea lions, in and out of the tall green kelp."><i style="--n:1"></i>Kelp</button></li>
+      <li><button type="button" data-words="Mines on long chains, jellyfish, and a big slow sunfish."><i style="--n:2"></i>Minefield</button></li>
+      <li><button type="button" data-words="Purple arms from above and below, and squid jetting between them."><i style="--n:3"></i>Kraken</button></li>
+      <li><button type="button" data-words="It's dark in here, so your own lamp lights the way."><i style="--n:4"></i>Grotto</button></li>
+      <li><button type="button" data-words="Golden weed, flying fish, and a crocodile a long way from any shore."><i style="--n:5"></i>Sargasso</button></li>
+      <li><button type="button" data-words="Tangled roots, mudskippers, and fiddler crabs waving their big claw."><i style="--n:6"></i>Mangroves</button></li>
+      <li><button type="button" data-words="Broken timbers, lionfish, moray eels and a shark."><i style="--n:7"></i>Shipwreck</button></li>
+      <li><button type="button" data-words="Mermaids, mermen and dolphins look after this one."><i style="--n:8"></i>Lost City</button></li>
+      <li><button type="button" data-words="Steel legs and bright lamps, with barracuda passing through."><i style="--n:9"></i>Rigs</button></li>
+      <li><button type="button" data-words="Nothing but bones down here. In the game, a volcano wakes up too."><i style="--n:10"></i>Core</button></li>
+      <li><button type="button" data-words="Narwhals, belugas and seals under the ice. After this it's the reef again."><i style="--n:11"></i>Glaciers</button></li>
+    </ul>
   </section>
 
-  <section class="band" id="hangar">
-    <div class="bands-head copy">
-      <h2>Browse the Hangar</h2>
-      <p>The whole shelf, before you have earned any of it: every hull, the
-      band it comes from and exactly what it costs. Pick one to take it off
-      the shelf and watch its screw turn, and a hull whose paint moves
-      plays its own loop, as it does in the game.</p>
-    </div>
-    <div class="hangar">
-      <div class="stage" aria-live="polite">
-        <div class="berth" id="stage-berth">
-          <div class="hull" id="stage-hull" role="img" aria-label="YELLOW"><i class="paint" id="stage-paint" hidden></i></div>
+  <div class="boat">
+    <div class="edge"></div>
+
+    <section class="deck" id="hangar">
+      <div class="wing left" data-room="hangar-left" aria-hidden="true"></div>
+      <div class="wing right" data-room="hangar-right" aria-hidden="true"></div>
+      <div class="middle">
+        <div class="head">
+          <h2>102 subs to collect</h2>
+          <p>Some are yours just for diving further, and most unlock with
+          anchors, which every part of the sea gives out. Four are hidden, and
+          finding them is up to you.</p>
+          <p class="when-soon">This is the shelf as it will be in 1.3, which is
+          on its way.</p>
         </div>
-        <h3 id="stage-name">YELLOW</h3>
-        <p class="cost" id="stage-cost">Yours from the start</p>
-        <p class="where" id="stage-where">The Reef</p>
-        <nav aria-label="Step through the shelf">
-          <button class="step" type="button" id="stage-prev" aria-label="Previous hull">&lt;</button>
-          <span id="stage-count">1 OF 101</span>
-          <button class="step" type="button" id="stage-next" aria-label="Next hull">&gt;</button>
-        </nav>
+        <div class="hangar">
+          <div class="stage" aria-live="polite">
+            <div class="bay"><canvas id="stage-hull" role="img" aria-label="YELLOW"></canvas></div>
+            <div class="plate">
+              <h3 id="stage-name">YELLOW</h3>
+              <p class="cost" id="stage-cost">Yours from the start</p>
+              <p class="where" id="stage-where">The Reef</p>
+              <nav aria-label="Along the shelf">
+                <button class="step" type="button" id="stage-prev" aria-label="The sub before">&lt;</button>
+                <span id="stage-count">1 OF 102</span>
+                <button class="step" type="button" id="stage-next" aria-label="The next sub">&gt;</button>
+              </nav>
+            </div>
+          </div>
+          <div class="plate">
+            <div class="chips" id="chips" role="group" aria-label="Show the subs from"></div>
+            <ul class="shelf" id="shelf"></ul>
+            <noscript><p>The shelf needs JavaScript to open.</p></noscript>
+          </div>
+        </div>
       </div>
-      <div>
-        <div class="chips" id="chips" role="group" aria-label="Show the hulls from"></div>
-        <ul class="shelf" id="shelf"></ul>
-        <noscript><p class="copy">The shelf needs JavaScript to open.</p></noscript>
+    </section>
+
+    <section class="deck" id="draw">
+      <div class="wing left" data-room="workshop-left" aria-hidden="true"></div>
+      <div class="wing right" data-room="workshop-right" aria-hidden="true"></div>
+      <div class="middle row late">
+        <div class="words">
+          <span class="tag"><span class="when-out">New designer in 1.3</span><span class="when-soon">New designer coming in 1.3</span></span>
+          <h2>Or draw your own</h2>
+          <p>Draw right on the sub with a finger. There are pens, brushes and
+          shapes, and <strong>48 colours</strong> to play with. Give it a name,
+          and as soon as you save it you're diving in it.</p>
+          <p>If a friend would like it, show them its code or send them a link,
+          and it can go in their Hangar too.</p>
+          <div class="code">
+            <img src="goldie.png" alt="A square code that holds a submarine called GOLDIE." width="284" height="284" loading="lazy">
+            <p><strong>This one is GOLDIE.</strong> Point your iPhone's camera
+            at the code to meet her, or <a href="sub/#AgZHT0xESUWUNZLHSCAfFCQYAVoCewDZAcgtvfkPfj5GATV29bdPZn4oo1qNQi1g6GcLpTYsEFVK7r8Gyrgopntwh6QYKqV-3XK6w0wSft1GyNAnWNAJaAnQDqBhQS0hoD6Dj1_P359EIUegYlMPAYttQuIKXNbZH5kCzAv9m4kAVBgFyhQ9IstfIFAVbFAZ">tap
+            here</a> if you're on it.</p>
+          </div>
+        </div>
+        <img class="phone" src="shot-designer.webp" alt="The designer in the game: an orange fish of a submarine called GOLDIE, with brushes, sizes and rows of colours under it." width="440" height="956" loading="lazy">
+      </div>
+    </section>
+
+    <section class="deck" id="aquarium">
+      <div class="wing left" data-room="dive-log-left" aria-hidden="true"></div>
+      <div class="wing right" data-room="dive-log-right" aria-hidden="true"></div>
+      <div class="middle">
+        <div class="head">
+          <span class="tag"><span class="when-out">New in 1.3</span><span class="when-soon">Coming in 1.3</span></span>
+          <h2>An aquarium of your own</h2>
+          <p>Everybody gets a small one, with their sub and two fish to feed.
+          The full one is a purchase, and then you choose who lives in it.</p>
+        </div>
+        <div class="tank"><canvas id="tank" role="img" aria-label="An aquarium with a submarine or two, a turtle, an octopus, a dog in a snorkel and some fish."></canvas></div>
+        <div class="tank-keys">
+          <button class="key" id="tank-feed" type="button"><img src="sea/icon-food.webp" alt="" width="120" height="120">Feed them</button>
+          <button class="key" id="tank-water" type="button"><span class="said">Change the water, now </span><span id="tank-name" aria-live="polite">THE REEF</span></button>
+        </div>
+        <div class="row late">
+          <img class="phone" src="shot-widget.webp" alt="The aquarium as a widget on an iPhone's Home Screen." width="440" height="956" loading="lazy">
+          <div class="words">
+            <h3>And on your Home Screen</h3>
+            <p>There's a widget, so your tank can have a place on your Home
+            Screen. From iOS 17 everybody in it swims, and you can feed them
+            right there.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="deck" id="rooms">
+      <div class="middle head">
+        <span class="tag"><span class="when-out">New in 1.3</span><span class="when-soon">Coming in 1.3</span></span>
+        <h2>Have a poke around</h2>
+        <p>The menus are the rooms of a submarine, and nearly everything in
+        them does something when you tap it. Try it: swing a lamp, open a drawer, or
+        knock on a porthole.</p>
+      </div>
+      <div class="rooms" role="group" tabindex="0" aria-label="Three of the game's menus, each in its own room, with lamps, drawers and instruments that move when they are tapped">
+      <figure><div class="pane" data-room="dives"></div><figcaption>The chart table</figcaption></figure>
+      <figure><div class="pane" data-room="shop"></div><figcaption>The supply bay</figcaption></figure>
+      <figure><div class="pane" data-room="settings"></div><figcaption>The power room</figcaption></figure>
+      </div>
+    </section>
+
+    <div class="edge"></div>
+  </div>
+
+  <section class="layer city" id="world">
+    <div class="scene"></div>
+    <div class="row">
+      <div class="phone pane" data-room="world" role="img" aria-label="The WORLD board: further than 77 per cent, rank 284 of 1240, over the furthest dives. It hangs over a radar desk that works."></div>
+      <div class="words over">
+        <h2>How far did you get?</h2>
+        <p>WORLD tells you how you did next to everyone who plays. There's a
+        board for all time, one that starts again every Monday, and one for just
+        your friends.</p>
+        <p>It uses Game Center, and only if you like. The game never waits for
+        you to sign in.</p>
       </div>
     </div>
-  </section>
-
-  <section class="band">
-    <div class="row">
-      <figure>
-        <img src="shot-dives.png" alt="The DIVES card: furthest dive 2140 metres, then the anchors one band at a time, 23 REEF, 17 KELP, 11 MINEFIELD, 8 KRAKEN and 5 GROTTO in view, over the ATLAS coin count." width="440" height="956" loading="lazy">
-      </figure>
-      <div class="copy">
-        <h2>An anchor for every band</h2>
-        <p>Every band of the route has an anchor of its own, named for it and
-        cast in its colours, and <strong>every dive banks one</strong>: the
-        anchor of the band it ended in. Finish in the kelp and you bank a
-        KELP, on your first lap or your third. Finish in the ice and it is a
-        GLACIERS. The reef's waits for 100 M on the first lap, so a dive has
-        to get somewhere before it counts.</p>
-        <p>An anchor buys its own band's hulls and nothing else. The
-        DIVE LOG on the title screen opens the DIVES card, which counts all
-        twelve, beside your furthest dive and your ATLAS coins.</p>
-        <ol class="anchors" id="anchors">
-          <li><i class="medal" style="--i:0"></i><b>REEF</b><span>100 M</span></li>
-          <li><i class="medal" style="--i:1"></i><b>KELP</b><span>200 M</span></li>
-          <li><i class="medal" style="--i:2"></i><b>MINEFIELD</b><span>400 M</span></li>
-          <li><i class="medal" style="--i:3"></i><b>KRAKEN</b><span>600 M</span></li>
-          <li><i class="medal" style="--i:4"></i><b>GROTTO</b><span>800 M</span></li>
-          <li><i class="medal" style="--i:5"></i><b>SARGASSO</b><span>1050 M</span></li>
-          <li><i class="medal" style="--i:6"></i><b>MANGROVES</b><span>1250 M</span></li>
-          <li><i class="medal" style="--i:7"></i><b>SHIPWRECK</b><span>1450 M</span></li>
-          <li><i class="medal" style="--i:8"></i><b>LOST CITY</b><span>1650 M</span></li>
-          <li><i class="medal" style="--i:9"></i><b>RIGS</b><span>1850 M</span></li>
-          <li><i class="medal" style="--i:10"></i><b>CORE</b><span>2050 M</span></li>
-          <li><i class="medal" style="--i:11"></i><b>GLACIERS</b><span>2300 M</span></li>
+    <div class="pair">
+      <div class="plate">
+        <h3>An anchor from every dive</h3>
+        <p>Get past 100 M and you bring back an anchor from the water your dive
+        ended in. They're how you unlock most of the subs.</p>
+        <ol class="anchors">
+          <li><i class="medal" style="--i:0"></i><b>REEF</b></li>
+          <li><i class="medal" style="--i:1"></i><b>KELP</b></li>
+          <li><i class="medal" style="--i:2"></i><b>MINEFIELD</b></li>
+          <li><i class="medal" style="--i:3"></i><b>KRAKEN</b></li>
+          <li><i class="medal" style="--i:4"></i><b>GROTTO</b></li>
+          <li><i class="medal" style="--i:5"></i><b>SARGASSO</b></li>
+          <li><i class="medal" style="--i:6"></i><b>MANGROVES</b></li>
+          <li><i class="medal" style="--i:7"></i><b>SHIPWRECK</b></li>
+          <li><i class="medal" style="--i:8"></i><b>LOST CITY</b></li>
+          <li><i class="medal" style="--i:9"></i><b>RIGS</b></li>
+          <li><i class="medal" style="--i:10"></i><b>CORE</b></li>
+          <li><i class="medal" style="--i:11"></i><b>GLACIERS</b></li>
         </ol>
       </div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="row">
-      <figure>
-        <img src="shot-designer.png" alt="The sub designer: the name BLUEPRINT with an EDIT button beside it, over a submarine drawn as a blue blueprint on a pixel grid, above four rows of colour swatches and the block brush, fine brush, bucket, magnifying glass, undo, clear, save and cancel buttons." width="440" height="956" loading="lazy">
-      </figure>
-      <div class="copy">
-        <h2>Draw your own</h2>
-        <p>Five slots in the Hangar are yours to paint. The whole hull on a
-        fifty-one by thirty-six grid, <strong>twenty-seven colours</strong>,
-        a block brush the size of a fingertip and a fine one for picking out
-        a rivet, a fill bucket and an undo, a magnifying glass to paint
-        through at three times the size, and a pinch to zoom in.
-        Then a name you give it on a keyboard the game draws itself.</p>
-        <p>Every pixel inside the outline belongs to you, the lookout window
-        included: paint over it, redraw it, or leave the hull blank where it
-        was. Only the outline, the periscope and the propeller stay put,
-        because the outline is the shape the game measures your crashes
-        against.</p>
-        <p>Save it and you are diving it. Your designs follow you to your
-        other devices. The first slot comes with the game.</p>
+      <div class="plate prize">
+        <i class="coin" role="img" aria-label="The ATLAS coin: the earth in a gold rim."></i>
+        <h3>The ATLAS coin</h3>
+        <p>Go all the way round the world in one dive and it's yours. Collect
+        five, and they unlock a sub painted like the whole earth.</p>
       </div>
     </div>
   </section>
 
-  <section class="band">
-    <div class="row">
-      <figure>
-        <img src="shot-world.png" alt="The world board: FURTHER THAN 77 per cent, rank 284 of 1240, over the furthest dives and the names that made them." width="440" height="956" loading="lazy">
-      </figure>
-      <div class="copy">
-        <h2>See where you stand</h2>
-        <p>The board does not open with ten names you will never catch. It
-        opens with <strong>how far you are compared to everyone who
-        plays</strong>, because that is the question you were asking.</p>
-        <p>Two boards: all time, and one that starts again every week, so
-        there is always something reachable. Signing in is up to you and the
-        game never waits for it. You can share the board, your last dive or
-        your record, as a picture of the real screen rather than a line of
-        text.</p>
-      </div>
+  <section class="reef home-again">
+    <div class="rays" aria-hidden="true">
+      <i style="--x:12%;--w:90px;--lean:18deg;--most:.4;--s:5.2s"></i>
+      <i style="--x:36%;--w:60px;--lean:8deg;--most:.42;--s:4.3s"></i>
+      <i style="--x:58%;--w:110px;--lean:-6deg;--most:.34;--s:6.1s"></i>
+      <i style="--x:82%;--w:70px;--lean:-18deg;--most:.42;--s:4.9s"></i>
     </div>
-  </section>
-
-  <section class="band">
-    <div class="row flip">
-      <figure>
-        <img src="shot-ipad.png" alt="Sinky Sub on a 13 inch iPad: the title screen filling the display edge to edge, the logo and the yellow submarine over a reef with more sea around them." width="1032" height="1376" loading="lazy">
-      </figure>
-      <div class="copy">
-        <h2>The same dive on every screen</h2>
-        <p>The game holds its height and takes its width from the screen,
-        so a 13&nbsp;inch iPad and the smallest iPhone both fill it edge to
-        edge. Both are handed <strong>the same water, the same gaps and the
-        same warning</strong> before a column arrives.</p>
-        <p>A bigger screen buys you more sea to look at, never more room to
-        fly in. The run a column gives you is the same on every device, down
-        to the point. Nothing is easier for owning a bigger one, and the
-        small phones are no longer quietly the hardest.</p>
+    <img class="far" src="sea/title-far.webp" alt="" width="1310" height="852" loading="lazy">
+    <picture><source media="(max-width:460px)" srcset="sea/title-back-middle.webp"><img class="back" src="sea/title-back.webp" alt="" width="2200" height="739" loading="lazy"></picture>
+    <div class="dog" role="img" aria-label="A little dachshund in a mask and snorkel, paddling along."></div>
+    <picture><source media="(max-width:460px)" srcset="sea/title-garden-middle.webp"><img class="garden" src="sea/title-garden.webp" alt="" width="3000" height="962" loading="lazy"></picture>
+    <div class="reef-inner">
+      <h2>And you're back at the reef</h2>
+      <a class="get" href="https://apps.apple.com/app/id6800868309"><img src="sea/emblem-play.webp" alt="" width="90" height="102"><span>Get the game</span></a>
+      <div class="keys">
+        <a class="key" href="https://www.instagram.com/sinkysub/"><img src="sea/icon-camera.webp" alt="" width="90" height="90">@sinkysub on Instagram</a>
       </div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="bands">
-      <div class="copy bands-head">
-        <h2>Twelve waters, and they loop</h2>
-        <p>On the first lap the gaps close up and the water picks up speed
-        on the way down, and every dive meets the same water at the same
-        distance, so nobody's run is luckier than anybody else's.</p>
-        <p>At 2500 M the route comes back to the reef and goes round again,
-        so it never runs out of water, and a full lap pays you an ATLAS
-        coin.</p>
-        <p>Every water has its own sea life, and each animal swims its own
-        way: turtles row with their flippers, squid jet backwards, crabs
-        scuttle, the sargasso has a crocodile, and mermaids, mermen and
-        dolphins guard the lost city. In the core everything is
-        picked down to the bone, and a volcano at the back fills with magma
-        as you go down and erupts just before the ice.</p>
-      </div>
-      <ol class="strip">
-        <li>
-          <img src="shot-reef.png" alt="The reef: the yellow submarine between branching pink coral under a rock roof, over pale sand, with tropical fish about." width="440" height="956" loading="lazy">
-          <h3>The Reef</h3><p>0 M</p>
-        </li>
-        <li>
-          <img src="shot-kelp.png" alt="The kelp: green kelp hanging from a mossy rock roof and rising from a mossy seabed." width="440" height="956" loading="lazy">
-          <h3>The Kelp</h3><p>200 M</p>
-        </li>
-        <li>
-          <img src="shot-minefield.png" alt="The minefield: spiked contact mines on long chains, hanging from the roof and moored to the seabed." width="440" height="956" loading="lazy">
-          <h3>The Minefield</h3><p>400 M</p>
-        </li>
-        <li>
-          <img src="shot-kraken.png" alt="The kraken: purple suckered arms reaching down from the roof and up from the seabed, in deep blue water, with fish and a jellyfish drifting by and a sunken ship behind." width="440" height="956" loading="lazy">
-          <h3>The Kraken</h3><p>600 M</p>
-        </li>
-        <li>
-          <img src="shot-grotto.png" alt="The grotto: stone spires from the roof and the floor in almost black water, their tips and the rock behind them traced in glowing plankton, a glowing jellyfish by the submarine, and its own lamp lighting the way." width="440" height="956" loading="lazy">
-          <h3>The Grotto</h3><p>800 M</p>
-        </li>
-        <li>
-          <img src="shot-sargasso.png" alt="The sargasso: strands of golden weed hanging from a weed roof and rising from the silt, in murky green water, with jellyfish drifting above the submarine." width="440" height="956" loading="lazy">
-          <h3>The Sargasso</h3><p>1050 M</p>
-        </li>
-        <li>
-          <img src="shot-mangroves.png" alt="The mangroves: tangled roots hanging from a roof of roots and rising from the mud, in green tannin water." width="440" height="956" loading="lazy">
-          <h3>The Mangroves</h3><p>1250 M</p>
-        </li>
-        <li>
-          <img src="shot-shipwreck.png" alt="The shipwreck: rusted, riveted hull beams with portholes, hanging from a roof of rusted plating." width="440" height="956" loading="lazy">
-          <h3>The Shipwreck</h3><p>1450 M</p>
-        </li>
-        <li>
-          <img src="shot-city.png" alt="The lost city: stone statues holding tridents on fluted pillars, under a carved stone roof." width="440" height="956" loading="lazy">
-          <h3>The Lost City</h3><p>1650 M</p>
-        </li>
-        <li>
-          <img src="shot-rigs.png" alt="The rigs: orange steel lattice legs under a platform deck of pipework and hazard stripes." width="440" height="956" loading="lazy">
-          <h3>The Rigs</h3><p>1850 M</p>
-        </li>
-        <li>
-          <img src="shot-core.png" alt="The core: a dark basalt column split by a glowing molten seam, rising from the floor under a roof of cracked rock, and behind it a volcano laced with magma, throwing up a fountain of magma, with skeleton fish swimming past." width="440" height="956" loading="lazy">
-          <h3>The Core</h3><p>2050 M</p>
-        </li>
-        <li>
-          <img src="shot-glaciers.png" alt="The glaciers: blue ice columns hanging from a roof of ice, with ice spikes rising from the floor." width="440" height="956" loading="lazy">
-          <h3>The Glaciers</h3><p>2300 M</p>
-        </li>
-      </ol>
-      <div class="lap-coin">
-        <i class="coin" role="img" aria-label="The ATLAS coin: the earth, with its sea and land, in a gold rim."></i>
-        <div>
-          <h3>The ATLAS coin</h3>
-          <p>Every 2500 M of a dive pays one, the moment the lap is done, and
-          it is yours even if the dive ends a metre later. It is the earth in
-          a gold rim, because a lap of the route is a turn of the world.
-          <strong>Five buy the ATLAS hull</strong>, and the DIVES card keeps
-          count.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="facts">
-      <div class="fact">
-        <h3>Distance, not points</h3>
-        <p>Your score is how far you got, run as an odometer that keeps the
-        distance you covered even if the dive ends between two columns. The
-        counter never resets, so 3000 M is the minefield again and still
-        reads 3000.</p>
-      </div>
-      <div class="fact">
-        <h3>Built to be fair</h3>
-        <p>Collision follows the drawn art, not a box around it. If you can
-        see daylight through a gap, you fit through it.</p>
-      </div>
-      <div class="fact">
-        <h3>Made from scratch</h3>
-        <p>Every sprite, every sound effect and the whole soundtrack were
-        made for this game. No stock art, no asset packs.</p>
-      </div>
-      <div class="fact">
-        <h3>Plays anywhere</h3>
-        <p>No account. No internet needed. No timers, no lives to wait for,
-        nothing asking you to come back tomorrow.</p>
-      </div>
-      <div class="fact">
-        <h3>One life per dive</h3>
-        <p>Your submarine floats upward on its own. Tap to fire the thrusters
-        and dive. Touch the roof and the run is over.</p>
-      </div>
-      <div class="fact">
-        <h3>Kind, then harder</h3>
-        <p>The first lap is wider than the game has ever been, with more
-        room between the columns, and never faster. The second has the
-        openings, the speed and the spacing 1.1 shipped with, though its
-        gaps step less far from one column to the next, and every lap from
-        5000 M on is a notch tighter than the one before, down to a floor.</p>
-      </div>
-      <div class="fact">
-        <h3>Comes with you</h3>
-        <p>Your furthest dive, your anchors, your coins, your hulls and your
-        drawings sync through the iCloud your phone already uses. The game
-        has no account of its own.</p>
-      </div>
-      <div class="fact">
-        <h3>Two things for sale</h3>
-        <p>Free, with a banner across the top. One purchase removes it for
-        good, and one opens the other four drawing slots. Nothing else, and
-        nothing timed.</p>
-      </div>
+      <p class="facts">Sinky Sub is free, with a banner ad along the top. One
+      purchase removes it, another opens four more drawing slots<span class="when-out">, and a
+      third opens the full aquarium. Each is paid for once</span><span class="when-soon">.
+      Each is paid for once</span>, and that's all there is to buy.</p>
     </div>
   </section>
 
 </main>
 
 <footer>
-  <nav>
+  <nav aria-label="More">
+    <a href="https://www.instagram.com/sinkysub/">Instagram</a>
     <a href="support.html">Support</a>
     <a href="privacy-policy.html">Privacy</a>
     <a href="mailto:support@sinkysub.com">support@sinkysub.com</a>
   </nav>
+  <p>For iPhone and iPad with iOS 16 or later.</p>
   <p>Copyright &copy; 2026 James Bergeron. All rights reserved.</p>
   <p>Sinky Sub and the Sinky Sub logo are trademarks of James Bergeron.</p>
 </footer>
 
 <script src="hulls.js"></script>
+<script src="waters.js"></script>
+<script src="sea.js"></script>
+<script src="hangar.js"></script>
+<script src="rooms.js"></script>
 <script>
-// The Hangar. The shelf is drawn from hulls.js, which tools/hullsheet.py
-// writes out of the game's own lists, so the page never disagrees with the
-// game about a name or a price.
+// The bar gets its plate as soon as the logo starts to go under it.
 (function () {
-  var data = window.HANGAR;
-  var shelf = document.getElementById('shelf');
-  if (!data || !shelf) return;
-  var hulls = data.hulls, groups = data.groups;
-  var hull = document.getElementById('stage-hull');
-  var name = document.getElementById('stage-name');
-  var cost = document.getElementById('stage-cost');
-  var where = document.getElementById('stage-where');
-  var count = document.getElementById('stage-count');
-  var paint = document.getElementById('stage-paint');
-  var chips = document.getElementById('chips');
-  var narrow = window.matchMedia('(max-width: 760px)');
-  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var filter = -1, current = 0, slots = [];
-  // The loop of the hull on the stage, if its paint has one, the step it is
-  // on and the wait for the next.
-  var loop = null, at = 0, beat = null;
-
-  function place(group) {
-    var g = groups[group];
-    if (g.name === 'Atlas') return 'A coin for every full lap of the route';
-    if (g.name === 'Hidden') return 'Hidden';
-    return g.from ? g.name + ', from ' + g.from + ' M' : g.name;
+  var bar = document.querySelector('.bar');
+  new IntersectionObserver(function (seen) {
+    bar.classList.toggle('is-down', seen[seen.length - 1].intersectionRatio < 0.99);
+  }, { rootMargin: '-64px 0px 0px', threshold: 0.99 }).observe(document.querySelector('.logo'));
+})();
+// The film weighs more than the top of the page, so it is not fetched until it
+// is looked at, and it only plays while it is. For a reader who has asked for
+// less movement it is a picture with a play button.
+(function () {
+  var film = document.getElementById('film');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    film.controls = true;
+    film.src = film.dataset.src;
+    return;
   }
-  function shown() {
-    var list = [];
-    for (var i = 0; i < hulls.length; i++) {
-      if (filter < 0 || hulls[i].band === filter) list.push(i);
-    }
-    return list;
-  }
-  function show(i) {
-    current = i;
-    var h = hulls[i];
-    hull.style.setProperty('--row', i);
-    hull.setAttribute('aria-label', h.name);
-    clearTimeout(beat);
-    beat = null;
-    loop = h.loop ? h.loop.steps : null;
-    at = 0;
-    paint.hidden = !loop;
-    if (loop) {
-      var sheet = data.loops[h.loop.sheet];
-      paint.style.backgroundImage = 'url(' + sheet.file + ')';
-      paint.style.setProperty('--lw', sheet.width);
-      paint.style.setProperty('--lh', sheet.height);
-      paint.style.setProperty('--bx', sheet.box[0]);
-      paint.style.setProperty('--by', sheet.box[1]);
-      paint.style.setProperty('--bw', sheet.box[2]);
-      paint.style.setProperty('--bh', sheet.box[3]);
-      paint.style.setProperty('--loop', h.loop.row);
-      play();
-    }
-    name.textContent = h.name;
-    cost.textContent = '';
-    if (h.medal !== null) {
-      var medal = document.createElement('i');
-      medal.className = 'medal';
-      medal.style.setProperty('--i', h.medal);
-      cost.appendChild(medal);
-    } else if (groups[h.band].name === 'Atlas') {
-      var coin = document.createElement('i');
-      coin.className = 'coin';
-      coin.setAttribute('aria-hidden', 'true');
-      cost.appendChild(coin);
-    }
-    cost.appendChild(document.createTextNode(h.cost));
-    where.textContent = place(h.band);
-    var list = shown();
-    count.textContent = (list.indexOf(i) + 1) + ' OF ' + list.length;
-    for (var s = 0; s < slots.length; s++) {
-      slots[s].setAttribute('aria-current', s === i ? 'true' : 'false');
-    }
-  }
-  // A hull whose paint plays a loop of its own in the game plays it here, at
-  // the game's pace, step by step, each held as long as the game holds it.
-  // Only while the stage turns: out of sight it holds the step it is on.
-  function play() {
-    paint.style.setProperty('--k', loop[at][0]);
-    if (!timer) return;
-    beat = setTimeout(function () {
-      at = (at + 1) % loop.length;
-      play();
-    }, loop[at][1]);
-  }
-  function step(by) {
-    var list = shown();
-    var at = list.indexOf(current);
-    show(list[(at + by + list.length) % list.length]);
-  }
-  function choose(group) {
-    filter = group;
-    var buttons = chips.querySelectorAll('.chip');
-    for (var b = 0; b < buttons.length; b++) {
-      buttons[b].setAttribute('aria-pressed', String(Number(buttons[b].dataset.group) === group));
-    }
-    for (var s = 0; s < slots.length; s++) {
-      slots[s].parentNode.hidden = group >= 0 && hulls[s].band !== group;
-    }
-    shelf.scrollTop = 0;
-    show(shown()[0]);
-  }
-
-  function chip(label, group) {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'chip';
-    b.textContent = label;
-    b.dataset.group = group;
-    b.addEventListener('click', function () { choose(group); });
-    chips.appendChild(b);
-  }
-  chip('All ' + hulls.length, -1);
-  for (var g = 0; g < groups.length; g++) {
-    chip(groups[g].name.replace(/^The /, ''), g);
-  }
-
-  hulls.forEach(function (h, i) {
-    var li = document.createElement('li');
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'slot';
-    var art = document.createElement('i');
-    art.className = 'hull';
-    art.style.setProperty('--row', i);
-    var label = document.createElement('b');
-    label.textContent = h.name;
-    var price = document.createElement('small');
-    price.textContent = h.cost;
-    b.appendChild(art);
-    b.appendChild(label);
-    b.appendChild(price);
-    b.setAttribute('aria-label', h.name + ', ' + h.cost);
-    b.addEventListener('click', function () {
-      show(i);
-      if (narrow.matches) hull.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
+  new IntersectionObserver(function (seen) {
+    if (!seen[seen.length - 1].isIntersecting) { film.pause(); return; }
+    if (!film.src) film.src = film.dataset.src;
+    film.play().catch(function (why) {
+      // Not for being stopped again before it had begun.
+      if (why.name === 'NotAllowedError') film.controls = true;
     });
-    li.appendChild(b);
-    shelf.appendChild(li);
-    slots.push(b);
-  });
-  document.getElementById('stage-prev').addEventListener('click', function () { step(-1); });
-  document.getElementById('stage-next').addEventListener('click', function () { step(1); });
-  // The arrow keys step through the shelf from anywhere in the Hangar, and
-  // the shelf's own focus follows, so tabbing on carries on from there.
-  document.getElementById('hangar').addEventListener('keydown', function (e) {
-    var by = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
-    if (!by || e.target.classList.contains('chip')) return;
-    e.preventDefault();
-    step(by);
-    if (e.target.classList.contains('slot')) slots[current].focus();
-  });
-  choose(-1);
-
-  // The screw turns the way it does in the game, one, two, three, two, the
-  // hull bobs on the stand the way the game's Hangar bobs it, a moving
-  // hull's paint plays its loop, and every second or so the screw kicks out
-  // three bubbles, as the help card's does.
-  // All of it only while the stage can be seen, and whatever the system's
-  // motion setting: the hull stays where it is, and with Reduce Motion on an
-  // iPhone the stage was a still picture of a boat that is never still.
-  var berth = document.getElementById('stage-berth');
-  var frames = [0, 1, 2, 1], frame = 0, ticks = 0, timer = null;
-  function puff() {
-    if (!berth.animate) return;
-    // Where the bob has the hull now, in art pixels, so the bubbles leave
-    // the screw rather than the place it rests.
-    var lift = new DOMMatrixReadOnly(getComputedStyle(hull).transform).m42 /
-      parseFloat(getComputedStyle(berth).fontSize);
-    for (var n = 0; n < 3; n++) {
-      var bubble = document.createElement('i');
-      bubble.className = 'bubble';
-      bubble.setAttribute('aria-hidden', 'true');
-      bubble.style.setProperty('--b', Math.random() < 0.5 ? 0 : 1);
-      // Thirteen pixels behind the middle of the hull, at the screw, and
-      // the cell is seven and a half across, so half of that back again.
-      bubble.style.left = (25.5 - 13 - 3.75 + Math.random() * 4 - 2) + 'em';
-      bubble.style.top = (18 - 3.75 + lift + Math.random() * 6 - 3) + 'em';
-      berth.appendChild(bubble);
-      bubble.animate([
-        { transform: 'translate(0, 0)', opacity: 0.9 },
-        { transform: 'translate(-9em, ' + -(9 + Math.random() * 6) + 'em)', opacity: 0 },
-      ], { duration: 500 + Math.random() * 350, easing: 'ease-out', fill: 'forwards' })
-        .onfinish = (function (gone) { return function () { gone.remove(); }; })(bubble);
-    }
-  }
-  function turn() {
-    frame = (frame + 1) % frames.length;
-    hull.style.setProperty('--f', frames[frame]);
-    ticks = (ticks + 1) % 10;
-    if (ticks === 0) puff();
-  }
-  function run(on) {
-    if (on && !timer) {
-      timer = setInterval(turn, 110);
-      if (loop) play();
-    }
-    if (!on && timer) {
-      clearInterval(timer);
-      timer = null;
-      clearTimeout(beat);
-      beat = null;
-    }
-    berth.classList.toggle('afloat', on);
-  }
-  if (!('IntersectionObserver' in window)) { run(true); return; }
-  new IntersectionObserver(function (entries) { run(entries[0].isIntersecting); })
-    .observe(hull);
+  }, { threshold: 0.25 }).observe(film);
 })();
-</script>
-<script>
-// The dive loop weighs more than the rest of the page together, so it is not
-// fetched until it is about to be looked at, and not at all for a reader who
-// has asked the system for less movement: they get the poster frame and a
-// play button instead.
-(function () {
-  var video = document.getElementById('dive');
-  if (!video) return;
-  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (still) { video.controls = true; video.preload = 'metadata'; }
-  var start = function () {
-    video.src = video.dataset.src;
-    if (!still) video.play().catch(function () { video.controls = true; });
-  };
-  if (!('IntersectionObserver' in window)) { start(); return; }
-  var watch = new IntersectionObserver(function (entries) {
-    if (!entries[0].isIntersecting) return;
-    watch.disconnect();
-    start();
-  }, { rootMargin: '200px' });
-  watch.observe(video);
-})();
+// Once the top of the page is here, the rest of it comes as it is scrolled to.
+window.addEventListener('load', function () {
+  var film = document.getElementById('film');
+  film.poster = film.dataset.poster;
+  var watch = new IntersectionObserver(function (seen) {
+    seen.forEach(function (one) {
+      if (!one.isIntersecting) return;
+      one.target.classList.add('is-near');
+      watch.unobserve(one.target);
+    });
+  }, { rootMargin: '1200px' });
+  document.querySelectorAll('.layer,.dive,.deck,.home-again').forEach(function (part) { watch.observe(part); });
+});
 </script>
 </body>
 </html>

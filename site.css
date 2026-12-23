@@ -1,0 +1,440 @@
+/* The game's own lettering, which tools/sitefont.py makes a font of. It has one
+   weight and capitals only, so a small letter comes out as one. */
+@font-face{
+  font-family:"Sinky Sub"; src:url(sinky.woff) format("woff");
+  font-weight:100 900; font-display:swap;
+}
+:root{
+  --ink:#071A2B;
+  --brass:#F5B93A; --gold:#FFE27A; --ice:#D9F1FB; --mist:#A9CCDB; --white:#fff;
+  --letters:"Sinky Sub",Nunito,sans-serif;
+  /* How wide a layer of rock or sand is laid, so that it reaches both sides of
+     any screen in one piece. */
+  --wide:max(1500px,100vw);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:76px}
+body{
+  margin:0; overflow-x:hidden; color:var(--ice); background:var(--ink);
+  font:600 17px/1.6 Nunito,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%}
+button{font:inherit; color:inherit}
+p{margin:0 0 14px; text-wrap:pretty}
+p:last-child{margin-bottom:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--gold); outline-offset:3px; border-radius:8px}
+.said{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+/* Until 1.3 is on the App Store the page says so. Take "soon" off the html
+   element on the day. */
+.when-soon{display:none}
+.soon .when-soon{display:revert}
+.soon .when-out{display:none}
+
+h2,h3{font-family:var(--letters); font-weight:700; margin:0; line-height:1.12; letter-spacing:.01em; text-wrap:balance}
+/* Lit from above and wet from the middle down, as the game letters its titles. */
+h2{
+  margin-bottom:16px; font-size:clamp(1.85rem,5.2vw,3.1rem); color:var(--white); text-shadow:none;
+  /* As tall as a line, so that every line has it. */
+  background:linear-gradient(180deg,#fff 30%,#D4F0FC 52%,#7CCBEF 54%,#BDE7F9 96%) 0 0/100% 1.12em;
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 3px 0 rgba(5,24,42,.75)) drop-shadow(0 8px 14px rgba(5,24,42,.35));
+}
+h3{font-size:1.2rem; color:var(--gold)}
+
+/* ---------- what the game's menus are made of ---------- */
+.plate{
+  border:25px solid transparent; border-image:url(sea/plate-menu.webp) 75 fill/25px;
+  filter:drop-shadow(0 12px 18px rgba(3,15,28,.4));
+}
+.key{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:0 6px;
+  border:19px solid transparent; border-image:url(sea/plate-menu.webp) 75 fill/19px;
+  background:none; font-family:var(--letters); font-size:1.02rem; letter-spacing:.03em; line-height:1;
+  color:var(--ice); text-decoration:none; cursor:pointer; transition:transform .12s ease, filter .12s ease;
+}
+.key img{width:30px; height:30px; margin:-8px 0}
+.key:hover{transform:translateY(-2px); filter:brightness(1.18)}
+.key:active{transform:translateY(1px)}
+.get{
+  position:relative; display:flex; align-items:center; justify-content:center; gap:12px;
+  width:min(330px,86vw); aspect-ratio:843/249; margin:0 auto; padding-bottom:4px;
+  background:url(sea/plate-dive.webp) center/100% 100% no-repeat;
+  font-family:var(--letters); font-size:min(1.7rem,7.4vw); letter-spacing:.02em; color:var(--white); text-decoration:none;
+  filter:drop-shadow(0 8px 10px rgba(3,20,40,.4)); transition:transform .14s ease, filter .14s ease;
+}
+.get img{width:min(30px,8vw); height:auto}
+.get span{
+  background:linear-gradient(180deg,#fff 40%,#8AD3F4 56%,#D9F4FF 100%);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+}
+.get:hover{transform:translateY(-3px) scale(1.015); filter:drop-shadow(0 12px 14px rgba(3,20,40,.45)) brightness(1.06)}
+.get:active{transform:translateY(1px)}
+.tag{
+  display:inline-block; margin-bottom:14px; padding:7px 13px 6px; border-radius:7px;
+  font-family:var(--letters); font-size:.86rem; letter-spacing:.05em; line-height:1; color:#3A2203;
+  background:linear-gradient(180deg,#FFD968,#F0A92E); box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 3px 0 #7A4A0C;
+}
+.phone{
+  display:block; width:clamp(190px,58vw,270px); height:auto; border-radius:26px;
+  border:7px solid #0A1E33; background:#0A1E33;
+  box-shadow:0 0 0 2px #3E6A86,0 26px 46px -14px rgba(2,12,24,.8);
+}
+
+/* One with a working menu in it: the frame goes round the outside. */
+.phone.pane{box-sizing:content-box; width:clamp(176px,calc(58vw - 14px),256px)}
+
+/* ---------- the bar ---------- */
+.bar{
+  position:fixed; z-index:20; inset:0 0 auto; display:flex; align-items:center; gap:clamp(12px,2.4vw,30px);
+  padding:9px clamp(14px,3vw,34px); transition:background .25s ease, box-shadow .25s ease;
+}
+.bar::after{content:""; position:absolute; inset:auto 0 0; height:3px; background:linear-gradient(90deg,#4B7C99,#8FC0D8 50%,#4B7C99); opacity:0; transition:opacity .25s ease}
+.bar.is-down{background:#0B2239; box-shadow:0 8px 22px rgba(3,15,28,.45)}
+.bar.is-down::after{opacity:1}
+.bar a{color:var(--white); text-decoration:none; font-family:var(--letters); font-size:1rem; letter-spacing:.04em; text-shadow:0 1px 2px rgba(5,24,42,.85),0 0 7px rgba(5,60,92,.8)}
+.bar a:hover{color:var(--gold)}
+.bar .home{margin-right:auto; opacity:0; visibility:hidden; transform:translateY(-10px); transition:opacity .25s ease, transform .25s ease, visibility .25s ease}
+.bar .home img{display:block; width:auto; height:44px}
+.bar.is-down .home{opacity:1; visibility:visible; transform:none}
+.bar .insta{display:flex; align-items:center; gap:8px; min-height:44px}
+.bar .insta img{width:30px; height:30px; filter:drop-shadow(0 2px 2px rgba(5,24,42,.5))}
+.bar .go{padding:10px 16px 9px; white-space:nowrap; border-radius:9px; color:#3A2203; text-shadow:none; background:linear-gradient(180deg,#FFD968,#F0A92E); box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 3px 0 #7A4A0C}
+.bar .go:hover{color:#3A2203; filter:brightness(1.07)}
+@media (max-width:760px){.bar .way{display:none}}
+
+/* ---------- the reef, where the game's title is ---------- */
+.reef{
+  --scene:max(100vw,940px);
+  position:relative; overflow:hidden; isolation:isolate;
+  background:linear-gradient(180deg,#45D6DE 0%,#12A7C8 8%,#0690BD 17%,#037CB0 33%,#01679E 50%,#015389 67%,#014375 84%,#023864 100%);
+}
+.reef > .surface,.reef > .surface::after{
+  position:absolute; inset:0 0 auto; height:112px; background:url(sea/surface-1.webp) center top/864px 112px repeat-x;
+}
+.reef > .surface::after{content:""; background-image:url(sea/surface-2.webp); animation:ripple 2.6s ease-in-out infinite alternate}
+@keyframes ripple{from{opacity:0}to{opacity:1}}
+.rays{position:absolute; inset:-60px 0 0; overflow:hidden; mix-blend-mode:screen; pointer-events:none; -webkit-mask:linear-gradient(#000 30%,transparent 92%); mask:linear-gradient(#000 30%,transparent 92%)}
+.rays i{
+  position:absolute; top:-6%; left:var(--x); width:var(--w); height:112%; transform-origin:50% 0; transform:rotate(var(--lean));
+  background:linear-gradient(90deg,transparent,rgba(190,244,255,.55) 42%,rgba(214,250,255,.62) 55%,transparent);
+  opacity:var(--most); animation:shaft var(--s) ease-in-out infinite alternate;
+}
+@keyframes shaft{
+  from{opacity:calc(var(--most)*.35); transform:rotate(calc(var(--lean) - 1.8deg)) scaleX(.8)}
+  to{opacity:var(--most); transform:rotate(calc(var(--lean) + 1.8deg)) scaleX(1.12)}
+}
+.reef .far,.reef .back,.reef .garden{
+  position:absolute; left:50%; bottom:0; width:var(--scene); max-width:none; height:auto; transform:translateX(-50%); pointer-events:none;
+}
+.reef .garden{bottom:-1px}
+.reef canvas{position:absolute; inset:0; width:100%; height:100%}
+.reef-inner{
+  position:relative; min-height:min(100svh,1040px); padding:clamp(74px,10svh,104px) 20px calc(var(--scene)*.088 + 30px);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+}
+
+/* The title's logo, laid the way the game lays it: the bubbles, the periscope,
+   and the letters over both. `--p` is one point of it, and tools/sitelogo.py
+   makes the pictures and prints where each goes in those. */
+h1{margin:0}
+.logo{
+  --p:min(1.5px,calc((100vw - 40px)/350),calc(38svh/240));
+  position:relative; display:block; width:calc(350*var(--p)); margin:0 auto;
+}
+.logo img{position:relative; display:block; width:100%; height:auto}
+.logo i{position:absolute; background-repeat:no-repeat}
+/* It looks one way and the other and then ducks, in the game's own time. */
+.scope{
+  left:calc(179.67*var(--p)); top:calc(-1.33*var(--p));
+  width:calc(61*var(--p)); height:calc(62*var(--p));
+  background-image:url(logo-scope.webp); background-size:1100% 100%;
+  animation:look 11.12s steps(5) infinite, duck 11.12s ease-in-out infinite;
+}
+@keyframes look{
+  0%,22.75%{background-position:0 0}
+  25.9%,43.26%{background-position:50% 0}
+  46.4%,59.26%{background-position:100% 0}
+  62.41%,96.85%{background-position:50% 0}
+}
+@keyframes duck{
+  0%,64.75%,91.73%{transform:none}
+  70.14%,84.53%{transform:translateY(calc(9*var(--p)))}
+}
+/* Where it comes from, how big it is, how far up it goes in how many seconds,
+   and how far on its way it is to begin with, which is where it rests. */
+.air{
+  left:calc(var(--x)*var(--p)); top:calc(var(--y)*var(--p));
+  width:calc(var(--d)*var(--p)); height:calc(var(--d)*var(--p));
+  background-image:url(logo-bubble.webp); background-size:100% 100%;
+  transform:translateY(calc(var(--up)*var(--lag)*-1*var(--p)));
+  animation:rise calc(var(--s)*1s) calc(var(--s)*var(--lag)*-1s) linear infinite;
+}
+@keyframes rise{
+  0%{transform:none; opacity:0}
+  12.5%,75%{opacity:1}
+  100%{transform:translateY(calc(var(--up)*-1*var(--p))); opacity:0}
+}
+.reef .lead{
+  margin:18px auto 0; max-width:36ch; color:var(--white); font-weight:800; text-wrap:balance;
+  font-size:clamp(1.15rem,2.7vw,1.5rem); line-height:1.35; text-shadow:0 2px 6px rgba(2,38,68,.75);
+}
+.berth{width:clamp(96px,13svh,140px); height:clamp(64px,10.5svh,104px); margin:clamp(8px,2svh,22px) 0}
+.small{margin:12px auto 0; font-size:.98rem; font-weight:800; color:var(--white); text-shadow:0 1px 5px rgba(2,38,68,.9)}
+
+/* ---------- the layers under it: a roof, open water, and a floor ---------- */
+.layer{position:relative; isolation:isolate; overflow:hidden; padding:calc(var(--wide)/9 + 34px) 20px calc(var(--wide)*.0864 + 30px)}
+.layer::before,.layer::after{content:""; position:absolute; z-index:-1; left:50%; width:var(--wide); transform:translateX(-50%); background:center/100% 100% no-repeat}
+.layer::before{top:-1px; height:calc(var(--wide)/9)}
+.layer::after{bottom:-1px; height:calc(var(--wide)*.0864)}
+.layer .scene{
+  position:absolute; z-index:-2; left:50%; bottom:0; width:max(100vw,1200px); aspect-ratio:600/426; transform:translateX(-50%);
+  background:center bottom/100% auto no-repeat;
+  -webkit-mask:linear-gradient(transparent,#000 30%); mask:linear-gradient(transparent,#000 30%);
+}
+.layer.kelp{background:linear-gradient(180deg,#4BBBCB,#2C8DA8 45%,#176180)}
+.layer.kelp::before{background-image:url(sea/stack-roof-reef.webp)}
+.layer.kelp::after{background-image:url(sea/stack-floor-kelp.webp)}
+.layer.kelp .scene{background-image:url(sea/far-kelp.webp)}
+.layer.city{background:linear-gradient(180deg,#2A5570,#234B68 45%,#1B3753)}
+.layer.city::before{background-image:url(sea/stack-roof-wreck.webp)}
+.layer.city::after{background-image:url(sea/stack-floor-lost-city.webp)}
+.layer.city .scene{background-image:url(sea/far-lost-city.webp)}
+
+.row{max-width:1040px; margin:0 auto; display:flex; align-items:center; justify-content:center; gap:clamp(28px,6vw,76px)}
+.row > .words{flex:0 1 480px; min-width:0}
+.words strong{color:var(--white); font-weight:800}
+.over{text-shadow:0 1px 3px rgba(4,30,50,.7); font-size:1.08rem; font-weight:700; color:var(--white)}
+.ticks{list-style:none; margin:20px 0 0; padding:0; display:grid; gap:9px}
+.ticks li{display:flex; align-items:center; gap:11px; font-weight:800; color:var(--white)}
+.ticks li::before{content:""; flex:none; width:24px; height:24px; background:url(sea/bubble-3.webp) center/contain no-repeat}
+@media (max-width:800px){
+  .row{flex-direction:column; text-align:center}
+  .row > .words{flex:none; width:100%; max-width:520px}
+  .row.late > .words{order:-1}
+  .ticks{justify-content:center}
+  .ticks li{text-align:left}
+}
+
+/* ---------- the dive ---------- */
+.dive{position:relative; background:#0A1C2E; text-align:center}
+.head p{text-wrap:balance}
+.dive .head{position:relative; padding:44px 20px 30px; max-width:760px; margin:0 auto}
+.window{position:relative; height:clamp(400px,62svh,700px); overflow:hidden; background:#12667E}
+.window canvas{display:block; width:100%; height:100%}
+.gauge{
+  position:absolute; inset:clamp(74px,21%,140px) 0 auto; pointer-events:none; font-family:var(--letters); line-height:1;
+  font-size:clamp(2.7rem,8vw,4.6rem); color:#fff; font-variant-numeric:tabular-nums;
+  filter:drop-shadow(0 3px 0 rgba(6,32,54,.95)) drop-shadow(0 0 2px rgba(6,32,54,1)) drop-shadow(0 6px 12px rgba(6,32,54,.5));
+}
+.gauge small{font-size:.42em; margin-left:.2em}
+.label{
+  position:absolute; left:50%; bottom:20px; width:min(560px,calc(100% - 24px)); transform:translateX(-50%); padding:0 4px;
+}
+.label b{display:block; font-family:var(--letters); font-size:1.35rem; line-height:1.1; letter-spacing:.03em; color:var(--gold)}
+.label span{display:block; margin-top:5px; font-size:.98rem; line-height:1.35; min-height:2.7em; display:grid; place-items:center}
+.hold{
+  position:absolute; right:14px; top:14px; width:50px; height:50px; padding:0; border:0; border-radius:11px; cursor:pointer;
+  background:rgba(13,41,68,.9); box-shadow:inset 0 0 0 3px #6FA3BF,0 4px 10px rgba(3,15,28,.4);
+}
+.hold::before{content:""; position:absolute; inset:15px 16px; border:solid #fff; border-width:0 6px}
+.hold.is-held{right:auto; left:50%; top:50%; width:84px; height:84px; transform:translate(-50%,-50%); border-radius:16px}
+.hold.is-held::before{inset:22px 23px 22px 29px; border:0; background:#fff; clip-path:polygon(0 0,100% 50%,0 100%)}
+/* On a phone what it says goes under the picture, and leaves the gaps clear. */
+@media (max-width:700px),(max-height:520px){
+  .window{--tall:clamp(270px,48svh,470px); height:auto; overflow:visible; background:none}
+  .window canvas{height:var(--tall)}
+  .gauge{inset:calc(var(--tall)*.21) 0 auto}
+  .hold.is-held{top:calc(var(--tall)/2)}
+  .label{position:relative; bottom:auto; margin-top:-12px}
+}
+@media (max-width:360px){.label span{min-height:4.05em}}
+.bands{
+  position:relative; list-style:none; margin:0 auto; padding:18px 14px 26px; max-width:1240px; display:flex; gap:6px;
+  overflow-x:auto; scrollbar-width:none;
+}
+.bands::-webkit-scrollbar{display:none}
+.bands li{flex:1 0 92px}
+.bands button{
+  width:100%; padding:10px 2px 9px; border:0; border-radius:12px; cursor:pointer; background:none;
+  font-family:var(--letters); font-size:.76rem; letter-spacing:.03em; line-height:1.1; color:var(--mist);
+}
+.bands i{
+  display:block; width:56px; height:56px; margin:0 auto 7px; background:url(sea/bands.webp) calc(var(--n)*100%/11) 0/1200% 100%;
+  transition:transform .15s ease;
+}
+.bands button:hover i{transform:translateY(-3px) scale(1.06)}
+.bands button[aria-current]{color:var(--gold); background:rgba(111,163,191,.18); box-shadow:inset 0 0 0 2px rgba(245,185,58,.75)}
+
+/* ---------- inside the boat ---------- */
+.boat{position:relative; background:#0B2340 url(sea/room-wall.webp) center top/192px}
+.edge{
+  position:relative; z-index:1; height:44px;
+  background:
+    repeating-linear-gradient(115deg,#F2B233 0 22px,#14253A 22px 44px) center 14px/100% 14px no-repeat,
+    linear-gradient(180deg,#0A1C2E 0 3px,#7FB0CA 3px 6px,#3F6C88 6px 34px,#23455F 34px 39px,#0A1C2E 39px);
+}
+.deck{position:relative; overflow:hidden; padding:clamp(56px,7vw,92px) 20px; box-shadow:inset 0 0 120px rgba(3,14,28,.55)}
+.deck + .deck::before{content:""; position:absolute; inset:0 0 auto; height:18px; background:linear-gradient(180deg,#0A1C2E 0 2px,#6FA3BF 2px 5px,#35607C 5px 14px,#0A1C2E 14px)}
+.deck > .middle{position:relative; z-index:1; max-width:960px; margin:0 auto}
+.deck .head{max-width:660px; margin:0 auto 30px; text-align:center}
+/* A corner of the room on either side of a wide screen, a different one on
+   each. A unit of a room is a share of its height, so it fills whatever there
+   is. */
+/* As tall as it takes to reach the side of the screen, if that is more. */
+.wing{position:absolute; top:0; height:max(100%,calc((50vw - 494px)*1040/492)); aspect-ratio:492/1040; container-type:size; display:none}
+.wing.left{right:calc(50% + 494px)}
+.wing.right{left:calc(50% + 494px)}
+@media (min-width:1240px){.wing{display:block}}
+/* How tall a unit of it is, --u, comes with each room. */
+.room-art{position:absolute; inset:0; overflow:hidden; isolation:isolate}
+.room-art i{position:absolute; background-repeat:no-repeat}
+.thing{position:absolute; left:0; top:0; width:0; height:0}
+.room-art .light,.room-art .puff,.room-art .spark{z-index:9999; background-size:100% 100%; mix-blend-mode:screen}
+.room-art .puff{mix-blend-mode:normal}
+.room-art .spark{border-radius:50%}
+.glass{position:absolute; overflow:hidden; background:url(sea/far-reef.webp) center 78%/260% auto no-repeat,linear-gradient(180deg,#4BBBCB,#12667E)}
+.glass i{top:32%; left:0}
+
+/* The Hangar */
+.hangar{display:grid; grid-template-columns:minmax(0,370px) minmax(0,1fr); gap:22px; align-items:stretch}
+.stage{display:flex; flex-direction:column; text-align:center}
+.stage .bay{
+  position:relative; flex:1 1 auto; min-height:264px; border:20px solid transparent;
+  border-image:url(sea/tank-frame.webp) 60/20px;
+}
+.stage .bay::before{
+  content:""; position:absolute; inset:-9px; border-radius:7px;
+  background:url(sea/floor-reef.webp) center bottom/288px 75px repeat-x,url(sea/far-reef.webp) center bottom/auto 118% no-repeat,
+    linear-gradient(180deg,#5CC9D6,#1F7F9D 60%,#0F5673);
+}
+.stage canvas{position:absolute; inset:-9px; width:calc(100% + 18px); height:calc(100% + 18px)}
+.stage .plate{margin-top:14px}
+.stage h3{font-size:1.65rem; line-height:1.1; overflow-wrap:anywhere}
+.stage .cost{display:flex; align-items:center; justify-content:center; gap:9px; min-height:38px; margin:6px 0 0; font-weight:800; color:var(--white)}
+.stage .where{margin:0; font-size:.9rem; font-weight:700; color:var(--mist)}
+.stage nav{display:flex; align-items:center; justify-content:space-between; margin-top:12px; font-family:var(--letters); font-size:.98rem; color:var(--mist)}
+.step{width:50px; height:44px; border:0; border-radius:10px; cursor:pointer; font-family:var(--letters); font-size:1.45rem; line-height:1; color:#3A2203; background:linear-gradient(180deg,#FFD968,#F0A92E); box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 3px 0 #7A4A0C}
+.step:active{transform:translateY(2px); box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 0 #7A4A0C}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px}
+.chip{padding:8px 10px 7px; border:0; border-radius:8px; cursor:pointer; font-family:var(--letters); font-size:.8rem; letter-spacing:.03em; line-height:1; color:var(--mist); background:#17405F; box-shadow:inset 0 0 0 1px rgba(143,192,216,.25)}
+.chip[aria-pressed="true"]{color:#3A2203; background:var(--brass)}
+.shelf{
+  list-style:none; margin:0; padding:3px; height:min(470px,60svh); overflow-y:auto;
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(108px,1fr)); gap:8px; align-content:start; scrollbar-color:#6FA3BF transparent;
+}
+.slot{width:100%; height:100%; padding:11px 4px 8px; border:0; border-radius:10px; cursor:pointer; text-align:center; color:var(--ice); background:linear-gradient(180deg,#2C5C7B,#1C4562); box-shadow:inset 0 0 0 2px #0A2138,inset 0 4px 0 -1px rgba(160,208,230,.28)}
+.slot:hover{filter:brightness(1.15)}
+.slot[aria-current="true"]{box-shadow:inset 0 0 0 3px var(--brass)}
+.slot b{display:block; font-family:var(--letters); font-size:.8rem; letter-spacing:.02em; line-height:1.15; overflow-wrap:anywhere}
+.slot small{display:block; margin-top:3px; font-size:.7rem; font-weight:700; line-height:1.25; color:var(--mist)}
+/* `--s` is so many pixels to a cell of a hull, or to a point of an anchor or
+   the coin. */
+.hull{
+  --s:1.7; display:block; margin:0 auto 8px; width:calc(53px*var(--s)); height:calc(38px*var(--s));
+  background:url(hulls.webp) calc(-53px*var(--s)*var(--col,0)) calc(-38px*var(--s)*var(--row,0))/calc(530px*var(--s)) auto no-repeat;
+}
+.medal,.coin{--s:1; display:block; flex:none; background-repeat:no-repeat}
+.medal{width:calc(33px*var(--s)); height:calc(33px*var(--s)); background-image:url(anchors.webp); background-size:1200% 100%; background-position:calc(var(--i)*100%/11) 0}
+.coin{width:calc(35px*var(--s)); height:calc(35px*var(--s)); background-image:url(coin.webp); background-size:100% 100%}
+@media (max-width:860px),(pointer:coarse){.chips button{min-height:42px; padding:0 13px}}
+@media (max-width:860px){
+  .hangar{grid-template-columns:minmax(0,1fr)}
+  .chips{flex-wrap:nowrap; margin:0 -6px 12px; padding:2px 6px 4px; overflow-x:auto; scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chips button{flex:none}
+  .shelf{height:min(340px,50svh); grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
+  .shelf .hull{--s:1.5}
+  .stage .bay{min-height:232px}
+  .stage .bay::before{background-size:288px 75px,cover,auto}
+}
+
+/* A sub to scan */
+.code{display:flex; align-items:center; gap:18px; margin-top:22px; text-align:left}
+.code img{flex:none; width:142px; height:142px; padding:0; border-radius:8px; background:#fff; image-rendering:pixelated}
+.code p{font-size:.97rem; line-height:1.45}
+.code a{padding:12px 0; color:var(--gold)}
+
+/* The aquarium */
+.tank{position:relative; height:clamp(330px,52vw,520px); border:22px solid transparent; border-image:url(sea/tank-frame.webp) 60/22px; filter:drop-shadow(0 16px 24px rgba(3,15,28,.5))}
+.tank canvas{position:absolute; inset:-10px; width:calc(100% + 20px); height:calc(100% + 20px); border-radius:8px; cursor:pointer; touch-action:manipulation}
+.tank-keys{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:14px 0 26px}
+
+/* The rest of the boat */
+.rooms{display:flex; justify-content:safe center; gap:18px; margin:0 -20px; padding:12px 20px 18px; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-color:#6FA3BF transparent}
+.rooms figure{flex:none; margin:0; scroll-snap-align:center; text-align:center}
+.pane{position:relative; aspect-ratio:476/1032; container-type:size; overflow:hidden; background:#0B2340}
+.rooms .pane{height:clamp(min(480px,88svh),72svh,780px); border-radius:26px; box-shadow:0 0 0 3px #0A1C2E,0 0 0 7px #4B7C99,0 0 0 9px #0A1C2E}
+.rooms figcaption{margin-top:18px; font-family:var(--letters); font-size:.98rem; letter-spacing:.03em; color:var(--mist)}
+
+.pane .menu{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+
+/* ---------- anchors, coins and the board ---------- */
+.anchors{list-style:none; margin:18px 0 0; padding:0; display:grid; grid-template-columns:repeat(6,1fr); gap:14px 4px; text-align:center}
+.anchors .medal{--s:1.45; margin:0 auto 5px}
+.anchors b{display:block; font-family:var(--letters); font-size:.68rem; letter-spacing:.02em; line-height:1.15}
+.pair{max-width:1040px; margin:clamp(40px,6vw,66px) auto 0; display:grid; grid-template-columns:3fr 2fr; gap:22px; align-items:stretch}
+.prize{display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center}
+.prize .coin{--s:3.2; margin-bottom:14px}
+.plate h3{margin-bottom:8px}
+.plate p{color:#C6DFEA; font-size:1rem; line-height:1.5}
+@media (max-width:860px){.pair{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.anchors{grid-template-columns:repeat(4,1fr)}}
+
+/* ---------- the reef again ---------- */
+.home-again::before{content:""; position:absolute; z-index:1; top:-1px; left:50%; width:var(--wide); height:calc(var(--wide)/9); transform:translateX(-50%); background:url(sea/stack-roof-ice.webp) center/100% 100% no-repeat}
+.home-again{background:linear-gradient(180deg,#7FC4DE 0%,#2E9DC0 24%,#0B7DAE 48%,#015C93 74%,#023864 100%)}
+.home-again .reef-inner{min-height:0; padding:calc(var(--wide)/9 + 56px) 20px calc(var(--scene)*.3)}
+.keys{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:20px 0 0}
+.facts{max-width:52ch; margin:30px auto 0; font-size:1rem; font-weight:700; color:var(--white); text-shadow:0 1px 4px rgba(2,38,68,.85)}
+.dog{position:absolute; z-index:1; bottom:calc(var(--scene)*.13); left:0; width:128px; height:92px; background:url(sea/churro.webp) 0 0/800% 100%; animation:paddle .6s steps(8,jump-none) infinite, cross 26s linear infinite}
+@keyframes paddle{to{background-position:100% 0}}
+@keyframes cross{from{transform:translateX(-160px)}50%{transform:translateX(50vw) translateY(-16px)}to{transform:translateX(calc(100vw + 40px))}}
+footer{padding:26px 20px 40px; text-align:center; background:#0A1C2E; border-top:3px solid #C98A3B; font-size:.92rem; color:#86A9B8}
+footer nav{display:flex; flex-wrap:wrap; justify-content:center; gap:0 18px; margin-bottom:10px}
+footer a{padding:10px 4px; color:var(--ice); font-weight:800; text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer p{margin:4px 0; font-size:.84rem}
+
+/* ---------- a page of plain words ---------- */
+.paper{background:#0B2340 url(sea/room-wall.webp) center top/192px}
+.paper header{position:relative; overflow:hidden; padding:26px 20px 74px; text-align:center; background:linear-gradient(180deg,#45D6DE,#12A7C8 30%,#037CB0)}
+.paper header::after{content:""; position:absolute; left:50%; bottom:-1px; width:var(--wide); height:calc(var(--wide)*.05); transform:translateX(-50%); background:url(sea/stack-floor-kelp.webp) center top/100% auto no-repeat}
+.paper header img{display:block; width:190px; height:auto; margin:0 auto 14px}
+.paper h1{font-family:var(--letters); font-size:clamp(1.8rem,6vw,2.6rem); line-height:1.1; color:#fff; text-shadow:0 3px 0 rgba(5,24,42,.6)}
+.paper .updated{margin:8px 0 0; font-weight:800; color:#fff; text-shadow:0 1px 4px rgba(2,38,68,.8)}
+.paper main{max-width:760px; margin:0 auto; padding:34px 20px 60px}
+.paper main .plate{padding:6px clamp(0px,2.4vw,20px)}
+.paper h2{margin:34px 0 10px; font-size:1.45rem; background:none; -webkit-text-fill-color:currentColor; color:var(--gold); filter:none}
+.paper h2:first-child{margin-top:4px}
+.paper main p,.paper main li{color:#CBE2EC}
+.paper main li{margin-bottom:6px}
+.paper main ul{padding-left:22px; margin:0 0 14px}
+.paper main strong{color:#fff}
+.paper main a{color:#7FD6F0}
+
+/* An upright phone sees only the middle of the reef, and is sent only that. */
+@media (max-width:460px){
+  .reef .back,.reef .garden{width:calc(var(--scene)/2)}
+  .reef .small{max-width:22ch; text-wrap:balance}
+}
+
+/* What is further down the page waits until it is nearly scrolled to. */
+.is-lazy :is(.layer,.home-again):not(.is-near)::before,.is-lazy .layer:not(.is-near)::after,
+.is-lazy :is(.layer,.dive,.deck):not(.is-near) :is(.scene,.bands i,.hull,.medal,.coin){background-image:none!important}
+
+/* A phone lying down: the button is on the first screen, and the boat is not. */
+@media (max-height:480px){
+  .reef-inner{padding-top:68px}
+  .logo{--p:min(1.5px,calc(32svh/240))}
+  .reef .lead{max-width:none; margin-top:10px}
+  .berth{display:none}
+  .reef .get{margin-top:10px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important; transition:none!important}
+  .dog{left:12%}
+}

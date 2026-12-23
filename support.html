@@ -1,48 +1,30 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="soon">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sinky Sub Support</title>
-<style>
-    :root { color-scheme: light dark; }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; padding: 48px 24px 96px;
-      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
-      color: #16242e; background: #f2f5f6;
-      -webkit-text-size-adjust: 100%;
-    }
-    main { max-width: 660px; margin: 0 auto; }
-    h1 { font-size: 30px; line-height: 1.15; margin: 0 0 6px; letter-spacing: -.01em; }
-    .updated { color: #6d818b; font-size: 14px; margin: 0 0 34px; }
-    h2 { font-size: 19px; margin: 34px 0 8px; letter-spacing: -.005em; }
-    p, li { color: #33474f; }
-    ul { padding-left: 20px; }
-    li { margin-bottom: 5px; }
-    a { color: #0f6e7c; }
-    footer {
-      margin-top: 52px; padding-top: 20px;
-      border-top: 1px solid #d9e2e5; font-size: 13px; color: #6d818b;
-    }
-    @media (prefers-color-scheme: dark) {
-      body { color: #e3edef; background: #0c1a22; }
-      p, li { color: #a6bac2; }
-      .updated, footer { color: #7d949d; }
-      a { color: #57c2cf; }
-      footer { border-top-color: #1d3743; }
-    }
-</style>
+<meta name="theme-color" content="#12A7C8">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="site.css">
 </head>
-<body>
+<body class="paper">
+<header>
+  <a href="/" aria-label="Back to the front page"><img src="logo.webp" alt="" width="1050" height="718"></a>
+  <h1>Support</h1>
+  <p class="updated">A one-life diving game for iPhone and iPad</p>
+</header>
 <main>
-<h1>Sinky Sub Support</h1>
-<p class="updated">A one-life diving game for iPhone and iPad</p>
+<div class="plate">
+<p class="when-soon"><strong>This page is about version 1.3, which is on its way.
+Some of what it describes isn't in the game yet.</strong></p>
 
 <h2>How to play</h2>
 <p>Your submarine floats upward on its own. Tap anywhere to fire the thrusters
-and dive. Thread the gaps and stay off the cave roof. That is the only surface
-that ends a run. The seabed is scenery; sinking into it is safe.</p>
+and dive. Thread the gaps and stay off the cave roof: hitting the roof, or
+either side of a gap, ends the run. The seabed is scenery; sinking into it is
+safe.</p>
 <p>Your score is how far down you got, in metres. One life per dive.</p>
 <p>The dive runs through twelve bands of water, from the reef at the top to
 the glaciers. On the first lap the gaps close up and the water picks up speed
@@ -58,7 +40,7 @@ flies your own boat, so you can feel the controls without spending a run.</p>
 
 <h2>The Hangar</h2>
 <p>The submarine button on the title screen opens the Hangar: every hull in the
-game on one shelf, 101 of them. Twenty unlock by reaching a depth, four in
+game on one shelf, 102 of them. Twenty unlock by reaching a depth, four in
 each of the first five bands. Seventy-seven are bought with anchors, one for
 each band, named for it and earned from the depth it opens at: REEF at 100 M,
 KELP at 200, MINEFIELD at 400, KRAKEN at 600, GROTTO at 800, SARGASSO at
@@ -67,7 +49,7 @@ CORE at 2050 and GLACIERS at 2300. Every dive banks the anchor of the band it
 ended in, whichever lap that was and not just your best dive, and each anchor
 buys its own band's hulls.</p>
 <p>One hull, ATLAS, is bought with ATLAS coins rather than anchors, and a coin
-is paid for a full lap of the route. Three more are hidden, and the shelf will
+is paid for a full lap of the route. Four more are hidden, and the shelf will
 not say how to reach them.</p>
 <p>The whole shelf, with every price, is on <a href="index.html#hangar">the
 front page</a>.</p>
@@ -75,23 +57,78 @@ front page</a>.</p>
 <h2>Drawing your own</h2>
 <p>On the end of the Hangar shelf are five drawing slots. The first comes with
 the game; the other four are a single purchase.</p>
-<p>Open a slot and tap the brush. You get the hull on a grid, twenty-seven
-colours, a block brush the size of a fingertip, a fine brush for single pixels,
-a fill bucket and an undo. Tap the magnifying glass to lay a glass over the
-grid that shows it three times the size: paint on the glass and the paint goes
-where the glass shows it, drag the brass rim to move it, and tap the magnifying
-glass again to put it away. Pinch to zoom in and slide the grid with two fingers. Everything inside the submarine's
-outline is yours to paint, the lookout window included. Paint over it, redraw
-it, or leave the hull blank where it was. The outline itself, the periscope and
-the propeller stay as they are, because the outline is the shape the game
-measures your crashes against.</p>
-<p>Tap EDIT beside the name at the top to rename it on the game's own keyboard:
-twelve characters, letters and digits. Saving equips what you drew. Your drawings and
-their names are yours alone, and are never shown to anyone else.</p>
+<p>Open a slot and tap the brush. The boat comes up large, and you draw on it
+with a finger. What you draw with is sorted into tabs:</p>
+<ul>
+<li><strong>COAT</strong> paints the whole boat at once, with twelve to choose
+from in colours you pick. PLATES and WINDOW are here too, and take the seams
+and rivets or the round window off and put them back.</li>
+<li><strong>DRAW</strong> has a pen, a brush, a ribbon, a trail of one shape, a
+spray and a rubber, in six sizes, and then a bucket, and a blob that fills in
+whatever you draw round.</li>
+<li><strong>SHAPES</strong> has twenty-seven to put on. Tap the boat to drop
+one, or drag to make it bigger and turn it.</li>
+<li><strong>MOVE</strong> picks up anything you have drawn. Drag it, pull its
+knob to size and turn it, bring it forward, send it behind, copy it, flip it,
+put it on both sides or drop it in the bin.</li>
+</ul>
+<p>There are forty-eight colours. The mirror button draws on both sides at
+once, a line held still at its end tidies itself, and undo and redo step back
+and forward. Pinch to zoom in and move about with two fingers.</p>
+<p>Everything inside the submarine's outline is yours to paint. The outline
+itself, the periscope and the propeller stay as they are, because the outline
+is the shape the game measures your crashes against.</p>
+<p>Tap the name to change it on the game's own keyboard: up to twelve letters,
+numbers, spaces and dashes. The tick keeps your sub and equips it. If you leave
+the game halfway through, the drawing is still there when you open that slot
+again. Your drawings and their names stay on your devices and in your own
+iCloud unless you share them.</p>
+
+<h2>Sharing a sub</h2>
+<p>Pick a sub you drew on the Hangar shelf and tap the share button. A card
+comes up with a square code on it. A friend can point their iPhone's Camera at
+it, or open an empty slot in their own Hangar and tap the scan button there.
+Tap the share button on the card to send the sub as a link instead.</p>
+<p>Your friend picks the slot it goes in. The code and the link hold the whole
+drawing, so there is no account to make, and the drawing is not kept anywhere
+on the way.</p>
+
+<h2>The aquarium</h2>
+<p>AQUARIUM on the title screen is a tank of your own. Everybody has a small
+one, with the hull they have equipped and two fish on the reef. A single
+purchase opens the rest: hulls, sea life, plants, ornaments, and the water and
+the sand of every band.</p>
+<p>Tap something in the tray to put it in the tank, or drag it to where you
+want it. Drag it back to the tray to take it out. A tank holds three hulls,
+sixteen animals and twelve things that stand on the sand, and only hulls you
+have unlocked or drawn can go in.</p>
+<p>There is a widget of it for your Home Screen, in the list of widgets under
+Sinky Sub. It shows your tank, and a tap on it opens the tank in the game. From
+iOS 17 everybody swims in it, and the food tin on it feeds the fish. Your iPhone
+decides how often a widget is refreshed, so now and then they may rest for a
+while. If your iPhone has Reduce Motion on, in Settings under Accessibility and
+then Motion, the widget stands still.</p>
 
 <h2>Common questions</h2>
 <p><strong>Some submarines show "???" instead of how to unlock them.</strong><br>
 That is intended. A few hulls are hidden and unlock by other means.</p>
+
+<p><strong>Where did PUFFERFISH, OCTOPUS and TOASTER go?</strong><br>
+Each became something else in 1.3, in the same place on the shelf and at the
+same price: PUFFERFISH is GUMBALL, OCTOPUS is SNOW GLOBE and TOASTER is AXOLOTL.
+If you had one of them, you have the new one in its place.</p>
+
+<p><strong>The subs I drew before 1.3 look smoother.</strong><br>
+They are all still there, with their edges rounded off to match the new hulls.
+Open one, and SQUARES under COAT puts it back the way you painted it.</p>
+
+<p><strong>Can I play in French?</strong><br>
+Yes. The game follows your phone's language, and LANGUAGE in the title screen's
+SETTINGS changes it to English or to French.</p>
+
+<p><strong>The room behind a menu moved when I tapped it.</strong><br>
+It does that. The menus are rooms of the submarine, and nearly everything in
+them answers a tap. A tap on the room never closes the menu.</p>
 
 <p><strong>I played 1.1 and my anchors have changed.</strong><br>
 Every band has an anchor of its own now, and the ones you had came with you
@@ -103,11 +140,11 @@ a dive that ends in the minefield does, so if most of your dives went past
 600 M one or two of them may want a few more MINEFIELD anchors.</p>
 
 <p><strong>The WORLD board asks me to sign in.</strong><br>
-The board is Game Center, which is Apple's rather than mine, and the game does
-not ask for it until you open the board: a sign-in sheet over the title screen
+The board is Game Center, which is Apple's rather than the game's, and the game
+does not ask for it until you open the board: a sign-in sheet over the title screen
 of a game you have just installed is nobody's idea of a good start. Tap SIGN
-IN and Apple takes it from there. After the first time it is silent, and your
-furthest dive goes up at launch without being asked for again.</p>
+IN and Apple takes it from there. After the first time it is silent, and every
+dive goes up as it ends without being asked for again.</p>
 
 <p><strong>My dive is not on the board.</strong><br>
 The board carries your furthest dive, not your last one, so a short run never
@@ -115,29 +152,38 @@ replaces a long one. It is in three parts, on the button in the middle of the
 row under it: ALL TIME, THIS WEEK, and FRIENDS. THIS WEEK starts again every
 Monday, so a dive from last week is on ALL TIME but not on it. FRIENDS reads the
 all-time board too, narrowed to the people you have added in Game Center. If
-the phone has no connection the panel says so, and the dive goes up the next
-time it has one.</p>
+the phone has no connection the panel says so. A dive made without one may miss
+THIS WEEK, but your furthest goes up to ALL TIME the next time you open the
+board with a connection.</p>
 <p><strong>I bought something and got a new phone.</strong><br>
 Open SHOP on the title screen and tap Restore. Purchases are tied to your Apple
 Account rather than to a device, so this works on any phone signed in to the
 same account. Restore is also on each purchase's own page.</p>
 <p><strong>My progress disappeared.</strong><br>
 Your best depth, your anchors, your ATLAS coins, your unlocked hulls, your
-settings and your drawn submarines all sync to your own iCloud, so a new phone
-picks up where the old one left off. Check that the phone is signed in to the
-same Apple Account and that iCloud Drive is on. Purchases are separate and come
-back through Restore, above.</p>
+settings other than the language, your drawn submarines and your aquarium all
+sync to your own iCloud, so a new phone picks up where the old one left off. Check that the phone is
+signed in to the same Apple Account and that iCloud Drive is on. Purchases are
+separate and come back through Restore, above.</p>
 <p><strong>The shop says a purchase is unavailable.</strong><br>
 That normally means the device cannot reach the App Store. Check the connection
 and reopen the shop.</p>
 <p><strong>I bought the extra drawing slots but still see four locked.</strong><br>
-Tap Restore in the shop. If they are still locked after that, write to me with
-the Apple Account email you bought with.</p>
+Tap Restore in the shop. If they are still locked after that, write to the
+address below with the Apple Account email you bought with.</p>
 
 <h2>Contact</h2>
 <p><a href="mailto:support@sinkysub.com">support@sinkysub.com</a></p>
-
-<footer>Copyright &copy; 2026 James Bergeron. All rights reserved.</footer>
+</div>
 </main>
+<footer>
+  <nav aria-label="More">
+    <a href="/">Sinky Sub</a>
+    <a href="https://www.instagram.com/sinkysub/">Instagram</a>
+    <a href="privacy-policy.html">Privacy</a>
+    <a href="mailto:support@sinkysub.com">support@sinkysub.com</a>
+  </nav>
+  <p>Copyright &copy; 2026 James Bergeron. All rights reserved.</p>
+</footer>
 </body>
 </html>

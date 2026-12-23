@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="soon">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,8 +10,9 @@
 <meta property="og:description" content="Somebody drew a submarine in Sinky Sub and sent it to you.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sinkysub.com/sub/">
-<meta property="og:image" content="https://sinkysub.com/shot-title.png">
-<meta name="theme-color" content="#082F3D">
+<meta property="og:image" content="https://sinkysub.com/share.jpg">
+<meta name="theme-color" content="#12A7C8">
+<link rel="icon" href="../icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
@@ -24,16 +25,29 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
-  margin:0; min-height:100vh; min-height:100svh; padding:40px 20px;
+  margin:0; min-height:100vh; min-height:100svh; padding:26px 20px calc(max(100vw,860px)*.27);
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  text-align:center; color:#EAF7FA;
-  font:17px/1.6 Nunito,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  background:#12667E linear-gradient(180deg,#2E96AC 0%,#12667E 45%,#082F3D 100%) no-repeat;
+  text-align:center; color:#fff;
+  font:700 17px/1.6 Nunito,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  text-shadow:0 1px 4px rgba(2,38,68,.8);
+  background:url(../sea/title-garden.webp) center bottom/max(100vw,940px) auto no-repeat,
+    linear-gradient(180deg,#45D6DE 0%,#12A7C8 8%,#0690BD 17%,#037CB0 33%,#01679E 50%,#015389 67%,#014375 84%,#023864 100%);
 }
+/* An upright phone sees only the middle of the reef, and is sent only that. */
+@media (max-width:460px){
+  body{
+    background:url(../sea/title-garden-middle.webp) center bottom/470px auto no-repeat,
+      linear-gradient(180deg,#45D6DE 0%,#12A7C8 8%,#0690BD 17%,#037CB0 33%,#01679E 50%,#015389 67%,#014375 84%,#023864 100%);
+  }
+}
+/* Until 1.3 is on the App Store: see the README. */
+.when-soon,.soon .when-out,.soon #open{display:none}
+.soon .when-soon{display:revert}
+.home img{display:block; width:148px; height:auto; margin:0 auto 14px}
 h1{
-  font-family:"Sinky Sub",Nunito,sans-serif; margin:0 0 10px; line-height:1.15;
-  font-size:clamp(1.9rem,10.5vw,4rem);
-  text-shadow:0 2px 3px rgba(6,32,42,.5), 0 6px 14px rgba(6,32,42,.35);
+  font-family:"Sinky Sub",Nunito,sans-serif; margin:0 0 6px; line-height:1.15;
+  font-size:clamp(1.9rem,10.5vw,3.6rem);
+  text-shadow:0 3px 0 rgba(5,24,42,.6), 0 8px 14px rgba(5,24,42,.35);
   overflow-wrap:anywhere;
 }
 canvas{
@@ -42,25 +56,31 @@ canvas{
 }
 @keyframes bob{from{transform:translateY(5px)}to{transform:translateY(-5px)}}
 @media (prefers-reduced-motion:reduce){canvas{animation:none}}
-p{margin:0 0 12px; max-width:34ch; color:#CFE6EC}
-.buttons{display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin:20px 0 24px}
+p{margin:0 0 12px; max-width:34ch}
+.buttons{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:16px 0 20px}
 .buttons a{
-  background:#0A2530; color:#fff; text-decoration:none; font-weight:700;
-  padding:14px 26px; border-radius:12px; box-shadow:0 4px 0 rgba(4,22,29,.45);
+  display:flex; align-items:center; min-height:56px; padding:0 8px;
+  border:19px solid transparent; border-image:url(../sea/plate-menu.webp) 75 fill/19px;
+  font-family:"Sinky Sub",Nunito,sans-serif; letter-spacing:.03em; line-height:1;
+  color:#D9F1FB; text-decoration:none; text-shadow:none;
 }
-.buttons a.first{background:#F2DFA8; color:#0A2530}
-.buttons a:focus-visible{outline:3px solid #F2DFA8; outline-offset:3px}
-small{color:#A9CBD5; max-width:38ch}
+.buttons a.first{color:#FFE27A}
+.buttons a:hover{filter:brightness(1.18)}
+a:focus-visible{outline:3px solid #FFE27A; outline-offset:3px; border-radius:8px}
+small{max-width:38ch; line-height:1.5}
 small a{color:inherit}
+@media (max-width:460px){small{max-width:26ch}}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
+<a class="home" href="/"><img src="../logo.webp" alt="Sinky Sub" width="1050" height="718"></a>
 <h1 id="name">A sub for you</h1>
 <canvas id="hull" role="img" hidden></canvas>
 <p id="about">Somebody drew a submarine in Sinky Sub and sent it to you.</p>
-<p id="how">Open it in the game to keep it in your Hangar. If you don't have the game yet,
-get it first, then come back to this link.</p>
+<p id="how"><span class="when-out">Open it in the game to keep it in your Hangar. If you don't have the game yet,
+get it first, then come back to this link.</span><span class="when-soon">Keeping a
+sub somebody sent you comes with version 1.3, which is on its way.</span></p>
 <div class="buttons">
   <a class="first" id="open" hidden>Open in Sinky Sub</a>
   <a href="https://apps.apple.com/app/id6800868309">Get it on the App&nbsp;Store</a>
