@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A sub for you, from Sinky Sub</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Somebody drew a submarine in Sinky Sub and sent it to you.">
+<meta property="og:title" content="A sub for you">
+<meta property="og:description" content="Somebody drew a submarine in Sinky Sub and sent it to you.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sinkysub.com/sub/">
+<meta property="og:image" content="https://sinkysub.com/shot-title.png">
+<meta name="theme-color" content="#082F3D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="preload" href="../sinky.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{
+  font-family:"Sinky Sub"; src:url(../sinky.woff) format("woff");
+  font-weight:100 900; font-display:swap;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100vh; min-height:100svh; padding:40px 20px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; color:#EAF7FA;
+  font:17px/1.6 Nunito,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:#12667E linear-gradient(180deg,#2E96AC 0%,#12667E 45%,#082F3D 100%) no-repeat;
+}
+h1{
+  font-family:"Sinky Sub",Nunito,sans-serif; margin:0 0 10px; line-height:1.15;
+  font-size:clamp(1.9rem,10.5vw,4rem);
+  text-shadow:0 2px 3px rgba(6,32,42,.5), 0 6px 14px rgba(6,32,42,.35);
+  overflow-wrap:anywhere;
+}
+canvas{
+  width:min(83vw,424px); height:auto; margin:16px 0 18px;
+  animation:bob 2.2s ease-in-out infinite alternate;
+}
+@keyframes bob{from{transform:translateY(5px)}to{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){canvas{animation:none}}
+p{margin:0 0 12px; max-width:34ch; color:#CFE6EC}
+.buttons{display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin:20px 0 24px}
+.buttons a{
+  background:#0A2530; color:#fff; text-decoration:none; font-weight:700;
+  padding:14px 26px; border-radius:12px; box-shadow:0 4px 0 rgba(4,22,29,.45);
+}
+.buttons a.first{background:#F2DFA8; color:#0A2530}
+.buttons a:focus-visible{outline:3px solid #F2DFA8; outline-offset:3px}
+small{color:#A9CBD5; max-width:38ch}
+small a{color:inherit}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<h1 id="name">A sub for you</h1>
+<canvas id="hull" role="img" hidden></canvas>
+<p id="about">Somebody drew a submarine in Sinky Sub and sent it to you.</p>
+<p id="how">Open it in the game to keep it in your Hangar. If you don't have the game yet,
+get it first, then come back to this link.</p>
+<div class="buttons">
+  <a class="first" id="open" hidden>Open in Sinky Sub</a>
+  <a href="https://apps.apple.com/app/id6800868309">Get it on the App&nbsp;Store</a>
+</div>
+<small>For iPhone and iPad. The whole drawing is inside the link, so this page
+doesn't send it anywhere. <a href="/">More about Sinky Sub</a></small>
+<script>
+// Written by tools/hullsheet.py out of the game's own files. Do not edit.
+const HULL = {"edge":"M39 12.8C45.186 12.8 50.2 17.814 50.2 24C50.2 30.186 45.186 35.2 39 35.2L18 35.2C11.814 35.2 6.8 30.186 6.8 24C6.8 19.718 9.242 15.811 13.09 13.934C14.798 13.101 15.8 12.4 16.2 10C16.49 8.26 17.5 7.1 19.3 7.1L25.7 7.1C27.5 7.1 28.57 8.04 28.75 9.6C28.98 11.6 30.3 12.8 32.6 12.8L39 12.8Z","paints":["ffe8e1ffc5b8ffb0a8e49592c0757897575c6c3c3f","fff2ddffe2abffce96e5b07bc28c5d996a426d4a2c","fdfbe1ffffb6ffec9ee4cb7ec1a45a997d3d6d5827","f7fbd9f1fea0d8f08cb4d4718ab05465893b466126","e9fae3c7f7bface8b08acc9864aa7c45845f2e5e42","e5fcf4beffeea6f0e286d2c862aea84487842d5f5d","e0f7ffb2f0ff9edefa84c1e0669ebe4b799632556b","e2f0ffb8daffa8c6fa92aae07889bd5b68953f496b","f6e8ffe7c6ffd0b4fab29be28e7ec16c609a4b426e","ffebf4ffd1eaffbedee0a2c6ba82a791628367445d","fff4e6ffe9c7fad6b4deb898bb947992715a684f3e","f6fefff8fffff5f8fcd5d8dcaeb0b48188945a606c","ffcfc1fe705bec504cd63543b7103892002a68001a","ffe2c2ffac53ff9236e8761ac85700a03c00732700","fffce2ffe26cfdc634eaa222ca7e16a05c127a460e","e6f5c4bce55a9ad64074be2749a009277d00175800","d4f2ce82db7f56ca701db36100964f00753c005327","d3f8ee80eeda5cdcce32c1b900a09e007c7d005858","c8ebfd63c4f54aaee83796d42378b7135b93073f69","c3e2ff5ba7f74a8ee84077d5365db9284494192e6a","ebd2fcbd81eea26ae28958d26c42b9512e96381d6c","ffd8e4ff95beff7cb4e363a4bf488e9631716b1f50","f5e5cfe5b77fd6a068c18752a46a3b814f275c3618","e2eefdc7d1e1b6bece9ea4b4818695626675434755","f8c4b9cc5041b62c30a50f2a8d002470001a4f000f","f9d3b9df7f39ce621abc4b02a23200811d005c1000","f7e6c2eab850dea028ca8600ae67008b4b00633300","d7e6bc8bb64168a42448920f1f7a00005f00004200","c9e3c45fac5e30984c008741007035005727003d18","c8e9e15dbeaf34aaa0009590007b7b005e61004244","bcdcf23e95cf247cbe1969af105298073c7a022857","b9d4f43c7ccd2c60ba294eab2539951c2778111856","dac6ef8c5ac07040b05e32a5482192351277230855","ffcbd7e56895ce4c88b8377d9a1f6e790b5856033d","e3d3c2a9815796683e87572f73421f5a2f123f1f09","d4dae38995ab747e96646c8452576e3d4155292c3b","dfbab78a373970162665052255001d4200152d000b","e4c5b4a0552e8a38147d280b6b16045407003b0300","e3d2b9a87a38966014884e00753a005c2800411900","c8d3b7607e3640681c2b5c11114c07003a01002700","bdd0bf3e734e165c3a00513300422900321e002112","bbd3d13a7c7b12646800575e00465000353e00232a","b6ccdd2e6691144c7c0e3f7209306205224e021536","b2c3db2a4c8318306c1725631418560e0e4407062f","cabcdc5e3d8842227436186d280c601c044e110136","e8becba0416c86225c77115663004c4c003c350029","d2c5b976583b603e2256321848250e381906260e03","b9bdc738415622283e1d213717182d0f0f22080815"],"ends":["ffd5caffb9aff0a19cd08384a965697f484c6c3c3f","ffe9c2ffd79ff1be87d29c6bab794e8158366d4a2c","fefdc9fff5a9f0da8cd1b66aab8f4a8169316d5827","f4fdbae3f695c4e17d9dc061769b4654732f466126","d6f8cfb8efb799d9a375b98953956c386f4f2e5e42","d0fef1b1f7e794e0d472beb652999437716f2d5f5d","c7f3ffa7e6fc90ceec74aecd578aa83d657e32556b","cbe4ffafcffc9cb7ec8498cd6877a74c577e3f496b","eed5ffdabcfcc0a6ed9e8bd07b6eac5a50824b426e","ffddefffc7e3eeafd1cb90b5a370937a526e67445d","ffeed5fcdfbdebc6a5cba487a481687b5e4b684f3e","f7fffff6fbfde3e6eac0c2c6959aa26c727e5a606c","fe9b89f45e53e04147c5213da307307b002168001a","ffc485ff9e43f28327d6650cb24800873000732700","fff4c4face58f0b02ad88e1cb46c128c500e7a460e","cfec8aa9dd4c85c9325cae17368d041e6900175800","a7e5a36ad27737bd680da357008445006230005327","a5f3e36ce4d345cdc216afaa008c8c006869005858","90d6f955b8ee40a1dd2c86c41a68a30c4c7c073f69","8ac2fb5299ef4581de3b69c62e4fa520387d192e6a","d2a5f4ae74e79460d9794cc45d37a643257f381d6c","ffb3cfff87b9f06eabcf5498a83b7e7e275f6b1f50","eccca3ddaa72ca925cb17745915b306d411f5c3618","d3deeebec7d7a9b0c08e94a3707483515563434755","e08477c03c38ad1c2d9807277d001f5e00144f000f","eba573d66f28c4550dae3d019026006d16005c1000","f0cd83e3ab3ad39212bb75009b5800753e00633300","adcc7878ac31569a183185070e6b00004f00004200","8fc58c45a154168f46007a3a00622d00491f003d18","8dd1c646b3a7179e97008784006b6d004f51004244","77b5df3087c61e72b6145ca20b4688043167022857","74a4df336dc32a56b227429f202f85161f65111856","af8bd57d4cb76638aa52299b3e19832b0d64230855","f195b3d8598ec24082a82a7588146266074956033d","c3a6879f73498e5f367c4b266538184b260d3f1f09","abb4c47d889f6b748c5a6078464b60323547292c3b","b072727c252f6a0d245c021f4b00193600102d000b","bf876a944520832f0f731e075e0e024605003b0300","c3a2729e6c248e56097e43006730004d2000411900","8fa4704e72283461161d530c084204003000002700","779d812866430a563600492e003923002917002112","74a3a2246f71085d63004e56003d46002b3300232a","6b94b32058851145770b3769072857031b41021536","6782ab203d76172a67151e5c11134c0a0a3807062f","8f76ae4f2e7d3b1d702e1166210856160241110136","c079979230637e19596c08515600433f0032350029","9f89746a4a2d5b371d4e2b133f1e0a2e1304260e03","7279892c33491f243a1a1c321313270b0b1b080815"],"pale":[1,2,3,5,10,11],"palette":"ffcd42dea028ffec9eff9236ce621aec504cb62c30ff7cb4ce4c88a26ae24a8ee85cdcce56ca7096683ef5f8fc22283e4aaee89edefa7040b02c60ba34aaa030984c603e229ad640b6bece848ea6545c76","rows":[[9,18,27],[10,18,27],[11,18,27],[12,18,27],[13,18,27],[14,18,27],[15,12,45],[16,12,45],[17,12,45],[18,9,48],[19,9,48],[20,9,48],[21,9,48],[22,9,48],[23,9,48],[24,9,48],[25,9,48],[26,9,48],[27,9,48],[28,9,48],[29,9,48],[30,12,45],[31,12,45],[32,12,45]],"shell":"data:image/webp;base64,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"};
+</script>
+<script>
+// ---------------------------------------------------------------- the link
+//
+// Reads the same bytes the game writes: see Drawing.swift, which says how
+// they are laid out. Anything that isn't a whole drawing leaves the page as
+// it stands, with its words and the way to the App Store.
+
+// The number a coat has when it is a drawing from before there were coats.
+const OLD = 15;
+const PEN = 0, TAPER = 1, BLOB = 2, RIBBON = 3, TRAIL = 4, SPRAY = 5, POUR = 6, RUBBER = 7;
+
+function spoiled() { throw new Error("not a whole drawing"); }
+
+function read(text) {
+  if (!text.endsWith("Z")) spoiled();
+  const code = atob(text.slice(0, -1).replace(/-/g, "+").replace(/_/g, "/"));
+  if (code.length > 1000) spoiled();
+  // So many bits, the highest first, as a number less than `limit`.
+  let at = 0;
+  const take = (count, limit = Infinity) => {
+    let value = 0;
+    for (; count; count--, at++) {
+      if (at >> 3 >= code.length) spoiled();
+      value = value << 1 | code.charCodeAt(at >> 3) >> 7 - (at & 7) & 1;
+    }
+    return value < limit ? value : spoiled();
+  };
+
+  if (take(8) !== 2) spoiled();
+  const letters = Array.from({ length: take(8, 13) }, () => String.fromCharCode(take(8)));
+  const name = letters.join("");
+  if (/[^A-Z0-9 -]/.test(name)) spoiled();
+  const coat = take(4), size = take(2, 3), plates = take(1), porthole = take(1);
+  if (coat >= COATS.length && coat !== OLD) spoiled();
+  const colours = [0, 1, 2].map(() => take(6, PAINTS.length));
+  const cells = coat === OLD ? readCells(take) : null;
+  let stamp, stroke;
+  const things = Array.from({ length: take(7) }, () => take(1)
+    ? stroke = readStroke(take, stroke) : stamp = readStamp(take, stamp));
+  // There may be nothing left but noughts to the end of the byte.
+  const left = code.length * 8 - at;
+  if (left > 7 || take(left)) spoiled();
+  return { name, coat, size, plates, porthole, colours, cells, things };
+}
+
+// In eighths of a cell, from six cells outside the hull's own grid.
+const place = steps => steps / 8 - 6;
+
+// Either kind can say that it looks like the last of its kind.
+function readStamp(take, last) {
+  const look = take(1) ? last || spoiled()
+    : { shape: take(5, SHAPES.length), colour: take(6, PAINTS.length) };
+  const flipped = take(1), mirrored = take(1);
+  const lie = take(1) ? last || spoiled() : { size: take(6), turn: take(6) };
+  return {
+    shape: look.shape, colour: look.colour, flipped, mirrored,
+    size: lie.size, turn: lie.turn, x: place(take(9)), y: place(take(9)),
+  };
+}
+
+function readStroke(take, last) {
+  let look = last;
+  if (!take(1)) {
+    look = { brush: take(3), colour: take(6, PAINTS.length) };
+    look.trail = look.brush === TRAIL ? take(5, SHAPES.length) : 0;
+    look.width = take(3);
+  } else if (!last) {
+    spoiled();
+  }
+  const mirrored = take(1), count = take(6) + 1, rest = take(3);
+  // A step is folded, so that a small one either way is a small number, and
+  // written as so many ones, a nought, and the rest of it.
+  const step = from => {
+    let many = 0;
+    while (take(1)) many++;
+    const folded = (many << rest) + take(rest);
+    const to = from + (folded & 1 ? -(folded + 1) / 2 : folded / 2);
+    return to >= 0 && to < 512 ? to : spoiled();
+  };
+  const steps = [[take(9), take(9)]];
+  while (steps.length < count) {
+    const [x, y] = steps[steps.length - 1];
+    steps.push([step(x), step(y)]);
+  }
+  return {
+    brush: look.brush, colour: look.colour, trail: look.trail, width: look.width, mirrored,
+    points: steps.map(([x, y]) => [place(x), place(y)]), seed: steps[0][0] * 512 + steps[0][1],
+  };
+}
+
+// The cells of the old grid that could be painted, row by row, which is the
+// order a drawing has them in.
+const CELLS = HULL.rows.flatMap(([y, first, end]) =>
+  Array.from({ length: end - first }, (_, x) => [first + x, y]));
+const cellAt = new Map(CELLS.map(([x, y], cell) => [y * 64 + x, cell]));
+
+function readCells(take) {
+  const old = OLD_COLOURS.length, used = [];
+  const ask = (from, end) => {
+    for (let colour = from; colour < end; colour++) if (take(1)) used.push(colour);
+  };
+  ask(0, old);
+  if (take(1)) ask(old, CELL_COLOURS.length);
+  const width = used.length > 1 ? 32 - Math.clz32(used.length - 1) : 0;
+  const cells = [];
+  while (cells.length < CELLS.length) {
+    // A run of one colour, or of whatever is in the row above.
+    const colour = take(1) ? used[take(width, used.length)] : null;
+    let length = 0;
+    while (!take(1)) if (++length > 10) spoiled();
+    length = 1 << length | take(length);
+    if (cells.length + length > CELLS.length) spoiled();
+    for (; length; length--) {
+      const [x, y] = CELLS[cells.length], above = cellAt.get((y - 1) * 64 + x);
+      cells.push(colour ?? cells[above] ?? spoiled());
+    }
+  }
+  return cells;
+}
+
+// ---------------------------------------------------------------- the paint
+//
+// Draws what the game draws, see HullPainter.swift, inside the same curve and
+// in the same tones. All of it is in cells of the hull, fifty-one across and
+// thirty-six down, and all of it is shapes filled and lines drawn, each in one
+// flat colour.
+
+const [SHINE, LIGHT, BASE, SHADE, DEEP, UNDER, LINE] = [0, 1, 2, 3, 4, 5, 6];
+const hexes = tones => tones.match(/.{6}/g).map(tone => "#" + tone);
+// Every colour as its seven tones, and the same on the plates at the boat's
+// ends, half a step darker.
+const PAINTS = HULL.paints.map(hexes), END_PAINTS = HULL.ends.map(hexes);
+// What an old drawing's cells can be in: the colours there were then, and
+// after them those there have been since.
+const OLD_COLOURS = hexes(HULL.palette);
+const CELL_COLOURS = [...new Set([...OLD_COLOURS, ...PAINTS.map(paint => paint[BASE])])];
+const INK = "#22283e", WHITE = "#ffffff";
+const STEEL = ["#3a425c", "#68748e", "#9ca8c2", "#ced8e8", "#f6faff"];
+// The line round what is on a boat, half that round the boat itself.
+const FINE = 0.42;
+const ROUND = 2 * Math.PI;
+
+const mixed = (a, b, share) => "#" + [1, 3, 5].map(at => {
+  const from = parseInt(a.substr(at, 2), 16), to = parseInt(b.substr(at, 2), 16);
+  return Math.round(from + (to - from) * share).toString(16).padStart(2, "0");
+}).join("");
+
+// What is being drawn on.
+let brush;
+
+// A picture in the room a boat takes, which is a cell more than it all round.
+// At most it is shown eight points to a cell.
+function picture(draw) {
+  const grain = 8 * Math.ceil(devicePixelRatio), before = brush;
+  const canvas = document.createElement("canvas");
+  canvas.width = 53 * grain;
+  canvas.height = 38 * grain;
+  brush = canvas.getContext("2d");
+  brush.scale(grain, grain);
+  brush.translate(1, 1);
+  brush.lineJoin = "round";
+  draw();
+  brush = before;
+  return canvas;
+}
+
+function fill(path, colour) {
+  brush.fillStyle = colour;
+  brush.fill(path);
+}
+
+function line(path, wide, colour, cap = "round") {
+  brush.strokeStyle = colour;
+  brush.lineWidth = wide;
+  brush.lineCap = cap;
+  brush.stroke(path);
+}
+
+function within(path, draw) {
+  brush.save();
+  brush.clip(path);
+  draw();
+  brush.restore();
+}
+
+// ---------------------------------------------------------------- paths
+//
+// Shapes joined in one have to run the same way round, or they leave a hole
+// where they cross, so everything here runs the way an oval does.
+
+function oval(x, y, across, down = across, lean = 0) {
+  const path = new Path2D();
+  path.ellipse(x, y, across, down, lean * Math.PI / 180, 0, ROUND);
+  path.closePath();
+  return path;
+}
+
+function joined(...paths) {
+  const all = new Path2D();
+  for (const path of paths) all.addPath(path);
+  return all;
+}
+
+function moved(path, x, y) {
+  const copy = new Path2D();
+  copy.addPath(path, new DOMMatrix([1, 0, 0, 1, x, y]));
+  return copy;
+}
+
+// A smooth line through places. A third number in a place makes it a corner.
+// It goes on from the end of a path there is, or begins one.
+function smooth(places, closed = false, path) {
+  const count = places.length;
+  if (path) path.lineTo(places[0][0], places[0][1]);
+  else (path = new Path2D()).moveTo(places[0][0], places[0][1]);
+  for (let i = 0; i < (closed ? count : count - 1); i++) {
+    const a = places[i], b = places[(i + 1) % count];
+    const before = a[2] || !closed && i === 0 ? a : places[(i - 1 + count) % count];
+    const after = b[2] || !closed && i + 2 >= count ? b : places[(i + 2) % count];
+    path.bezierCurveTo(
+      a[0] + (b[0] - before[0]) / 6, a[1] + (b[1] - before[1]) / 6,
+      b[0] - (after[0] - a[0]) / 6, b[1] - (after[1] - a[1]) / 6, b[0], b[1]);
+  }
+  if (closed) path.closePath();
+  return path;
+}
+
+const area = (...places) => smooth(places, true);
+const thread = (...places) => smooth(places);
+
+function strip(...places) {
+  const path = new Path2D();
+  for (const [x, y] of places) path.lineTo(x, y);
+  return path;
+}
+
+function straight(...places) {
+  const way = places.reduce((sum, [x, y], i) => {
+    const [u, v] = places[(i + 1) % places.length];
+    return sum + x * v - u * y;
+  }, 0);
+  const path = strip(...(way < 0 ? places.reverse() : places));
+  path.closePath();
+  return path;
+}
+
+// All there is between a smooth line and a height.
+function under(places, y) {
+  const path = smooth(places);
+  path.lineTo(places[places.length - 1][0], y);
+  path.lineTo(places[0][0], y);
+  path.closePath();
+  return path;
+}
+
+const toward = (a, b, share) => [a[0] + (b[0] - a[0]) * share, a[1] + (b[1] - a[1]) * share];
+const distance = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+
+// A corner taken off, from a place on one side of it to a place on the other.
+function turned(path, from, corner, to, sharp) {
+  path.lineTo(...from);
+  path.bezierCurveTo(...toward(from, corner, sharp), ...toward(to, corner, sharp), ...to);
+}
+
+// With straight sides and all its corners taken off.
+function soft(off, ...places) {
+  const path = new Path2D(), count = places.length;
+  places.forEach((corner, i) => {
+    const near = other => toward(corner, other, Math.min(off / distance(corner, other), 0.5));
+    turned(path, near(places[(i - 1 + count) % count]), corner, near(places[(i + 1) % count]), 0.6);
+  });
+  path.closePath();
+  return path;
+}
+
+// A line that changes width as it goes: a round at each place, half as wide as
+// its third number, and a straight piece between each two.
+function limb(...places) {
+  const path = new Path2D();
+  places.forEach(([x, y, half], i) => {
+    if (half <= 0) return;
+    path.moveTo(x + half, y);
+    path.arc(x, y, half, 0, ROUND);
+    const [u, v, last] = places[i - 1] || [x, y, 0], long = Math.hypot(x - u, y - v);
+    if (long < 1e-6 || last <= 0) return;
+    const across = (v - y) / long, down = (x - u) / long;
+    path.moveTo(u - across * last, v - down * last);
+    path.lineTo(x - across * half, y - down * half);
+    path.lineTo(x + across * half, y + down * half);
+    path.lineTo(u + across * last, v + down * last);
+  });
+  return path;
+}
+
+// Places close together along a smooth line through the ones a finger left,
+// which are not evenly spaced. Each bend is held to the length of the stretch
+// it is on, or a short stretch beside a long one would loop. A line that ends
+// where it began runs on through the join.
+function drawn(points, closed) {
+  const gap = (a, b) => Math.sqrt(distance(a, b)), count = points.length, places = [points[0]];
+  if (count === 1) return [points[0], points[0]];
+  const loops = !closed && count > 3 && gap(points[0], points[count - 1]) < 1e-3;
+  for (let i = 0; i < (closed ? count : count - 1); i++) {
+    const a = points[i], b = points[(i + 1) % count], near = Math.max(gap(a, b), 1e-6);
+    const before = closed || i ? points[(i - 1 + count) % count] : loops ? points[count - 2] : a;
+    const after = closed || i + 2 < count ? points[(i + 2) % count] : loops ? points[1] : b;
+    // Where the line leaves `a` for `b` by, having come from `c`.
+    const pull = (a, b, c) => {
+      const far = gap(c, a);
+      if (far < 1e-6) return toward(a, b, 1 / 3);
+      return [0, 1].map(k => (far * far * b[k] - near * near * c[k]
+        + (2 * far * far + 3 * far * near + near * near) * a[k]) / (3 * far * (far + near)));
+    };
+    const out = pull(a, b, before), back = pull(b, a, after);
+    const parts = Math.max(1, Math.ceil(distance(a, b) * 1.15 / 0.3));
+    for (let part = 1; part <= parts; part++) {
+      const t = part / parts, m = 1 - t;
+      places.push([0, 1].map(k => m * m * m * a[k] + 3 * m * m * t * out[k]
+        + 3 * m * t * t * back[k] + t * t * t * b[k]));
+    }
+  }
+  return places;
+}
+
+// ---------------------------------------------------------------- the ground
+
+// Down the round of the hull at `x`, bowed that far where it is widest.
+const rounded = (x, bow, y) => x + bow * Math.sqrt(Math.max(0, 1 - ((y - 24) / 13) ** 2));
+const down = (x, bow, top, parts) => Array.from({ length: parts + 1 }, (_, part) => {
+  const y = top + (37 - top) * part / parts;
+  return [rounded(x, bow, y), y];
+});
+
+// Rows and hoops take the colours in turn with the first between the other
+// two, so that no edge is ever between those.
+function striped(first, end, shape) {
+  const paths = [new Path2D(), new Path2D()];
+  for (let i = first; i < end; i++) if (i & 1) paths[(i & 3) >> 1].addPath(shape(i));
+  return paths.map((path, i) => [i + 1, path]);
+}
+
+// From the keel up, so that the deck has whatever is left over.
+const rows = (high, shape) =>
+  striped(1, Math.floor(36.6 / high) + 2, row => shape(36.6 - row * high));
+
+function wave(y, high, long, off = 0) {
+  const places = [];
+  for (let x = off - 2 * long; x < 60 + long; x += long / 2) {
+    places.push([x, y + (places.length % 2 ? -high : high)]);
+  }
+  return places;
+}
+
+const PATCHWORK = [
+  [1, [[-17, -3], [-12, -6], [-6.4, -4], [-6, 1], [-10, 3.6], [-15, 2]]],
+  [2, [[-3, 5], [2, 3], [7, 6], [6, 11], [-1, 12], [-5, 9]]],
+  [1, [[3, -9], [9, -11], [14, -7], [12, -2], [6, -2], [2, -5]]],
+  [2, [[14, 2], [20, -1], [24, 3], [21, 9], [15, 8]]],
+  [2, [[-10, -15], [-4, -18], [1, -14], [-2, -10], [-8, -11]]],
+  [1, [[-15, 8], [-10, 7], [-8, 11], [-12, 14], [-18, 12]]],
+  [2, [[-22, -1], [-19.6, -1.6], [-19, 3], [-22, 5]]],
+  [1, [[9, -20], [15, -17], [13, -13], [8, -15]]],
+  [2, [[16, -9], [20, -11], [25, -7], [21, -4]]],
+  [1, [[9, 10], [14, 11], [15, 15], [8, 15]]],
+];
+
+// What each coat lays over the first of its colours, at each of its three
+// sizes: which of the three colours a piece is in, its shape, and for a sky at
+// sunset which it is turning to and how far it has.
+const COATS = [
+  // plain
+  () => [],
+  // belly
+  size => [[2, 0], [1, 1.5]].map(([colour, low]) => [colour, under(
+    [[2, 24.6], [10, 25.4], [19, 27.6], [28, 27.8], [36, 26.2], [44, 24.2], [55, 22.4]]
+      .map(([x, y]) => [x, y + [-2.6, 0, 3][size] + low]), 40)]),
+  // hoops
+  size => {
+    const wide = [3, 4.4, 6.6][size];
+    const side = x => [[x, 0], ...down(x, (x - 28.5) * 0.107, 11.2, 8)];
+    const cornered = ([first, ...rest]) => [[...first, 1], ...rest];
+    return striped(-9, 10, hoop => {
+      const x = 28.5 + (hoop - 0.5) * wide;
+      return area(...cornered(side(x)), ...cornered(side(x + wide).reverse()));
+    });
+  },
+  // stripes
+  size => {
+    const high = [2.4, 3.6, 5.4][size];
+    return rows(high, y => straight([-1, y], [60, y], [60, y + high], [-1, y + high]));
+  },
+  // slant
+  size => {
+    const wide = [2.6, 4, 6][size] * 1.2;
+    return striped(-14, 26, i => straight([i * wide + 14, -1], [i * wide + 14 + wide, -1],
+      [i * wide - 8 + wide, 37], [i * wide - 8, 37]));
+  },
+  // waves
+  size => {
+    const high = [2.8, 4.2, 6.2][size];
+    return rows(high, y => {
+      const path = smooth(wave(y, high * 0.16, high * 1.5));
+      smooth(wave(y + high, high * 0.16, high * 1.5).reverse(), false, path).closePath();
+      return path;
+    });
+  },
+  // zigzag
+  size => {
+    const high = [2.8, 4.2, 6.2][size];
+    return rows(high, y => straight(...wave(y, high * 0.34, high * 1.6),
+      ...wave(y + high, high * 0.34, high * 1.6).reverse()));
+  },
+  // spots
+  size => {
+    const gap = [4, 5.8, 8.6][size], paths = [new Path2D(), new Path2D()];
+    for (let row = -6; row < 8; row++) {
+      for (let spot = -8; spot < 9; spot++) {
+        paths[spot - (row >> 1) & 1 ^ 1].addPath(oval(
+          28.5 + (spot + (row & 1) / 2) * gap, 24 + row * gap * 0.8, gap * 0.27));
+      }
+    }
+    return [[1, paths[0]], [2, paths[1]]];
+  },
+  // checks
+  size => {
+    const wide = [2.6, 3.9, 5.8][size], path = new Path2D();
+    for (let row = -9; row < 6; row++) {
+      for (let check = -10; check < 10; check++) {
+        if (check + row & 1) path.rect(28.5 + check * wide, 24 + row * wide, wide, wide);
+      }
+    }
+    return [[1, path]];
+  },
+  // scales, each over the one before it and the ones below
+  size => {
+    const gap = [3.2, 4.6, 6.8][size], round = gap * 0.62, up = gap * 0.52;
+    const most = Math.floor(24 / gap) + 1, scales = [];
+    for (let row = Math.floor(14 / up) + 1; row > -20 / up - 1; row--) {
+      for (let scale = -most; scale <= most; scale++) {
+        const x = 28.5 + (scale + (row & 1) / 2) * gap, y = 24 + row * up;
+        scales.push([1, oval(x, y, round)],
+          [0, oval(x, y - gap * 0.085, round - gap * 0.05, round - gap * 0.035)]);
+      }
+    }
+    return scales;
+  },
+  // sunset
+  size => {
+    const bands = [5, 7, 10][size], high = 31 / bands;
+    return Array.from({ length: bands - 1 }, (_, i) => {
+      const share = (i + 1) / (bands - 1) * 2, y = 5 + (i + 1) * high;
+      const path = under(wave(y, 0.42, 17, (i + 1) * 5.3 % 17), y + high + 2);
+      return share < 1 ? [0, path, 1, share] : [1, path, 2, share - 1];
+    });
+  },
+  // patches: small, there are two of the whole lot, one of them turned over
+  size => [[[15, 22, 0.56, 0.62], [41, 25, -0.56, -0.62]], [[28.5, 24, 1, 1]],
+    [[28.5, 24, 1.35, 1.35]]][size].flatMap(([x, y, across, down]) =>
+    PATCHWORK.map(([colour, places]) =>
+      [colour, area(...places.map(([u, v]) => [x + u * across, y + v * down]))])),
+];
+
+// More than the whole of the hull.
+const ALL = straight([-2, -2], [60, -2], [60, 40], [-2, 40]);
+
+function layGround({ coat, size, plates, colours, cells }) {
+  if (cells) return layCells(cells, size > 0);
+  const patches = COATS[coat](size);
+  const lay = (paints, tone) => {
+    const tones = colours.map(colour => paints[colour][tone]);
+    fill(ALL, tones[0]);
+    for (const [colour, path, next, share] of patches) {
+      fill(path, next ? mixed(tones[colour], tones[next], share) : tones[colour]);
+    }
+  };
+  if (plates) layPlates(colours[0], lay);
+  else lay(PAINTS, BASE);
+}
+
+// The bands of light and shade, the plates at the two ends, and the tower, each
+// with the coat showing through in a tone of its own, and then what is on them
+// in the coat's first colour.
+function layPlates(colour, lay) {
+  const left = down(14.6, -1.5, 11.2, 24), middle = down(24, -0.5, 13.2, 24);
+  const right = down(42.6, 1.5, 11.2, 24);
+  const light = under([[4, 21.4], [8.4, 18.6], [14, 17.3], [28, 16.9], [42, 17.2], [48, 18.6],
+    [53, 21.6]], 0);
+  const shade = under([[4, 24.6], [9, 28.4], [16, 29.8], [28.5, 30.1], [41, 29.8], [47.6, 28.4],
+    [53, 24.4]], 37);
+  const deep = under([[4, 27.6], [9.6, 31.2], [17, 32.8], [28.5, 33.1], [40, 32.8], [47, 31.2],
+    [53, 27.4]], 37);
+  const hull = paints => {
+    lay(paints, BASE);
+    within(light, () => lay(paints, LIGHT));
+    within(shade, () => lay(paints, SHADE));
+    within(deep, () => lay(paints, DEEP));
+  };
+  hull(PAINTS);
+  within(joined(straight([0, 37], [0, 11], ...left),
+    straight([53, 11], [53, 37], ...[...right].reverse())), () => hull(END_PAINTS));
+  within(area([15, 5, 1], [30, 5, 1], [30, 12.6, 1], [22, 13.2], [15, 12.6, 1]), () => {
+    lay(PAINTS, LIGHT);
+    for (const [x, tone] of [[24.6, BASE], [27.4, SHADE]]) {
+      within(straight([x, 5], [29.1, 5], [29.1, 13.1], [x, 13.1]), () => lay(PAINTS, tone));
+    }
+  });
+
+  const paint = PAINTS[colour], end = END_PAINTS[colour];
+  line(strip([15, 8.9], [30, 8.9]), 0.3, paint[LINE]);
+  line(strip([17.4, 7.75], [24.4, 7.75]), 0.6, paint[SHINE]);
+  line(strip([15.6, 13.1], [29.4, 13.1]), 0.3, paint[LINE]);
+  line(strip([16.2, 13.65], [28.4, 13.65]), 0.4, paint[SHINE]);
+  line(strip([17, 15.4], [20.8, 15.35]), 0.85, paint[SHINE]);
+  line(strip([26.2, 15.35], [39.6, 15.4]), 0.85, paint[SHINE]);
+  fill(oval(41.4, 15.45, 0.45, 0.42), paint[SHINE]);
+  line(strip([44.7, 16.6], [46.8, 18.5]), 0.75, end[SHINE]);
+  line(strip([9.6, 18.6], [11.4, 16.7]), 0.75, end[SHINE]);
+  for (const [seam, light] of [[left, 0.42], [middle, 0.42], [right, -0.42]]) {
+    line(strip(...seam), 0.3, paint[LINE]);
+    line(strip(...seam.map(([x, y]) => [x + light, y])), 0.26, paint[LIGHT]);
+  }
+  for (const x of [17.6, 20.4, 23.2, 26]) layRivet(x, 10.4, paint);
+  for (const y of [15.6, 18.7, 21.8, 24.9, 28, 31.1]) {
+    layRivet(rounded(22.6, -0.5, y), y, paint);
+    layRivet(rounded(13.1, -1.5, y), y, end);
+    layRivet(rounded(44.2, 1.5, y), y, end);
+  }
+  // Scratches, and the vents at the bow.
+  line(strip([17, 26.3], [20, 26.7]), 0.3, paint[DEEP]);
+  line(strip([18.2, 27.3], [19.8, 27.5]), 0.3, paint[DEEP]);
+  line(strip([46.6, 24.6], [48.6, 24.6]), 0.34, end[LINE]);
+  line(strip([46.6, 26], [48.3, 26]), 0.34, end[LINE]);
+  line(strip([46.6, 23.2], [48.6, 23.2]), 0.34, end[LINE]);
+}
+
+function layRivet(x, y, paint) {
+  fill(oval(x + 0.12, y + 0.2, 0.66, 0.62), paint[LINE]);
+  const head = oval(x, y, 0.54);
+  fill(head, paint[LIGHT]);
+  within(head, () => {
+    fill(oval(x + 0.3, y + 0.42, 0.5, 0.42), paint[SHADE]);
+    fill(oval(x - 0.16, y - 0.18, 0.2), paint[SHINE]);
+  });
+}
+
+// ---------------------------------------------------------------- old drawings
+
+// Where there is hull today, which is wider and taller than the old grid.
+const LEFT = 5, RIGHT = 52, TOP = 5, FOOT = 37;
+
+// An old drawing as it was, in squares, and over it, if it is to be eased, each
+// colour again with its steps rounded off.
+function layCells(cells, eased) {
+  // A place there was no cell for takes the colour of the nearest.
+  const colours = new Map();
+  for (let y = TOP; y < FOOT; y++) {
+    for (let x = LEFT; x < RIGHT; x++) {
+      let cell = cellAt.get(y * 64 + x), least = Infinity;
+      if (cell === undefined) CELLS.forEach(([u, v], other) => {
+        const far = (u - x) ** 2 + (v - y) ** 2 + u / 64;
+        if (far < least) [least, cell] = [far, other];
+      });
+      colours.set(y * 64 + x, cells[cell]);
+    }
+  }
+  const colour = (x, y) => x < RIGHT ? colours.get(y * 64 + x) : undefined;
+  for (let y = TOP; y < FOOT; y++) {
+    for (let x = LEFT, end; x < RIGHT; x = end) {
+      const here = colour(x, y);
+      for (end = x + 1; colour(end, y) === here;) end++;
+      // A hair over the next, or water shows in the join.
+      const wide = end + 0.06, low = y + 1.06;
+      fill(straight([x, y], [wide, y], [wide, low], [x, low]), CELL_COLOURS[here]);
+    }
+  }
+  if (!eased) return;
+  // The commonest colour first.
+  const many = new Map();
+  for (const own of colours.values()) many.set(own, (many.get(own) || 0) + 1);
+  const order = [...many.keys()].sort((a, b) => many.get(b) - many.get(a) || a - b);
+  for (const own of order) fill(edges(own, colour, many), CELL_COLOURS[own]);
+}
+
+// A colour's edges, each walked round once.
+function edges(own, colour, many) {
+  // Every side of a cell that has another colour past it, with the cell on its
+  // right.
+  const ways = new Map(), path = new Path2D();
+  for (let y = TOP; y <= FOOT; y++) {
+    for (let x = LEFT; x <= RIGHT; x++) ways.set(y * 64 + x, []);
+  }
+  for (let y = TOP; y < FOOT; y++) {
+    for (let x = LEFT; x < RIGHT; x++) {
+      if (colour(x, y) !== own) continue;
+      const a = y * 64 + x, b = a + 1, c = b + 64, d = a + 64;
+      if (colour(x, y - 1) !== own) ways.get(a).push(b);
+      if (colour(x + 1, y) !== own) ways.get(b).push(c);
+      if (colour(x, y + 1) !== own) ways.get(c).push(d);
+      if (colour(x - 1, y) !== own) ways.get(d).push(a);
+    }
+  }
+  for (const [start, begun] of ways) {
+    while (begun.length) {
+      const ring = [start];
+      let last = start, here = begun.pop();
+      while (here !== start) {
+        ring.push(here);
+        const next = ways.get(here), x = here % 64, y = here >> 6;
+        let pick = 0;
+        if (next.length > 1) {
+          // Two cells of a colour touch at this corner. The rarer of the colours
+          // that meet holds together.
+          const across = colour(x - 1, y - 1);
+          const other = across === own ? colour(x, y - 1) : across;
+          const right = { 1: 64, 64: -1, "-1": -64, "-64": 1 }[here - last];
+          const want = here + (many.get(own) < (many.get(other) || 0) ? -right : right);
+          pick = Math.max(0, next.indexOf(want));
+        }
+        last = here;
+        [here] = next.splice(pick, 1);
+      }
+      ease(ring.map(corner => [corner % 64, corner >> 6]), path);
+    }
+  }
+  return path;
+}
+
+// A flight of steps of three cells or less becomes the slope through the middle
+// of every one, and any other corner loses half a cell. Two colours that share
+// an edge lose the same corners of it, so nothing opens between them, and where
+// three meet the squares underneath show.
+function ease(ring, path) {
+  const around = (list, i) => list[(i + list.length) % list.length];
+  const bend = (list, i) => {
+    const [a, b, c] = [around(list, i - 1), list[i], around(list, i + 1)];
+    return (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]);
+  };
+  const corners = ring.filter((_, i) => bend(ring, i));
+  const bends = corners.map((_, i) => bend(corners, i) > 0);
+  const side = i => distance(around(corners, i), around(corners, i + 1));
+  const isStep = i => side(i) <= 3 && around(bends, i) !== around(bends, i + 1);
+  const isFlight = i => isStep(i) && (isStep(i - 1) || isStep(i + 1));
+  corners.forEach((corner, i) => {
+    const before = side(i - 1), after = side(i), up = isFlight(i - 1), down = isFlight(i);
+    const near = up ? before / 2 : Math.min(down ? 1.5 : 0.5, before / 2);
+    const far = down ? after / 2 : Math.min(up ? 1.5 : 0.5, after / 2);
+    const from = toward(corner, around(corners, i - 1), near / before);
+    const to = toward(corner, around(corners, i + 1), far / after);
+    if (!i) path.moveTo(...from);
+    if (up || down) {
+      path.lineTo(...from);
+      path.lineTo(...to);
+    } else {
+      turned(path, from, corner, to, 0.55);
+    }
+  });
+  path.closePath();
+}
+
+// ---------------------------------------------------------------- the window
+
+// A steel ring, eight bolts and deep glass, 5.7 cells from the middle to the
+// edge at a size of one. `ring` is its five tones, dark to bright.
+function layWindow(x, y, size, ring) {
+  brush.save();
+  brush.translate(x, y);
+  brush.scale(size, size);
+  fill(oval(0, 0, 5.7), INK);
+  const rim = oval(0, 0, 5.7 - FINE), glass = oval(0, 0, 4.1 - FINE);
+  fill(rim, ring[1]);
+  within(rim, () => {
+    fill(oval(-0.35, -0.45, 5.1), ring[2]);
+    fill(oval(-1.1, -1.4, 4.6, 4.4), ring[3]);
+  });
+  fill(oval(0, 0, 4.45), ring[1]);
+  fill(oval(0, 0, 4.1), INK);
+  fill(glass, "#2460a8");
+  within(glass, () => {
+    fill(oval(-0.25, -0.7, 3.5, 3.2), "#4aaee8");
+    fill(oval(-0.7, -1.5, 2.6, 2), "#7ecef6");
+    line(strip([-2.5, 0.3], [-2.25, -1.1], [-1.4, -2.2]), 0.8, "#e0f6ff");
+    fill(oval(-0.3, -2.55, 0.45, 0.36), WHITE);
+    line(strip([0.6, 2.7], [2, 1.9]), 0.55, "#68c4f0");
+  });
+  for (let bolt = 0; bolt < 8; bolt++) {
+    const turn = (bolt + 0.5) * Math.PI / 4;
+    const u = 4.87 * Math.cos(turn), v = 4.87 * Math.sin(turn);
+    fill(oval(u + 0.05, v + 0.1, 0.42), ring[0]);
+    fill(oval(u - 0.04, v - 0.06, 0.26), ring[4]);
+  }
+  brush.restore();
+}
+
+// ---------------------------------------------------------------- shapes
+
+const ring = (count, shape) => Array.from({ length: count }, (_, i) => shape(i, i * ROUND / count));
+const TOOTH = "#fffffa", YELLOW = 14, BROWN = 22, BUBBLE = 15, WINDOW = 26;
+// The top of a grin's teeth.
+const lip = x => 0.04 - 0.42 * x * x - 0.05 * x;
+const mouth = Array(6).fill("#5c1c2e").concat("#2c101e");
+const eye = [WHITE, WHITE, "#f5f8fc", "#c8d4e8", "#a0b0ce", "#6e7c9c", "#1e1c2c"];
+
+// Each in a round of one, with the light from above: its outline, and
+//   depth     how deep the light and the shade on it are
+//   upright   that it is drawn so whichever way it is turned
+//   follows   that a trail turns it to run along it
+//   body      what it is made of when that is not its colour
+//   marks     what is drawn on it, and stops at its edge: a colour, a path, and
+//             how wide a line it is if it isn't filled
+const SHAPES = [
+  { // ball
+    outline: oval(0, 0, 1), upright: true,
+    marks: paint => [[paint[SHINE], oval(-0.38, -0.46, 0.24, 0.13, -38)]],
+  },
+  { outline: oval(0, 0, 1, 0.6) },
+  { outline: soft(0.3, [-0.8, -0.8], [0.8, -0.8], [0.8, 0.8], [-0.8, 0.8]) }, // box
+  { outline: soft(0.24, [0, -0.98], [0.94, 0.7], [-0.94, 0.7]) }, // tooth
+  { outline: limb([-0.83, 0, 0.17], [0.83, 0, 0.17]), follows: true }, // bar
+  { // star
+    outline: soft(0.13, ...ring(10, (i, turn) => {
+      const far = i % 2 ? 0.53 : 1.02;
+      return [far * Math.sin(turn), 0.06 - far * Math.cos(turn)];
+    })),
+  },
+  { // heart
+    outline: new Path2D("M0 .92C-.34 .62-1 .24-1-.3C-1-.68-.74-.86-.5-.86C-.26-.86-.08-.72 0-.5" +
+      "C.08-.72 .26-.86 .5-.86C.74-.86 1-.68 1-.3C1 .24 .34 .62 0 .92Z"),
+    marks: paint => [[paint[SHINE], oval(-0.6, -0.48, 0.2, 0.12, -42)]],
+  },
+  { // moon
+    outline: area([0.42, -0.9, 1], ...[95, 130, 165, 200, 235, 270].map(turn => [
+      0.02 + 0.98 * Math.cos(turn * Math.PI / 180), -0.98 * Math.sin(turn * Math.PI / 180),
+    ]), [0.42, 0.9, 1], [-0.02, 0.62], [-0.26, 0.02], [-0.02, -0.6]),
+    marks: paint => [[paint[SHADE], joined(oval(-0.62, 0.12, 0.14), oval(-0.42, 0.6, 0.1),
+      oval(-0.5, -0.46, 0.09))]],
+  },
+  { // anchor
+    outline: joined(limb([0, -0.4, 0.13], [0, 0.74, 0.15]),
+      limb([-0.42, -0.24, 0.11], [0.42, -0.24, 0.11]),
+      limb(...Array.from({ length: 49 }, (_, i) => {
+        const turn = i * Math.PI / 24;
+        return [0.25 * Math.sin(turn), -0.68 - 0.25 * Math.cos(turn), 0.1];
+      })),
+      limb(...Array.from({ length: 37 }, (_, i) => {
+        const turn = (18 + 4 * i) * Math.PI / 180;
+        return [0.8 * Math.cos(turn), 0.08 + 0.72 * Math.sin(turn), 0.13];
+      })),
+      straight([1, 0.42], [0.98, -0.06], [0.52, 0.2]),
+      straight([-1, 0.42], [-0.98, -0.06], [-0.52, 0.2])),
+    depth: 0.5,
+  },
+  { // eye
+    outline: oval(0, 0, 0.96, 1), upright: true, body: () => eye,
+    marks: paint => [[paint[LINE], oval(0.14, 0.08, 0.66, 0.7)],
+      [paint[BASE], oval(0.14, 0.08, 0.56, 0.6)], [paint[LIGHT], oval(0.14, 0.36, 0.4, 0.26)],
+      ["#0e101c", oval(0.16, 0.06, 0.36, 0.4)],
+      [WHITE, joined(oval(0.36, -0.22, 0.2), oval(-0.1, 0.38, 0.1))]],
+  },
+  { // happy
+    outline: limb(...Array.from({ length: 37 }, (_, i) => {
+      const x = i / 18 - 1;
+      return [x * 0.86, -0.42 + 0.8 * x * x, 0.13 + 0.08 * (1 - x * x)];
+    })),
+    depth: 0.3,
+  },
+  { // smile
+    outline: area([-1, -0.42, 1], [-0.5, -0.26], [0, -0.2], [0.5, -0.26], [1, -0.42, 1],
+      [0.72, 0.26], [0, 0.68], [-0.72, 0.26]),
+    depth: 0, body: () => mouth,
+    marks: paint => [[paint[SHADE], oval(0.02, 0.72, 0.6, 0.44)],
+      [paint[BASE], oval(0.02, 0.8, 0.54, 0.44)],
+      [TOOTH, area([-1.2, -0.9, 1], [1.2, -0.9, 1], [1, -0.2], [0.5, -0.02], [0, 0.05],
+        [-0.5, -0.02], [-1, -0.2])]],
+  },
+  { // grin
+    outline: area([-1, lip(-1), 1], [-0.5, lip(-0.5)], [0, lip(0)], [0.5, lip(0.5)],
+      [1, lip(1), 1], [0.78, 0.24], [0.4, 0.56], [0, 0.66], [-0.4, 0.52], [-0.78, 0.18]),
+    depth: 0, body: paint => Array(6).fill(paint[DEEP]).concat(paint[LINE]),
+    marks: paint => [[paint[BASE], oval(0, 0.62, 0.5, 0.24)], [TOOTH, joined(
+      ...[-0.78, -0.52, -0.26, 0, 0.26, 0.52, 0.78].map(x => straight(
+        [x - 0.13, lip(x) - 0.1], [x + 0.13, lip(x) - 0.1], [x, lip(x) + 0.27])),
+      ...[-0.52, -0.26, 0, 0.26, 0.52].map(x => straight([x - 0.12, 0.74 - 0.5 * x * x],
+        [x, 0.36 - 0.36 * x * x], [x + 0.12, 0.74 - 0.5 * x * x])))]],
+  },
+  { // fin
+    outline: area([-0.94, -0.92, 1], [-0.3, -0.74], [0.3, -0.24], [0.74, 0.34], [0.96, 0.78, 1],
+      [0.3, 0.66], [-0.42, 0.78, 1], [-0.28, 0.3], [-0.46, -0.3]),
+    follows: true,
+    marks: paint => [[paint[DEEP], joined(thread([-0.6, -0.62], [-0.2, -0.2], [-0.04, 0.5]),
+      thread([-0.3, -0.52], [0.16, -0.02], [0.36, 0.48])), 0.07]],
+  },
+  { // scale
+    outline: area([-0.86, -0.72, 1], [0, -0.62], [0.86, -0.72, 1], [0.84, 0.14], [0.5, 0.74],
+      [0, 0.96], [-0.5, 0.74], [-0.84, 0.14]),
+    follows: true,
+    marks: paint => [[paint[LIGHT], thread([-0.46, -0.02], [-0.32, 0.36], [0, 0.56],
+      [0.32, 0.36], [0.46, -0.02]), 0.13]],
+  },
+  {}, // bubble, which has a way of its own
+  { // bone
+    outline: joined(limb([-0.6, 0, 0.2], [0.6, 0, 0.2]), oval(-0.7, -0.24, 0.28),
+      oval(-0.7, 0.24, 0.28), oval(0.7, -0.24, 0.28), oval(0.7, 0.24, 0.28)),
+    depth: 0.6,
+  },
+  { // paw
+    outline: joined(area([0, -0.06], [0.36, 0.14], [0.62, 0.52], [0.42, 0.86], [0, 0.76],
+      [-0.42, 0.86], [-0.62, 0.52], [-0.36, 0.14]),
+    oval(-0.72, -0.02, 0.2, 0.27, -24), oval(-0.28, -0.56, 0.21, 0.29, -8),
+    oval(0.28, -0.56, 0.21, 0.29, 8), oval(0.72, -0.02, 0.2, 0.27, 24)),
+    depth: 0.5, follows: true,
+  },
+  { // drop
+    outline: area([0, -1, 1], [0.3, -0.44], [0.62, 0.12], [0.6, 0.62], [0, 0.98], [-0.6, 0.62],
+      [-0.62, 0.12], [-0.3, -0.44]),
+    marks: paint => [[paint[SHINE], thread([-0.36, 0.16], [-0.38, 0.46], [-0.2, 0.7]), 0.13]],
+  },
+  { // flame: a red, an orange or a yellow one is yellow inside
+    outline: area([0.12, -1.02, 1], [0.34, -0.5], [0.66, -0.02], [0.7, 0.5], [0.34, 0.92],
+      [-0.28, 0.94], [-0.68, 0.56], [-0.66, 0.06], [-0.5, -0.34, 1], [-0.3, -0.06],
+      [-0.06, -0.42]),
+    depth: 0.4,
+    marks: (paint, colour) => {
+      const warm = colour % 12 < 3, heart = warm ? PAINTS[YELLOW] : paint;
+      return [[heart[warm ? BASE : LIGHT], area([0.1, -0.42, 1], [0.3, 0.02], [0.44, 0.42],
+        [0.2, 0.84], [-0.22, 0.84], [-0.42, 0.48], [-0.3, 0.14, 1], [-0.1, 0.24])],
+      [heart[SHINE], area([0.04, 0.18, 1], [0.22, 0.54], [0.02, 0.84], [-0.2, 0.62])]];
+    },
+  },
+  { // bolt
+    outline: soft(0.09, [0.52, -1], [0.1, -0.22], [0.6, -0.22], [-0.4, 1], [-0.08, 0.14],
+      [-0.56, 0.14], [0.42, -1]),
+    depth: 0.6,
+  },
+  { // flower: yellow in the middle, or brown where that would not show
+    outline: joined(...ring(6, (_, turn) => oval(0.6 * Math.sin(turn), -0.6 * Math.cos(turn),
+      0.32, 0.4, turn * 180 / Math.PI)), oval(0, 0, 0.5)),
+    depth: 0.6, upright: true,
+    marks: (paint, colour) => {
+      const heart = PAINTS[[1, 2].includes(colour % 12) ? BROWN : YELLOW];
+      return [[paint[SHADE], joined(...ring(6, (_, turn) => strip(...[0.3, 0.56].map(far =>
+        [far * Math.sin(turn + 0.52), -far * Math.cos(turn + 0.52)])))), 0.08],
+      [heart[LINE], oval(0, 0, 0.36)], [heart[BASE], oval(0, 0, 0.29)],
+      [heart[LIGHT], oval(-0.05, -0.08, 0.18, 0.14)]];
+    },
+  },
+  { // leaf
+    outline: joined(area([0, -1, 1], [0.4, -0.5], [0.54, 0.06], [0.32, 0.5], [0, 0.74, 1],
+      [-0.32, 0.5], [-0.54, 0.06], [-0.4, -0.5]), limb([0, 0.6, 0.07], [0.05, 0.98, 0.07])),
+    follows: true,
+    marks: paint => [[paint[DEEP], strip([0, -0.7], [0, 0.8]), 0.08],
+      [paint[DEEP], joined(...[-0.3, 0.02, 0.34].map(y =>
+        strip([0.34, y - 0.24], [0, y], [-0.34, y - 0.24]))), 0.06]],
+  },
+  { // cloud
+    outline: joined(oval(-0.56, 0.2, 0.42, 0.36), oval(-0.12, -0.16, 0.48, 0.46),
+      oval(0.42, 0.02, 0.4), oval(0.66, 0.26, 0.32, 0.28),
+      soft(0.2, [-0.8, 0.1], [0.8, 0.1], [0.86, 0.54], [-0.84, 0.54])),
+    depth: 0.8,
+  },
+  { // shell
+    outline: joined(...[-64, -38, -12.5, 12.5, 38, 64].map(lean => {
+      const across = Math.sin(lean * Math.PI / 180), up = Math.cos(lean * Math.PI / 180);
+      return limb([0, 0.62, 0.12],
+        [0.98 * across * 0.82, 0.62 - 1.36 * up * (1 - 0.1 * Math.abs(across)), 0.22]);
+    }), soft(0.12, [-0.34, 0.5], [0.34, 0.5], [0.42, 0.84], [-0.42, 0.84])),
+    depth: 0.6,
+    marks: paint => [[paint[DEEP], joined(...[-51, -25, 0, 25, 51].map(lean => {
+      const across = Math.sin(lean * Math.PI / 180), up = Math.cos(lean * Math.PI / 180);
+      return strip([0.08 * across, 0.5], [0.78 * across, 0.62 - 1.26 * up]);
+    })), 0.07]],
+  },
+  { // swirl
+    outline: limb(...Array.from({ length: 118 }, (_, i) => {
+      const turn = i * 0.12, far = 0.06 + 0.8 * i / 117;
+      return [far * Math.cos(turn), far * Math.sin(turn), 0.1 + 0.03 * i / 117];
+    })),
+    depth: 0.3,
+  },
+  {}, // window, the same
+];
+
+// `turn` is in radians.
+function layShape(shape, colour, x, y, radius, turn, flipped) {
+  const paint = PAINTS[colour], { outline, depth = 1, upright, body, marks } = SHAPES[shape];
+  if (shape === BUBBLE) return layBubble(x, y, radius, paint);
+  if (shape === WINDOW) {
+    return layWindow(x, y, radius / 5.7, [UNDER, SHADE, BASE, LIGHT, SHINE].map(tone => paint[tone]));
+  }
+  const put = new DOMMatrix([1, 0, 0, 1, x, y])
+    .rotate(upright ? 0 : turn * 180 / Math.PI)
+    .scale(flipped && !upright ? -radius : radius, radius);
+  const edge = new Path2D();
+  edge.addPath(outline, put);
+  layLit(edge, body ? body(paint) : paint, radius < 0.8 ? 0.2 : radius < 1.7 ? 0.3 : FINE,
+    depth * Math.min(0.15 * radius, 0.95));
+  if (marks) within(edge, () => {
+    brush.transform(put.a, put.b, put.c, put.d, put.e, put.f);
+    for (const [tone, path, wide] of marks(paint, colour)) {
+      if (wide) line(path, Math.max(0.14 / radius, wide), tone);
+      else fill(path, tone);
+    }
+  });
+}
+
+// Shade all over it, light on all but its foot, and its own colour on all but
+// its top and its foot.
+function layLit(path, paint, wide, deep) {
+  line(path, 2 * wide, paint[LINE]);
+  fill(path, paint[BASE]);
+  if (deep) within(path, () => {
+    fill(path, paint[SHADE]);
+    within(moved(path, -0.3 * deep, -deep), () => {
+      fill(path, paint[LIGHT]);
+      fill(moved(path, 0.3 * deep, deep), paint[BASE]);
+    });
+  });
+}
+
+// The one thing that is seen through.
+function layBubble(x, y, radius, paint) {
+  const round = oval(0, 0, 0.92), wide = Math.max(0.3 / radius, 0.13);
+  brush.save();
+  brush.translate(x, y);
+  brush.scale(radius, radius);
+  line(round, wide + 0.24 / radius, paint[SHADE] + "8c");
+  fill(round, paint[LIGHT] + "52");
+  line(round, wide, paint[LIGHT]);
+  line(thread([-0.62, 0.02], [-0.5, -0.4], [-0.14, -0.62]), 0.17, WHITE);
+  fill(oval(0.42, 0.4, 0.12), paint[SHINE] + "e6");
+  brush.restore();
+}
+
+// ---------------------------------------------------------------- strokes
+
+const WIDTHS = [0.6, 1, 1.6, 2.6, 4, 6, 9, 13];
+const isFilled = brush => brush === BLOB || brush === POUR;
+// The mirror stands on the middle of the hull, and not of the boat, which has
+// its screw at one end.
+const across = x => 57 - x;
+
+// What is on the ground, in the order it was put there. Strokes of one colour
+// that follow each other are laid as one, every line first, then every shade,
+// and so on, so that where they touch they grow together.
+function layThings(things, ground) {
+  for (let i = 0; i < things.length; i++) {
+    const thing = things[i], { shape, colour, x, y, size, turn, flipped } = thing;
+    if (thing.points) {
+      const strokes = [thing];
+      while (i + 1 < things.length && grows(thing, things[i + 1])) strokes.push(things[++i]);
+      layStrokes(strokes, ground);
+      continue;
+    }
+    const radius = 0.5 * 1.068 ** size, way = turn * ROUND / 64;
+    layShape(shape, colour, x, y, radius, way, flipped);
+    if (thing.mirrored) layShape(shape, colour, across(x), y, radius, -way, !flipped);
+  }
+}
+
+const grows = (a, b) => a.brush === b.brush && (a.brush === RUBBER
+  || [PEN, TAPER, RIBBON].includes(a.brush) && a.colour === b.colour);
+
+// Every so far along a line, a place on it and which way it is going there. A
+// dot is one place, going up. So many and no more, so that no code can ask for
+// a picture that holds the phone up.
+function stepped(places, gap) {
+  const steps = [];
+  let next = 0;
+  for (let i = 1; i < places.length; i++) {
+    const from = places[i - 1], to = places[i], long = distance(from, to);
+    if (!long) continue;
+    for (; next <= long; next += gap) {
+      steps.push([...toward(from, to, next / long), Math.atan2(to[1] - from[1], to[0] - from[0])]);
+    }
+    next -= long;
+  }
+  return steps.length ? steps.slice(0, 400) : [[...places[0], -Math.PI / 2]];
+}
+
+function layStrokes(strokes, ground) {
+  const kind = strokes[0].brush, paint = PAINTS[strokes[0].colour];
+  // Itself, and the other half of it if it is mirrored.
+  const lines = strokes.flatMap(stroke => (stroke.mirrored ? [1, -1] : [1]).map(way => {
+    const points = way > 0 ? stroke.points : stroke.points.map(([x, y]) => [across(x), y]);
+    const wide = WIDTHS[stroke.width];
+    return {
+      stroke, way, points, wide, places: drawn(points, isFilled(kind)),
+      // How wide the line round it is. The thinnest have none, but for a brush
+      // stroke, which would be nothing at all at its ends.
+      line: wide < 0.8 ? kind === TAPER ? 0.12 : 0 : wide < 1.4 ? 0.24 : FINE,
+      // How deep the light and the shade on it are.
+      deep: wide < 1.5 ? 0 : Math.min(0.5, 0.1 * wide + 0.06),
+    };
+  }));
+  if (kind === RUBBER) {
+    return within(joined(...lines.map(line => band(line, 0, 0))), ground);
+  }
+  if (kind === PEN || kind === TAPER || kind === RIBBON) {
+    const deep = lines.filter(line => line.deep);
+    for (const each of lines) fill(band(each, each.line, 0), paint[each.line ? LINE : BASE]);
+    for (const each of deep) fill(band(each, 0, 0), paint[SHADE]);
+    for (const each of deep) fill(band(each, -each.deep / 2, each.deep / 2), paint[LIGHT]);
+    for (const each of lines) fill(band(each, -each.deep, 0), paint[BASE]);
+  }
+  for (const each of lines) {
+    const { stroke, way, points, wide, places, deep } = each;
+    if (kind === RIBBON && points.length > 1) {
+      // Its stripes are white, or a darker tone of a colour white would not
+      // show on.
+      brush.setLineDash([Math.max(0.5, wide * 0.55), Math.max(0.6, wide * 0.65)]);
+      line(strip(...places), wide - (deep ? 0.3 : 0),
+        HULL.pale.includes(stroke.colour) ? paint[DEEP] : "#fffcf6", "butt");
+      brush.setLineDash([]);
+    } else if (kind === BLOB) {
+      // Too few places to go round are only a dot or a dash.
+      const path = points.length > 2 ? strip(...places) : limb(...points.map(at => [...at, 0.8]));
+      path.closePath();
+      layLit(path, paint, FINE, 0.55);
+    } else if (kind === POUR) {
+      const path = strip(...places);
+      path.closePath();
+      line(path, 0.2, paint[BASE]);
+      fill(path, paint[BASE]);
+    } else if (kind === TRAIL) {
+      const radius = wide * 0.62 + 0.12;
+      for (const [x, y, along] of stepped(places, radius * 2.45)) {
+        layShape(stroke.trail, stroke.colour, x, y, radius,
+          SHAPES[stroke.trail].follows ? along + Math.PI / 2 : 0, false);
+      }
+    } else if (kind === SPRAY) {
+      laySpray(places, wide, stroke.seed, points.length > 1 ? 4 : 16, way, paint);
+    }
+  }
+}
+
+// A stroke with its width: the same all the way along, or for a brush stroke
+// most in the middle and next to nothing at its ends. Let out or taken in by so
+// much, and less of it toward a brush stroke's ends.
+function band({ stroke, places, wide }, out, up) {
+  let far = 0;
+  const reached = places.map((place, i) => far += i ? distance(place, places[i - 1]) : 0);
+  return limb(...places.map(([x, y], i) => {
+    const share = stroke.brush === TAPER && far > 0.1
+      ? Math.max(0.05, Math.sin(Math.PI * (reached[i] / far) ** 0.72) ** 0.85) : 1;
+    return [x, y - up, wide / 2 * share + out * (out > 0 ? 0.3 + 0.7 * share : share)];
+  }));
+}
+
+// Loose dots, which are thrown by where the stroke begins and so fall the same
+// way every time, here and in the game. The other half of a mirrored one is the
+// same dots the other way about.
+function laySpray(places, width, seed, dots, way, paint) {
+  const wide = width * 0.9 + 0.5, most = Math.min(1.6, 0.6 + width * 0.2);
+  const some = new Path2D(), rest = new Path2D();
+  stepped(places, wide * 0.42).forEach(([x, y], step) => {
+    for (let dot = 0; dot < dots; dot++) {
+      const [turn, far, which, small] = [0, 1, 2, 3].map(k => dice(seed, step * 64 + dot * 4 + k));
+      (which > 0.72 ? rest : some).addPath(oval(
+        x + way * Math.cos(turn * ROUND) * Math.sqrt(far) * wide,
+        y + Math.sin(turn * ROUND) * Math.sqrt(far) * wide, 0.16 + 0.34 * small * small * most));
+    }
+  });
+  fill(some, paint[BASE]);
+  fill(rest, paint[LIGHT]);
+}
+
+// From nought to one, the same for the same two numbers on every machine.
+function dice(a, b) {
+  let mix = Math.imul(a + 1, 0x9E3779B1) ^ Math.imul(b + 1, 0x85EBCA77);
+  mix = Math.imul(mix ^ mix >>> 15, 0x2C1B3C6D);
+  return ((mix ^ mix >>> 13) >>> 0) / 4294967296;
+}
+
+// ---------------------------------------------------------------- the boat
+
+// The outline, the periscope and the screw, and the paint over them. The screw
+// goes round by its three turns, one, two, three, two, as it does in the game.
+async function show(drawing) {
+  const shell = new Image();
+  shell.src = HULL.shell;
+  await shell.decode();
+
+  // The rubber lays the ground again, out of a picture of it.
+  const ground = picture(() => layGround(drawing));
+  const layPicture = () => brush.drawImage(ground, -1, -1, 53, 38);
+  const paint = picture(() => within(new Path2D(HULL.edge), () => {
+    layPicture();
+    layThings(drawing.things, layPicture);
+    if (drawing.porthole) {
+      fill(oval(33.5, 24.9, 5.9, 5.8), "rgba(52,6,4,.5)");
+      layWindow(33, 24, 1, STEEL);
+    }
+  }));
+
+  const canvas = document.getElementById("hull"), boat = canvas.getContext("2d");
+  const { width, height } = paint, turn = shell.height / 3;
+  canvas.width = width;
+  canvas.height = height;
+  boat.imageSmoothingQuality = "high";
+  const draw = at => {
+    boat.clearRect(0, 0, width, height);
+    boat.drawImage(shell, 0, at * turn, shell.width, turn, 0, 0, width, height);
+    boat.drawImage(paint, 0, 0);
+  };
+  draw(0);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let step = 0;
+    setInterval(() => draw([0, 1, 2, 1][step = (step + 1) % 4]), 110);
+  }
+
+  const name = drawing.name.trim();
+  canvas.setAttribute("aria-label", name ? `A submarine called ${name}` : "A submarine");
+  canvas.hidden = false;
+  if (name) document.getElementById("name").textContent = name;
+  const open = document.getElementById("open");
+  open.href = "sinkysub://sub" + location.hash;
+  open.hidden = false;
+}
+
+addEventListener("hashchange", () => location.reload());
+const code = location.hash.slice(1);
+if (code) {
+  Promise.resolve(code).then(read).then(show).catch(() => {
+    document.getElementById("about").textContent =
+      "This link didn't come through whole. Ask your friend to send it again.";
+    document.getElementById("how").hidden = true;
+  });
+}
+</script>
+</body>
+</html>

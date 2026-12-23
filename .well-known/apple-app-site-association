@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["P79G752XKL.com.jamberge.sinkysub"],
+        "components": [{ "/": "/sub/*", "comment": "A drawn submarine, sent as a link" }]
+      }
+    ]
+  }
+}
