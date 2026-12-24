@@ -22,7 +22,7 @@
     var piece = document.createElement('i'), sheet = room.plan.sheet, spot = picture.art;
     piece.style.cssText = 'left:' + units(picture.at[0]) + ';top:' + units(picture.at[1]) +
       ';width:' + units(picture.size[0]) + ';height:' + units(picture.size[1]) +
-      ';background-image:url(rooms/' + room.name + '.webp);background-size:' + units(sheet[0] / 2) + ' ' +
+      ';background-image:url(' + window.fresh('rooms/' + room.name + '.webp') + ');background-size:' + units(sheet[0] / 2) + ' ' +
       units(sheet[1] / 2) + ';background-position:' + units(-spot[0] / 2) + ' ' + units(-spot[1] / 2) +
       ';transform-origin:' + units(about[0] - picture.at[0]) + ' ' + units(about[1] - picture.at[1]);
     return piece;
@@ -32,7 +32,7 @@
     var glow = document.createElement('i');
     glow.className = 'light';
     glow.style.cssText = 'left:' + units(x - wide / 2) + ';top:' + units(y - tall / 2) + ';width:' + units(wide) +
-      ';height:' + units(tall) + ';background-image:url(sea/' + name + '.webp)';
+      ';height:' + units(tall) + ';background-image:url(' + window.fresh('sea/' + name + '.webp') + ')';
     return glow;
   }
 
@@ -376,7 +376,7 @@
     // The menu in front of it, where there is one.
     if (plan.menu) {
       var menu = new Image();
-      menu.src = 'rooms/' + this.name + '-menu.webp';
+      menu.src = window.fresh('rooms/' + this.name + '-menu.webp');
       menu.alt = '';
       menu.className = 'menu';
       frame.append(menu);
@@ -426,7 +426,7 @@
     var kind = GUESTS[Math.floor(Math.random() * GUESTS.length)], plan = window.SEA.swimmers[kind];
     var guest = document.createElement('i');
     guest.style.cssText = 'width:' + units(plan.size[0] * 1.5) + ';height:' + units(plan.size[1] * 1.5) +
-      ';background:url(sea/' + plan.art + '.webp) 0 0/' + plan.count * 100 + '% 100%';
+      ';background:url(' + window.fresh('sea/' + plan.art + '.webp') + ') 0 0/' + plan.count * 100 + '% 100%';
     pane.append(guest);
     var beats = plan.count === 5 ? window.SWING : Array.from({ length: plan.count }, function (one, n) { return n; });
     // Each picture whole, and held until the next.
@@ -461,7 +461,7 @@
   function open(frame) {
     if (!frame || frame.isOpen || !frame.offsetWidth) return;
     frame.isOpen = true;
-    fetch('rooms/' + frame.dataset.room + '.json').then(function (answer) { return answer.json(); })
+    fetch(window.fresh('rooms/' + frame.dataset.room + '.json')).then(function (answer) { return answer.json(); })
       .then(function (plan) { new Room(frame, plan); }).catch(function () { /* The wall behind it stays. */ });
   }
   var watch = new IntersectionObserver(function (seen) {

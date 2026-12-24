@@ -3,6 +3,11 @@
 // and hulls.js has the boats.
 (function () {
   'use strict';
+  // Everything is asked for by the mark this script itself was asked for with,
+  // which tools/stampsite.py writes, so that no picture kept from before an
+  // update is laid out by the numbers that came with it.
+  var mark = new URL(document.currentScript.src).search;
+  window.fresh = function (path) { return path + mark; };
   var SEA = window.SEA, HANGAR = window.HANGAR;
   if (!SEA || !HANGAR) return;
   // For somebody who has asked their device for less movement the dive waits,
@@ -18,7 +23,7 @@
     if (!shelf[path]) {
       shelf[path] = new Image();
       shelf[path].onload = function () { stages.forEach(function (stage) { stage.stale = true; }); wake(); };
-      shelf[path].src = path + '.webp';
+      shelf[path].src = window.fresh(path + '.webp');
     }
     return shelf[path];
   }
