@@ -71,7 +71,7 @@
   function stand(canvas, draw, isWaiting) {
     var stage = { pen: canvas.getContext('2d'), draw: draw, isSeen: false, isGoing: !isWaiting, stale: true };
     function measure() {
-      var box = canvas.getBoundingClientRect(), fine = Math.min(2, window.devicePixelRatio || 1);
+      var box = canvas.getBoundingClientRect(), fine = Math.min(2, window.devicePixelRatio);
       var wide = Math.round(box.width * fine), tall = Math.round(box.height * fine);
       if (canvas.width === wide && canvas.height === tall && stage.fine) return;
       stage.fine = fine;
@@ -201,7 +201,7 @@
     for (var n = 0; n < count; n++) {
       this.all.push({
         x: x + between(-wide, wide), y: y + between(-wide, wide), born: clock, life: between(0.7, 1.5),
-        back: between(6, 34), up: between(20, 62), size: between(4, 11), look: Math.random() < 0.5 ? 0 : 1,
+        back: between(6, 34), up: between(20, 62), size: between(4, 11),
       });
     }
   };
@@ -247,7 +247,6 @@
       sinking = 170;
       var box = canvas.getBoundingClientRect();
       bubbles.puff(event.clientX - box.left, event.clientY - box.top, 6, 8);
-      wake();
     });
     stand(canvas, function (pen, passed, wide, tall) {
       if (!shoal.length) {
@@ -317,7 +316,7 @@
       at = next;
       wanted = null;
       // Held still, it is a picture with a gap in it and not one without.
-      gone = stage && stage.isGoing ? 0 : 190;
+      gone = stage.isGoing ? 0 : 190;
       var line = between(240, 384);
       columns = GAPS.map(function (x, n) {
         return { x: x, y: n ? clamp(line + pick([-1, 1]) * between(60, 125), 232, 392) : line };
@@ -578,7 +577,7 @@
       TANK_BOATS.slice(0, few ? 1 : 2).forEach(function (name) {
         var at = HANGAR.hulls.findIndex(function (hull) { return hull.name === name; });
         if (at < 0) return;
-        swimmers.push({ boat: new Boat(at), wide: 82, tall: 58, speed: 0.55, near: 1, x: 0, y: 0, way: 1, face: 1 });
+        swimmers.push({ boat: new Boat(at), wide: 82, speed: 0.55, near: 1 });
       });
       swimmers.forEach(function (one) {
         one.x = between(0.08, 0.92) * across;
@@ -600,7 +599,6 @@
       for (var n = 0; n < 9; n++) {
         food.push({ x: x + between(-34, 34), y: between(-30, 14), fall: between(24, 40), phase: between(0, 6) });
       }
-      wake();
     }
     canvas.addEventListener('pointerdown', function (event) {
       var box = canvas.getBoundingClientRect();
@@ -614,8 +612,6 @@
       scene = (scene + 1) % 12;
       dress();
       label.textContent = SEA.waters[scene].name;
-      stage.stale = true;
-      wake();
     });
     function dress() {
       var here = SEA.waters[scene];
@@ -652,7 +648,7 @@
       }
     }
 
-    var stage = stand(canvas, function (pen, passed, wide, tall) {
+    stand(canvas, function (pen, passed, wide, tall) {
       var scale = tall / TANK_VIEW, across = wide / scale, here = SEA.waters[scene];
       if (!swimmers) settle(across);
       pen.save();

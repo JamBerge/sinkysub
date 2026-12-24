@@ -15,7 +15,7 @@
 <link rel="icon" href="../icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap">
 <link rel="preload" href="../sinky.woff" as="font" type="font/woff" crossorigin>
 <style>
 @font-face{
@@ -244,7 +244,7 @@ let brush;
 // A picture in the room a boat takes, which is a cell more than it all round.
 // At most it is shown eight points to a cell.
 function picture(draw) {
-  const grain = 8 * Math.ceil(devicePixelRatio), before = brush;
+  const grain = 8 * Math.ceil(devicePixelRatio);
   const canvas = document.createElement("canvas");
   canvas.width = 53 * grain;
   canvas.height = 38 * grain;
@@ -253,7 +253,6 @@ function picture(draw) {
   brush.translate(1, 1);
   brush.lineJoin = "round";
   draw();
-  brush = before;
   return canvas;
 }
 

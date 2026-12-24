@@ -140,8 +140,8 @@
   };
   Thing.prototype.isAlive = function () {
     var plan = this.plan;
-    return plan.move === 'swing' || plan.move === 'needle' || (plan.move === 'spin' && (plan.every > 0 || this.pushes.length)) ||
-      (plan.move === 'play' && plan.every > 0);
+    return plan.move === 'swing' || plan.move === 'needle' ||
+      (plan.move === 'spin' && (plan.every > 0 || this.pushes.length));
   };
   // Where whatever is never still, or not yet, has got to.
   Thing.prototype.go = function (time) {
@@ -173,18 +173,9 @@
       });
       this.pushes.forEach(function (one) { round += one.by * (1 - Math.exp(-(time - one.at) / 1.4)); });
       round = (round + this.turned) % 1;
-      if (plan.move === 'play') { this.pose(this.beat(round)); return; }
       angle = 360 * round;
     }
     if (this.body) this.body.style.transform = 'rotate(' + angle + 'deg)';
-  };
-  // Which of its poses it is in so much of the way round them.
-  Thing.prototype.beat = function (round) {
-    var left = round * this.plan.times.reduce(function (sum, step) { return sum + step[1]; }, 0);
-    for (var n = 0; n < this.plan.times.length; n++) {
-      left -= this.plan.times[n][1];
-      if (left < 0) return this.plan.times[n][0];
-    }
   };
   Thing.prototype.pose = function (pose) {
     if (pose === this.posed) return;
@@ -207,7 +198,7 @@
     if (this.moving && this.moving.playState === 'running') return;
     if (plan.move === 'swing') {
       this.push(x < plan.touch[0] + plan.touch[2] / 2 ? 21 : -21);
-    } else if (plan.move === 'spin' || (plan.move === 'play' && plan.every > 0)) {
+    } else if (plan.move === 'spin') {
       this.push(4);
     } else if (plan.move === 'needle') {
       this.pushes = [];
@@ -281,9 +272,8 @@
         { transform: far, offset: shut / all, easing: 'ease-in' }, { transform: 'none' }], all);
     }
     later(isDrawer ? 0.1 : 0.16, function () {
-      if (!self.pops) return;
       show(self.pops, true);
-      var front = plan.poses && plan.poses.front || plan;
+      var front = plan.poses.front || plan;
       var under = by(0, Math.max(0, front.at[1] + 2 - plan.pops.at[1]));
       if (plan.glows) move(self.pops, [{ opacity: 0 }, { opacity: 1, offset: 0.08 }, { opacity: 1, offset: 0.92 }, { opacity: 0 }], 1.9);
       else move(self.pops, [{ transform: under }, { transform: 'none', offset: 0.11 },
@@ -355,7 +345,6 @@
 
   function Room(frame, plan) {
     var self = this;
-    this.frame = frame;
     this.name = frame.dataset.room;
     this.plan = plan;
     this.box = document.createElement('div');

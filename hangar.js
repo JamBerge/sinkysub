@@ -33,7 +33,6 @@
   function show(i) {
     var hull = hulls[current = i], list = shown();
     boat = new window.Boat(i);
-    stage.stale = true;
     canvas.setAttribute('aria-label', hull.name);
     name.textContent = hull.name;
     cost.textContent = '';
@@ -65,7 +64,7 @@
 
   // Up two and a half cells of the hull and back, as it does in the game, with
   // three bubbles from the screw every second or so.
-  var stage = window.standCanvas(canvas, function (pen, passed, wide, tall) {
+  window.standCanvas(canvas, function (pen, passed, wide, tall) {
     time += passed;
     var broad = Math.min(wide * 0.62, tall * 1.08), cell = broad / 53;
     var y = tall / 2 + cell * 1.2 - cell * 2.5 * (0.5 - 0.5 * Math.cos(time * 5.7));
