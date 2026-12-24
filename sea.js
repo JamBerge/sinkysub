@@ -155,17 +155,17 @@
   // -------------------------------------------------------------------- a boat
 
   // A hull as the game lays it: the outline and the screw, the paint that stands
-  // still, and the part of it that moves. A hidden one has only its still.
+  // still, and the part of it that moves.
   function Boat(at) {
     var hull = HANGAR.hulls[at];
     this.at = at;
     this.plan = hull.sheet;
     this.shell = fetchArt('hulls/shell');
-    this.sheet = this.plan && fetchArt('hulls/' + this.plan.name);
-    // Only for one with no sheet, or until its sheet is here. The first of them
-    // is on the page as it opens, and does without.
+    this.sheet = fetchArt('hulls/' + this.plan.name);
+    // Until its sheet is here. The first of them is on the page as it opens, and
+    // does without.
     this.stills = at && fetchArt('hulls');
-    this.round = this.plan ? this.plan.steps.reduce(function (sum, step) { return sum + step[1]; }, 0) : 0;
+    this.round = this.plan.steps.reduce(function (sum, step) { return sum + step[1]; }, 0);
   }
   // About the middle of the hull, `wide` points across.
   Boat.prototype.paint = function (pen, wide) {
@@ -176,7 +176,7 @@
     function lay(from, spot, x, y) {
       pen.drawImage(from, spot[0], spot[1], spot[2], spot[3], x, y, spot[2], spot[3]);
     }
-    if (plan && isHere(sheet) && isHere(this.shell)) {
+    if (isHere(sheet) && isHere(this.shell)) {
       lay(this.shell, HANGAR.shell[[0, 1, 2, 1][Math.floor(clock / 0.11) % 4]], 0, 0);
       if (plan.coat) lay(sheet, plan.coat, 0, 0);
       if (plan.steps.length) {

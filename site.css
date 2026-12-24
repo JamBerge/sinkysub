@@ -313,7 +313,7 @@ h1{margin:0}
 .stage .plate{margin-top:14px}
 .stage h3{font-size:1.65rem; line-height:1.1; overflow-wrap:anywhere}
 .stage .cost{display:flex; align-items:center; justify-content:center; gap:9px; min-height:38px; margin:6px 0 0; font-weight:800; color:var(--white)}
-.stage .where{margin:0; font-size:.9rem; font-weight:700; color:var(--mist)}
+.stage .where{min-height:1.6em; margin:0; font-size:.9rem; font-weight:700; color:var(--mist)}
 .stage nav{display:flex; align-items:center; justify-content:space-between; margin-top:12px; font-family:var(--letters); font-size:.98rem; color:var(--mist)}
 .step{width:50px; height:44px; border:0; border-radius:10px; cursor:pointer; font-family:var(--letters); font-size:1.45rem; line-height:1; color:#3A2203; background:linear-gradient(180deg,#FFD968,#F0A92E); box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 3px 0 #7A4A0C}
 .step:active{transform:translateY(2px); box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 0 #7A4A0C}
