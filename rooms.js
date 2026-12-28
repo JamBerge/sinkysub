@@ -2,6 +2,7 @@
 // tap. tools/siteart.py writes each one: its pictures on one sheet, and beside
 // it where they go and how each thing moves, which is done here as the game
 // does it. How many of its own units a room is across and down is in there too.
+// The spaces between them are written the same way, by tools/sitedecks.py.
 (function () {
   'use strict';
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -362,6 +363,16 @@
     });
     this.box.append(lay(this, { art: plan.art, at: [0, 0], size: plan.size }, [0, 0]));
     this.things = plan.things.map(function (thing, at) { return new Thing(thing, self, at); });
+    // The aquarium itself, with somebody in it.
+    if (plan.tank && window.tallTank) {
+      var tank = document.createElement('div'), spot = plan.tank;
+      tank.className = 'tank tall';
+      tank.style.cssText = 'left:' + units(spot[0]) + ';top:' + units(spot[1]) + ';width:' + units(spot[2] - spot[0]) +
+        ';height:' + units(spot[3] - spot[1]);
+      tank.append(document.createElement('canvas'));
+      this.box.append(tank);
+      window.tallTank(tank.firstChild, this.name);
+    }
     // The menu in front of it, where there is one.
     if (plan.menu) {
       var menu = new Image();
@@ -410,11 +421,14 @@
   };
   // Somebody swims by the window to see who knocked.
   Room.prototype.look = function (spot) {
-    var pane = this.panes[this.pane(spot)];
+    var at = this.pane(spot), pane = this.panes[at], glass = this.plan.glass[at];
     if (!pane || pane.firstChild || !window.SEA) return;
     var kind = GUESTS[Math.floor(Math.random() * GUESTS.length)], plan = window.SEA.swimmers[kind];
+    // Small enough to be seen whole in a small porthole.
+    var size = Math.min(1.5, 0.77 * (glass[3] - glass[1]) / Math.max(plan.size[0], plan.size[1]));
     var guest = document.createElement('i');
-    guest.style.cssText = 'width:' + units(plan.size[0] * 1.5) + ';height:' + units(plan.size[1] * 1.5) +
+    guest.style.cssText = 'width:' + units(plan.size[0] * size) + ';height:' + units(plan.size[1] * size) +
+      ';top:calc(50% - ' + units(plan.size[1] * size / 2) + ')' +
       ';background:url(' + window.fresh('sea/' + plan.art + '.webp') + ') 0 0/' + plan.count * 100 + '% 100%';
     pane.append(guest);
     var beats = plan.count === 5 ? window.SWING : Array.from({ length: plan.count }, function (one, n) { return n; });
@@ -422,9 +436,9 @@
     guest.animate(beats.concat(beats[0]).map(function (beat) {
       return { backgroundPosition: beat / (plan.count - 1) * 100 + '% 0', easing: 'steps(1)' };
     }), { duration: beats.length * 110, iterations: Infinity });
-    var wide = pane.clientWidth;
-    guest.animate([{ transform: 'translateX(-110%)' }, { transform: 'translateX(' + wide * 0.22 + 'px)', offset: 0.32, easing: 'ease-in-out' },
-      { transform: 'translateX(' + wide * 0.32 + 'px)', offset: 0.66, easing: 'ease-in' }, { transform: 'translateX(' + (wide + 10) + 'px)' }],
+    var wide = pane.clientWidth, middle = (wide - guest.offsetWidth) / 2;
+    guest.animate([{ transform: 'translateX(-110%)' }, { transform: 'translateX(' + (middle - wide * 0.05) + 'px)', offset: 0.32, easing: 'ease-in-out' },
+      { transform: 'translateX(' + (middle + wide * 0.05) + 'px)', offset: 0.66, easing: 'ease-in' }, { transform: 'translateX(' + (wide + 10) + 'px)' }],
     { duration: 5200, fill: 'both', easing: 'ease-out' }).onfinish = function () { guest.remove(); };
   };
   Room.prototype.wake = function () {
@@ -463,4 +477,62 @@
     });
   }, { rootMargin: '500px' });
   document.querySelectorAll('[data-room]').forEach(function (frame) { watch.observe(frame); });
+
+  // --------------------------------------------------------- the sides of the boat
+
+  // What is on either side of the page on a wide screen, from the top of the
+  // boat down, and which of them go first when there is not space for all.
+  var DECKS = ['hangar', 'workshop', 'aquarium', 'dive-log', 'shop', 'control', 'settings'],
+    FIRST = ['hangar', 'aquarium', 'dive-log', 'shop', 'workshop', 'control', 'settings'];
+  // A room is so many units across and down, and a space between two of them is
+  // at least and at most so many. A room may be narrower or wider than the side
+  // by what the post at the edge of the screen hides.
+  var WIDE = 492, TALL = 1040, LEAST = 140, MOST = 230, SLACK = 0.04, SPACES = 8, EDGE = 44;
+  var roomy = window.matchMedia('(min-width: 1680px)');
+  var boat = document.querySelector('.boat'), sides = document.querySelectorAll('.side');
+  // Each room is made once and kept, since somebody swims in some of them.
+  var cabins = {};
+  function put(where, kind, room) {
+    var frame = document.createElement('div');
+    frame.className = kind;
+    where.append(frame);
+    if (room) {
+      frame.dataset.room = room;
+      watch.observe(frame);
+    }
+    return frame;
+  }
+  function fit() {
+    var wide = sides[0].offsetWidth;
+    if (!wide) return;
+    // They go down past the menus as well where those leave them space.
+    var last = document.getElementById('rooms');
+    var tall = (roomy.matches ? boat.offsetHeight - EDGE : last.offsetTop) - EDGE;
+    var units = tall / wide * WIDE / (1 - SLACK), least = tall / wide * WIDE / (1 + SLACK);
+    var many = Math.max(2, Math.min(DECKS.length, Math.floor((units + LEAST) / (TALL + LEAST))));
+    // One space between two rooms, or as many as it takes to fill the side.
+    var spaces = Math.max(1, Math.ceil((least - many * TALL) / (many - 1) / MOST));
+    var between = Math.max(0, Math.min(MOST, (units - many * TALL) / (many - 1) / spaces));
+    var unit = tall / (many * TALL + (many - 1) * spaces * between);
+    var shown = DECKS.filter(function (name) { return FIRST.indexOf(name) < many; }), plan = spaces + ',' + shown;
+    sides.forEach(function (side) {
+      var way = side.classList.contains('left') ? '-left' : '-right';
+      side.style.setProperty('--unit', unit + 'px');
+      side.style.setProperty('--between', between);
+      side.style.height = tall + 'px';
+      if (side.dataset.shown === plan) return;
+      side.dataset.shown = plan;
+      side.textContent = '';
+      // The two sides start four apart, so that the same space is never on both
+      // at once.
+      var next = way === '-left' ? 0 : SPACES / 2;
+      shown.forEach(function (name, n) {
+        for (var i = 0; n && i < spaces; i++) put(put(side, 'between'), 'space', 'deck-' + (next++ % SPACES + 1));
+        if (cabins[name + way]) side.append(cabins[name + way]);
+        else cabins[name + way] = put(side, 'cabin', name + way);
+      });
+    });
+  }
+  // What is in them is measured as well, so they wait for the next frame.
+  if (boat) new ResizeObserver(function () { requestAnimationFrame(fit); }).observe(boat);
 })();

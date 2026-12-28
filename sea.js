@@ -556,33 +556,43 @@
 
   // ---------------------------------------------------------------- the aquarium
 
-  var TANK_VIEW = 400;
-  // What is in it, and what stands on the sand: where, across the tank, and how
+  // What is in one, and what stands on the sand: where, across the tank, and how
   // far down.
   var TANK = ['turtle', 'octopus', 'churro', 'seahorse', 'fish-a', 'fish-a', 'blue-tang', 'garibaldi',
     'parrotfish', 'moonjelly', 'eagle-ray', 'fish-b'];
   var GARDEN = [['ribbons', 0.07, 6], ['castle', 0.2, 2], ['anemone', 0.34, 14], ['chest', 0.5, 10],
     ['fan', 0.63, 0], ['clam', 0.71, 15], ['arch', 0.85, 4], ['tubes', 0.96, 8]];
   var TANK_BOATS = ['GUMBALL', 'SNOW GLOBE'];
+  // The one in the middle of the page is so deep, in points. A tall one stands
+  // on either side of a wide screen, with less in it, and what it is as deep as
+  // and what stands on its sand is said for each.
+  var TANK_VIEW = 400;
+  var TALL_TANKS = {
+    'aquarium-left': { view: 700, garden: [['ribbons', 0.16, 6], ['arch', 0.6, 4]],
+      kinds: ['turtle', 'moonjelly', 'seahorse', 'fish-a', 'blue-tang'], boats: [] },
+    'aquarium-right': { view: 556, garden: [['chest', 0.32, 10], ['fan', 0.82, 0]],
+      kinds: ['octopus', 'garibaldi', 'parrotfish', 'fish-b', 'seahorse'], boats: ['GUMBALL'] },
+  };
+  // They all have the same water in them.
+  var scene = 0;
 
-  function openTank(canvas) {
-    var scene = 0, food = [], swimmers = null, bubbles = new Bubbles();
-    var tin = document.getElementById('tank-feed'), change = document.getElementById('tank-water');
-    var label = document.getElementById('tank-name');
+  function openTank(canvas, plan) {
+    var view = plan ? plan.view : TANK_VIEW, garden = plan ? plan.garden : GARDEN;
+    var food = [], swimmers = null, bubbles = new Bubbles();
 
     function settle(across) {
       var few = across < 520;
-      swimmers = TANK.slice(0, few ? 8 : TANK.length).map(function (kind) {
+      swimmers = (plan ? plan.kinds : TANK.slice(0, few ? 8 : TANK.length)).map(function (kind) {
         return new Swimmer(kind, between(0.35, 1));
       });
-      TANK_BOATS.slice(0, few ? 1 : 2).forEach(function (name) {
+      (plan ? plan.boats : TANK_BOATS.slice(0, few ? 1 : 2)).forEach(function (name) {
         var at = HANGAR.hulls.findIndex(function (hull) { return hull.name === name; });
         if (at < 0) return;
         swimmers.push({ boat: new Boat(at), wide: 82, speed: 0.55, near: 1 });
       });
       swimmers.forEach(function (one) {
         one.x = between(0.08, 0.92) * across;
-        one.y = between(70, TANK_VIEW - 110);
+        one.y = between(70, view - 110);
         one.way = one.face = Math.random() < 0.5 ? 1 : -1;
         one.speed = Math.min(one.speed, 1.1);
         one.sink = one.turned = 0;
@@ -591,9 +601,11 @@
     }
     function roam(one, across) {
       // Somewhere well along from here, and only so far up or down on the way.
-      var x = between(0.05, 0.95) * across;
-      if (Math.abs(x - one.x) < 130) x = one.x < across / 2 ? one.x + 200 : one.x - 200;
-      one.to = { x: x, y: clamp(one.y + between(-90, 90), 56, TANK_VIEW - 96) };
+      var x = between(0.05, 0.95) * across, least = Math.min(130, across * 0.4);
+      if (Math.abs(x - one.x) < least) {
+        x = clamp(one.x + (one.x < across / 2 ? 1.5 : -1.5) * least, 0.05 * across, 0.95 * across);
+      }
+      one.to = { x: x, y: clamp(one.y + between(-90, 90), 56, view - 96) };
       one.until = clock + between(3, 9);
     }
     function feed(x) {
@@ -603,17 +615,15 @@
     }
     canvas.addEventListener('pointerdown', function (event) {
       var box = canvas.getBoundingClientRect();
-      feed((event.clientX - box.left) / box.height * TANK_VIEW);
+      feed((event.clientX - box.left) / box.height * view);
     });
-    tin.addEventListener('click', function () {
+    document.getElementById('tank-feed').addEventListener('click', function () {
+      // Nothing sinks in a tank that is off the screen, so it would all be waiting.
+      if (plan && !stage.isSeen) return;
       var box = canvas.getBoundingClientRect();
-      feed(between(0.25, 0.75) * box.width / box.height * TANK_VIEW);
+      feed(between(0.25, 0.75) * box.width / box.height * view);
     });
-    change.addEventListener('click', function () {
-      scene = (scene + 1) % 12;
-      dress();
-      label.textContent = SEA.waters[scene].name;
-    });
+    window.addEventListener('water', dress);
     function dress() {
       var here = SEA.waters[scene];
       [here.floor, 'far-' + here.scene].forEach(art);
@@ -641,7 +651,7 @@
       else one.swim(passed, pace);
       var climb = clamp((target.y - one.y) * 0.9, -34, 34) * (hungry ? 1.7 : 0.6);
       one.sink += (climb - one.sink) * Math.min(1, 3 * passed);
-      one.y = clamp(one.y + one.sink * passed, 40, TANK_VIEW - 62);
+      one.y = clamp(one.y + one.sink * passed, 40, view - 62);
       one.x = clamp(one.x, 10, across - 10);
       if (hungry && near < Math.max(16, one.wide * 0.4)) {
         food.splice(food.indexOf(hungry), 1);
@@ -649,24 +659,24 @@
       }
     }
 
-    stand(canvas, function (pen, passed, wide, tall) {
-      var scale = tall / TANK_VIEW, across = wide / scale, here = SEA.waters[scene];
+    var stage = stand(canvas, function (pen, passed, wide, tall) {
+      var scale = tall / view, across = wide / scale, here = SEA.waters[scene];
       if (!swimmers) settle(across);
       pen.save();
       pen.scale(scale, scale);
-      pour(pen, here.wash, 0.7, 0, 0, across, TANK_VIEW);
+      pour(pen, here.wash, 0.7, 0, 0, across, view);
       var back = art('far-' + here.scene), sand = art(here.floor);
-      var broad = Math.max(across, 760), high = broad * 426 / 600;
-      if (isHere(back)) pen.drawImage(back, (across - broad) / 2, TANK_VIEW - high, broad, high);
+      var broad = Math.max(across, plan ? view * 600 / 426 : 760), high = broad * 426 / 600;
+      if (isHere(back)) pen.drawImage(back, (across - broad) / 2, view - high, broad, high);
       if (isHere(sand)) {
-        for (var x = -120; x < across; x += FLOOR_WIDE) pen.drawImage(sand, x, TANK_VIEW - 98, FLOOR_WIDE + 0.6, 112);
+        for (var x = -120; x < across; x += FLOOR_WIDE) pen.drawImage(sand, x, view - 98, FLOOR_WIDE + 0.6, 112);
       }
-      GARDEN.forEach(function (thing, n) {
-        if (across < 520 && n % 2 === 0) return;
+      garden.forEach(function (thing, n) {
+        if (!plan && across < 520 && n % 2 === 0) return;
         var picture = art('garden-' + thing[0]);
         if (!isHere(picture)) return;
         var w = picture.naturalWidth / 2, h = picture.naturalHeight / 2;
-        pen.drawImage(picture, thing[1] * across - w / 2, TANK_VIEW - h - 22 + thing[2], w, h);
+        pen.drawImage(picture, thing[1] * across - w / 2, view - h - 22 + thing[2], w, h);
       });
       swimmers.sort(function (a, b) { return a.near - b.near; });
       swimmers.forEach(function (one) {
@@ -688,9 +698,9 @@
         pen.ellipse(flake.x, flake.y, 4, 2.6, clock + flake.phase, 0, 7);
         pen.fill();
         pen.stroke();
-        return flake.y < TANK_VIEW - 26;
+        return flake.y < view - 26;
       });
-      if (passed && Math.random() < passed * 1.4) bubbles.puff(0.5 * across, TANK_VIEW - 70, 1, 12);
+      if (passed && Math.random() < passed * 1.4) bubbles.puff(0.5 * across, view - 70, 1, 12);
       bubbles.paint(pen);
       pen.restore();
     });
@@ -703,7 +713,13 @@
   window.Swimmer = Swimmer;
   window.pourSea = pour;
   window.fetchArt = fetchArt;
+  window.tallTank = function (canvas, name) { openTank(canvas, TALL_TANKS[name]); };
   openReef(document.getElementById('reef-life'));
   openWaters(document.getElementById('dive'));
   openTank(document.getElementById('tank'));
+  document.getElementById('tank-water').addEventListener('click', function () {
+    scene = (scene + 1) % 12;
+    document.getElementById('tank-name').textContent = SEA.waters[scene].name;
+    window.dispatchEvent(new Event('water'));
+  });
 })();
