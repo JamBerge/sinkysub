@@ -21,15 +21,16 @@ body{
 }
 img{max-width:100%}
 button{font:inherit; color:inherit}
+[hidden]{display:none!important}
 p{margin:0 0 14px; text-wrap:pretty}
 p:last-child{margin-bottom:0}
 :focus-visible{outline:3px solid var(--gold); outline-offset:3px; border-radius:8px}
 .said{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
-/* Until 1.3 is on the App Store the page says so. Take "soon" off the html
-   element on the day. */
-.when-soon{display:none}
-.soon .when-soon{display:revert}
-.soon .when-out{display:none}
+/* Until a version is on the App Store the page says so. On its day, take its
+   "before" off the html element. */
+.until-1-3,.until-1-4{display:none}
+.before-1-3 .until-1-3,.before-1-4 .until-1-4{display:revert}
+.before-1-3 .since-1-3,.before-1-4 .since-1-4{display:none}
 
 h2,h3{font-family:var(--letters); font-weight:700; margin:0; line-height:1.12; letter-spacing:.01em; text-wrap:balance}
 /* Lit from above and wet from the middle down, as the game letters its titles. */
@@ -44,12 +45,12 @@ h3{font-size:1.2rem; color:var(--gold)}
 
 /* ---------- what the game's menus are made of ---------- */
 .plate{
-  border:25px solid transparent; border-image:url(sea/plate-menu.webp?v=0ab1fe25) 75 fill/25px;
+  border:25px solid transparent; border-image:url(sea/plate-menu.webp?v=c8737045) 75 fill/25px;
   filter:drop-shadow(0 12px 18px rgba(3,15,28,.4));
 }
 .key{
   display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:0 6px;
-  border:19px solid transparent; border-image:url(sea/plate-menu.webp?v=0ab1fe25) 75 fill/19px;
+  border:19px solid transparent; border-image:url(sea/plate-menu.webp?v=c8737045) 75 fill/19px;
   background:none; font-family:var(--letters); font-size:1.02rem; letter-spacing:.03em; line-height:1;
   color:var(--ice); text-decoration:none; cursor:pointer; transition:transform .12s ease, filter .12s ease;
 }
@@ -59,7 +60,7 @@ h3{font-size:1.2rem; color:var(--gold)}
 .get{
   display:flex; align-items:center; justify-content:center; gap:12px;
   width:min(330px,86vw); aspect-ratio:843/249; margin:0 auto; padding-bottom:4px;
-  background:url(sea/plate-dive.webp?v=0ab1fe25) center/100% 100% no-repeat;
+  background:url(sea/plate-dive.webp?v=c8737045) center/100% 100% no-repeat;
   font-family:var(--letters); font-size:min(1.7rem,7.4vw); letter-spacing:.02em; color:var(--white); text-decoration:none;
   filter:drop-shadow(0 8px 10px rgba(3,20,40,.4)); transition:transform .14s ease, filter .14s ease;
 }
@@ -87,19 +88,19 @@ h3{font-size:1.2rem; color:var(--gold)}
 /* ---------- the bar ---------- */
 .bar{
   position:fixed; z-index:20; inset:0 0 auto; display:flex; align-items:center; gap:clamp(12px,2.4vw,30px);
-  padding:9px clamp(14px,3vw,34px); transition:background .25s ease, box-shadow .25s ease;
+  padding:9px clamp(14px,3vw,34px); background:#0B2239; box-shadow:0 8px 22px rgba(3,15,28,.45);
 }
-.bar::after{content:""; position:absolute; inset:auto 0 0; height:3px; background:linear-gradient(90deg,#4B7C99,#8FC0D8 50%,#4B7C99); opacity:0; transition:opacity .25s ease}
-.bar.is-down{background:#0B2239; box-shadow:0 8px 22px rgba(3,15,28,.45)}
-.bar.is-down::after{opacity:1}
-.bar a{color:var(--white); text-decoration:none; font-family:var(--letters); font-size:1rem; letter-spacing:.04em; text-shadow:0 1px 2px rgba(5,24,42,.85),0 0 7px rgba(5,60,92,.8)}
+.bar::after{content:""; position:absolute; inset:auto 0 0; height:3px; background:linear-gradient(90deg,#4B7C99,#8FC0D8 50%,#4B7C99)}
+.bar a{color:var(--white); text-decoration:none; font-family:var(--letters); font-size:1rem; letter-spacing:.04em}
 .bar a:hover{color:var(--gold)}
 .bar .home{margin-right:auto; opacity:0; visibility:hidden; transform:translateY(-10px); transition:opacity .25s ease, transform .25s ease, visibility .25s ease}
 .bar .home img{display:block; width:auto; height:44px}
 .bar.is-down .home{opacity:1; visibility:visible; transform:none}
-.bar .insta{display:flex; align-items:center; gap:8px; min-height:44px}
-.bar .insta img{width:30px; height:30px; filter:drop-shadow(0 2px 2px rgba(5,24,42,.5))}
-.bar .go{padding:10px 16px 9px; white-space:nowrap; border-radius:9px; color:#3A2203; text-shadow:none; background:linear-gradient(180deg,#FFD968,#F0A92E); box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 3px 0 #7A4A0C}
+.bar .links{display:flex}
+.bar .links a{display:grid; place-items:center; width:44px; height:44px}
+.bar .links img{width:34px; height:34px; filter:drop-shadow(0 2px 2px rgba(5,24,42,.5)); transition:transform .15s ease}
+.bar .links a:hover img{transform:translateY(-2px)}
+.bar .go{padding:10px 16px 9px; white-space:nowrap; border-radius:9px; color:#3A2203; background:linear-gradient(180deg,#FFD968,#F0A92E); box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 3px 0 #7A4A0C}
 .bar .go:hover{color:#3A2203; filter:brightness(1.07)}
 @media (max-width:760px){.bar .way{display:none}}
 
@@ -110,9 +111,9 @@ h3{font-size:1.2rem; color:var(--gold)}
   background:linear-gradient(180deg,#45D6DE 0%,#12A7C8 8%,#0690BD 17%,#037CB0 33%,#01679E 50%,#015389 67%,#014375 84%,#023864 100%);
 }
 .reef > .surface,.reef > .surface::after{
-  position:absolute; inset:0 0 auto; height:112px; background:url(sea/surface-1.webp?v=0ab1fe25) center top/864px 112px repeat-x;
+  position:absolute; inset:62px 0 auto; height:112px; background:url(sea/surface-1.webp?v=c8737045) center top/864px 112px repeat-x;
 }
-.reef > .surface::after{content:""; background-image:url(sea/surface-2.webp?v=0ab1fe25); animation:ripple 2.6s ease-in-out infinite alternate}
+.reef > .surface::after{content:""; top:0; background-image:url(sea/surface-2.webp?v=c8737045); animation:ripple 2.6s ease-in-out infinite alternate}
 @keyframes ripple{from{opacity:0}to{opacity:1}}
 .rays{position:absolute; inset:-60px 0 0; overflow:hidden; mix-blend-mode:screen; pointer-events:none; -webkit-mask:linear-gradient(#000 30%,transparent 92%); mask:linear-gradient(#000 30%,transparent 92%)}
 .rays i{
@@ -148,7 +149,7 @@ h1{margin:0}
 .scope{
   left:calc(179.67*var(--p)); top:calc(-1.33*var(--p));
   width:calc(61*var(--p)); height:calc(62*var(--p));
-  background-image:url(logo-scope.webp?v=0ab1fe25); background-size:1100% 100%;
+  background-image:url(logo-scope.webp?v=c8737045); background-size:1100% 100%;
   animation:look 11.12s steps(5) infinite, duck 11.12s ease-in-out infinite;
 }
 @keyframes look{
@@ -166,7 +167,7 @@ h1{margin:0}
 .air{
   left:calc(var(--x)*var(--p)); top:calc(var(--y)*var(--p));
   width:calc(var(--d)*var(--p)); height:calc(var(--d)*var(--p));
-  background-image:url(logo-bubble.webp?v=0ab1fe25); background-size:100% 100%;
+  background-image:url(logo-bubble.webp?v=c8737045); background-size:100% 100%;
   transform:translateY(calc(var(--up)*var(--lag)*-1*var(--p)));
   animation:rise calc(var(--s)*1s) calc(var(--s)*var(--lag)*-1s) linear infinite;
 }
@@ -193,13 +194,13 @@ h1{margin:0}
   -webkit-mask:linear-gradient(transparent,#000 30%); mask:linear-gradient(transparent,#000 30%);
 }
 .layer.kelp{background:linear-gradient(180deg,#4BBBCB,#2C8DA8 45%,#176180)}
-.layer.kelp::before{background-image:url(sea/stack-roof-reef.webp?v=0ab1fe25)}
-.layer.kelp::after{background-image:url(sea/stack-floor-kelp.webp?v=0ab1fe25)}
-.layer.kelp .scene{background-image:url(sea/far-kelp.webp?v=0ab1fe25)}
+.layer.kelp::before{background-image:url(sea/stack-roof-reef.webp?v=c8737045)}
+.layer.kelp::after{background-image:url(sea/stack-floor-kelp.webp?v=c8737045)}
+.layer.kelp .scene{background-image:url(sea/far-kelp.webp?v=c8737045)}
 .layer.city{background:linear-gradient(180deg,#2A5570,#234B68 45%,#1B3753)}
-.layer.city::before{background-image:url(sea/stack-roof-wreck.webp?v=0ab1fe25)}
-.layer.city::after{background-image:url(sea/stack-floor-lost-city.webp?v=0ab1fe25)}
-.layer.city .scene{background-image:url(sea/far-lost-city.webp?v=0ab1fe25)}
+.layer.city::before{background-image:url(sea/stack-roof-wreck.webp?v=c8737045)}
+.layer.city::after{background-image:url(sea/stack-floor-lost-city.webp?v=c8737045)}
+.layer.city .scene{background-image:url(sea/far-lost-city.webp?v=c8737045)}
 
 .row{max-width:1040px; margin:0 auto; display:flex; align-items:center; justify-content:center; gap:clamp(28px,6vw,76px)}
 .row > .words{flex:0 1 480px; min-width:0}
@@ -207,7 +208,7 @@ h1{margin:0}
 .over{text-shadow:0 1px 3px rgba(4,30,50,.7); font-size:1.08rem; font-weight:700; color:var(--white)}
 .ticks{list-style:none; margin:20px 0 0; padding:0; display:grid; gap:9px}
 .ticks li{display:flex; align-items:center; gap:11px; font-weight:800; color:var(--white)}
-.ticks li::before{content:""; flex:none; width:24px; height:24px; background:url(sea/bubble-3.webp?v=0ab1fe25) center/contain no-repeat}
+.ticks li::before{content:""; flex:none; width:24px; height:24px; background:url(sea/bubble-3.webp?v=c8737045) center/contain no-repeat}
 @media (max-width:800px){
   .row{flex-direction:column; text-align:center}
   .row > .words{flex:none; width:100%; max-width:520px}
@@ -260,14 +261,14 @@ h1{margin:0}
   font-family:var(--letters); font-size:.76rem; letter-spacing:.03em; line-height:1.1; color:var(--mist);
 }
 .bands i{
-  display:block; width:56px; height:56px; margin:0 auto 7px; background:url(sea/bands.webp?v=0ab1fe25) calc(var(--n)*100%/11) 0/1200% 100%;
+  display:block; width:56px; height:56px; margin:0 auto 7px; background:url(sea/bands.webp?v=c8737045) calc(var(--n)*100%/11) 0/1200% 100%;
   transition:transform .15s ease;
 }
 .bands button:hover i{transform:translateY(-3px) scale(1.06)}
 .bands button[aria-current]{color:var(--gold); background:rgba(111,163,191,.18); box-shadow:inset 0 0 0 2px rgba(245,185,58,.75)}
 
 /* ---------- inside the boat ---------- */
-.boat{position:relative; background:#0B2340 url(sea/room-wall.webp?v=0ab1fe25) center top/192px}
+.boat{position:relative; background:#0B2340 url(sea/room-wall.webp?v=c8737045) center top/192px}
 .edge{
   position:relative; z-index:1; height:44px;
   background:
@@ -292,7 +293,7 @@ h1{margin:0}
 .thing{position:absolute; left:0; top:0; width:0; height:0}
 .room-art .light,.room-art .puff,.room-art .spark{z-index:9999; background-size:100% 100%; mix-blend-mode:screen}
 .room-art .puff{mix-blend-mode:normal}
-.glass{position:absolute; overflow:hidden; background:url(sea/far-reef.webp?v=0ab1fe25) center 78%/260% auto no-repeat,linear-gradient(180deg,#4BBBCB,#12667E)}
+.glass{position:absolute; overflow:hidden; background:url(sea/far-reef.webp?v=c8737045) center 78%/260% auto no-repeat,linear-gradient(180deg,#4BBBCB,#12667E)}
 .glass i{top:32%; left:0}
 
 /* The Hangar */
@@ -300,11 +301,11 @@ h1{margin:0}
 .stage{display:flex; flex-direction:column; text-align:center}
 .stage .bay{
   position:relative; flex:1 1 auto; min-height:264px; border:20px solid transparent;
-  border-image:url(sea/tank-frame.webp?v=0ab1fe25) 60/20px;
+  border-image:url(sea/tank-frame.webp?v=c8737045) 60/20px;
 }
 .stage .bay::before{
   content:""; position:absolute; inset:-9px; border-radius:7px;
-  background:url(sea/floor-reef.webp?v=0ab1fe25) center bottom/288px 75px repeat-x,url(sea/far-reef.webp?v=0ab1fe25) center bottom/auto 118% no-repeat,
+  background:url(sea/floor-reef.webp?v=c8737045) center bottom/288px 75px repeat-x,url(sea/far-reef.webp?v=c8737045) center bottom/auto 118% no-repeat,
     linear-gradient(180deg,#5CC9D6,#1F7F9D 60%,#0F5673);
 }
 .stage canvas{position:absolute; inset:-9px; width:calc(100% + 18px); height:calc(100% + 18px)}
@@ -331,11 +332,11 @@ h1{margin:0}
    the coin. */
 .hull{
   --s:1.7; display:block; margin:0 auto 8px; width:calc(53px*var(--s)); height:calc(38px*var(--s));
-  background:url(hulls.webp?v=0ab1fe25) calc(-53px*var(--s)*var(--col)) calc(-38px*var(--s)*var(--row))/calc(530px*var(--s)) auto no-repeat;
+  background:url(hulls.webp?v=c8737045) calc(-53px*var(--s)*var(--col)) calc(-38px*var(--s)*var(--row))/calc(530px*var(--s)) auto no-repeat;
 }
 .medal,.coin{--s:1; display:block; flex:none; background-repeat:no-repeat}
-.medal{width:calc(33px*var(--s)); height:calc(33px*var(--s)); background-image:url(anchors.webp?v=0ab1fe25); background-size:1200% 100%; background-position:calc(var(--i)*100%/11) 0}
-.coin{width:calc(35px*var(--s)); height:calc(35px*var(--s)); background-image:url(coin.webp?v=0ab1fe25); background-size:100% 100%}
+.medal{width:calc(33px*var(--s)); height:calc(33px*var(--s)); background-image:url(anchors.webp?v=c8737045); background-size:1200% 100%; background-position:calc(var(--i)*100%/11) 0}
+.coin{width:calc(35px*var(--s)); height:calc(35px*var(--s)); background-image:url(coin.webp?v=c8737045); background-size:100% 100%}
 @media (max-width:860px),(pointer:coarse){.chips button{min-height:42px; padding:0 13px}}
 @media (max-width:860px){
   .hangar{grid-template-columns:minmax(0,1fr)}
@@ -355,9 +356,85 @@ h1{margin:0}
 .code a{padding:12px 0; color:var(--gold)}
 
 /* The aquarium */
-.tank{position:relative; height:clamp(330px,52vw,520px); border:22px solid transparent; border-image:url(sea/tank-frame.webp?v=0ab1fe25) 60/22px; filter:drop-shadow(0 16px 24px rgba(3,15,28,.5))}
+.tank{position:relative; height:clamp(330px,52vw,520px); border:22px solid transparent; border-image:url(sea/tank-frame.webp?v=c8737045) 60/22px; filter:drop-shadow(0 16px 24px rgba(3,15,28,.5))}
 .tank canvas{position:absolute; inset:-10px; width:calc(100% + 20px); height:calc(100% + 20px); border-radius:8px; cursor:pointer; touch-action:manipulation}
 .tank-keys{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:14px 0 26px}
+
+/* The sea chart and the album, laid in the game's points: `--u` is one of them,
+   and tools/sitevoyage.py makes the pictures. */
+.voyage{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,424px); justify-items:center; align-items:start; gap:28px clamp(24px,4vw,50px)}
+.chart,.album{width:100%; max-width:424px; container-type:inline-size}
+.chart{max-width:452px}
+.sign{
+  position:relative; z-index:50; width:fit-content; margin:0 auto; padding:0 10px; text-align:center;
+  border:26px solid transparent; border-width:20px 26px; border-image:url(voyage/heading.webp?v=c8737045) 66 78 fill/22px 26px; outline:none;
+  font-family:var(--letters); line-height:1; letter-spacing:.03em; white-space:nowrap;
+}
+.sign b{display:block; font-size:1.42rem; font-weight:700; color:var(--white)}
+.sign span{display:block; margin-top:6px; font-size:.86rem; color:#8AD3F4}
+.chart > *{--u:calc(100cqw/388)}
+.dial{position:relative; z-index:1; aspect-ratio:388/391; margin-top:10px}
+.dial canvas{display:block; width:100%; height:100%; touch-action:manipulation}
+.dial button{position:absolute; width:16.5%; aspect-ratio:1; padding:0; border:0; border-radius:50%; background:none; cursor:pointer}
+/* It hangs from behind the dial, so its upper part is never seen. */
+.water{
+  margin:calc(-104*var(--u)) auto 0; width:calc(340*var(--u)); padding:calc(94*var(--u)) 4px 4px; min-height:max(calc(330*var(--u)),23rem); text-align:center;
+  border:20px solid transparent; border-image:url(voyage/plate.webp?v=c8737045) 60 60 78 60 fill/20px 20px 26px;
+  font-family:var(--letters); line-height:1.25; letter-spacing:.02em;
+}
+.water h3{font-size:min(1.75rem,8.4cqw); color:var(--white)}
+.water p{margin:0; text-wrap:balance}
+.water .span{margin-top:4px; font-size:min(1.05rem,5.2cqw); color:var(--mist)}
+.water .place{margin-top:14px; font-size:min(1.12rem,5.5cqw); color:#8FDDF7}
+.water .fact{margin-top:12px; font-size:min(1.12rem,5.5cqw); color:#FFCF4D}
+
+.book{position:relative; container-type:inline-size; aspect-ratio:393/660; margin-top:-22px; touch-action:pan-y pinch-zoom; user-select:none; -webkit-user-select:none}
+.book .inner{position:absolute; inset:0; --u:calc(100cqw/393)}
+.book :is(img,i,button,.leaf,.sea){position:absolute}
+.book .inner > *{margin-top:calc(26*var(--u))}
+.book button{padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent}
+.book img{max-width:none; pointer-events:none}
+.covers{left:calc(-20*var(--u)); top:calc(-37*var(--u)); width:calc(433*var(--u)); height:calc(673*var(--u))}
+.book .tab{left:calc(325*var(--u)); width:calc(58*var(--u)); height:calc(60.92*var(--u)); background:calc(var(--n)*100%/11) 0/1200% 100% no-repeat; transition:translate .15s ease}
+.book .tab:hover{translate:calc(3*var(--u))}
+.book .tab.is-open{visibility:hidden}
+.leaf{left:calc(32*var(--u)); top:0; width:calc(349*var(--u)); height:calc(595*var(--u)); z-index:30; transform-origin:0 0; color:#2E2230; font-family:var(--letters)}
+.sheet{left:calc(-8*var(--u)); top:calc(-8*var(--u)); width:calc(367*var(--u)); height:calc(615*var(--u))}
+.met img,.big img{inset:0; width:100%; height:100%}
+.met b{position:absolute; transform:translate(-50%,-50%); font-size:calc(19*var(--u)); font-weight:700; line-height:1; letter-spacing:.02em; color:#2E2230; white-space:nowrap}
+.glint{background:url(voyage/glint.webp?v=c8737045) center/100% 100% no-repeat; pointer-events:none; animation:glint 4.2s ease-in-out infinite}
+.glint.once{right:6%; top:2%; width:calc(30*var(--u)); height:calc(30*var(--u)); animation:flash .7s ease-out both}
+@keyframes glint{0%,38%{transform:none}55%,64%{transform:scale(.35); opacity:.1}82%,100%{transform:none}}
+@keyframes flash{0%{transform:scale(.1)}35%{transform:scale(1)}100%{transform:scale(.1) rotate(50deg); opacity:0}}
+.sea{left:0; top:0; width:calc(303*var(--u)); height:calc(306*var(--u)); overflow:hidden}
+.away{left:0; top:calc(22*var(--u)); background:0 0/calc(var(--beats)*100%) 100% no-repeat; animation:beats 1.3s steps(var(--beats),jump-none) infinite, away 26s linear infinite}
+@keyframes beats{to{background-position:100% 0}}
+@keyframes away{from{transform:translate(calc(-80*var(--u)),0) rotate(-6deg)}50%{transform:translate(calc(130*var(--u)),calc(-10*var(--u))) rotate(-6deg)}to{transform:translate(calc(320*var(--u)),calc(6*var(--u))) rotate(-6deg)}}
+.ray{
+  left:calc((20 + 84*var(--n))*var(--u)); top:-10%; width:calc(52*var(--u)); height:120%; transform-origin:50% 0; mix-blend-mode:screen;
+  background:linear-gradient(90deg,transparent,rgba(206,245,237,.34) 45%,transparent); -webkit-mask:linear-gradient(#000 20%,transparent); mask:linear-gradient(#000 20%,transparent);
+  animation:sweep 6s ease-in-out calc(var(--n)*-2.2s) infinite alternate;
+}
+@keyframes sweep{from{transform:rotate(-17deg) scaleX(.8); opacity:.5}to{transform:rotate(-23deg) scaleX(1.15); opacity:1}}
+.leaf :is(.label-white,.label-cream){
+  position:absolute; display:flex; align-items:center; justify-content:center; gap:calc(9*var(--u)); border:calc(18*var(--u)) solid transparent;
+  border-image:url(voyage/label-white.webp?v=c8737045) 54 fill/calc(18*var(--u)); line-height:1.1; letter-spacing:.02em; white-space:nowrap;
+}
+.leaf .label-cream{border-image-source:url(voyage/label-cream.webp?v=c8737045)}
+.badge{flex:none; background:url(sea/bands.webp?v=c8737045) calc(var(--n)*100%/11) 0/1200% 100% no-repeat}
+.leaf :is(.label-white,.label-cream) .badge{position:static}
+.home{font-size:calc(25*var(--u))}
+.also{gap:0; font-size:calc(16*var(--u))}
+.book .also button{position:static; flex:1 1 0; display:flex; align-items:center; justify-content:center; gap:calc(6*var(--u)); height:calc(40*var(--u))}
+.also .badge{transition:transform .15s ease}
+.also button:hover .badge{transform:translateY(-2px) scale(1.1)}
+.leaf .fact p{width:calc(262*var(--u)); flex:none; margin:0; text-align:center; font-size:calc(17.5*var(--u)); line-height:1.32; white-space:normal; text-wrap:balance; color:#2E2230}
+.album-keys{display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:60px; margin-top:6px}
+.voyage:not(.is-open) .album-keys{visibility:hidden}
+.album-keys .key{white-space:nowrap; font-size:min(1.02rem,4.2vw)}
+.album-keys span{font-weight:700; color:var(--mist); text-align:center}
+@media (max-width:860px){.voyage{grid-template-columns:minmax(0,1fr); gap:36px}}
+@media (max-width:460px){.album{width:calc(100% + 16px)}}
 
 /* The rest of the boat */
 .rooms{display:flex; justify-content:safe center; gap:18px; margin:0 -20px; padding:12px 20px 18px; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-color:#6FA3BF transparent}
@@ -381,12 +458,12 @@ h1{margin:0}
 @media (max-width:520px){.anchors{grid-template-columns:repeat(4,1fr)}}
 
 /* ---------- the reef again ---------- */
-.home-again::before{content:""; position:absolute; z-index:1; top:-1px; left:50%; width:var(--wide); height:calc(var(--wide)/9); transform:translateX(-50%); background:url(sea/stack-roof-ice.webp?v=0ab1fe25) center/100% 100% no-repeat}
+.home-again::before{content:""; position:absolute; z-index:1; top:-1px; left:50%; width:var(--wide); height:calc(var(--wide)/9); transform:translateX(-50%); background:url(sea/stack-roof-ice.webp?v=c8737045) center/100% 100% no-repeat}
 .home-again{background:linear-gradient(180deg,#7FC4DE 0%,#2E9DC0 24%,#0B7DAE 48%,#015C93 74%,#023864 100%)}
 .home-again .reef-inner{min-height:0; padding:calc(var(--wide)/9 + 56px) 20px calc(var(--scene)*.3)}
-.keys{display:flex; justify-content:center; margin:20px 0 0}
+.keys{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:20px 0 0}
 .facts{max-width:52ch; margin:30px auto 0; font-size:1rem; font-weight:700; color:var(--white); text-shadow:0 1px 4px rgba(2,38,68,.85)}
-.dog{position:absolute; z-index:1; bottom:calc(var(--scene)*.13); left:0; width:128px; height:92px; background:url(sea/churro.webp?v=0ab1fe25) 0 0/800% 100%; animation:paddle .6s steps(8,jump-none) infinite, cross 26s linear infinite}
+.dog{position:absolute; z-index:1; bottom:calc(var(--scene)*.13); left:0; width:128px; height:92px; background:url(sea/churro.webp?v=c8737045) 0 0/800% 100%; animation:paddle .6s steps(8,jump-none) infinite, cross 26s linear infinite}
 @keyframes paddle{to{background-position:100% 0}}
 @keyframes cross{from{transform:translateX(-160px)}50%{transform:translateX(50vw) translateY(-16px)}to{transform:translateX(calc(100vw + 40px))}}
 footer{padding:26px 20px 40px; text-align:center; background:#0A1C2E; border-top:3px solid #C98A3B; font-size:.92rem; color:#86A9B8}
@@ -396,9 +473,9 @@ footer a:hover{text-decoration:underline}
 footer p{margin:4px 0; font-size:.84rem}
 
 /* ---------- a page of plain words ---------- */
-.paper{background:#0B2340 url(sea/room-wall.webp?v=0ab1fe25) center top/192px}
+.paper{background:#0B2340 url(sea/room-wall.webp?v=c8737045) center top/192px}
 .paper header{position:relative; overflow:hidden; padding:26px 20px 74px; text-align:center; background:linear-gradient(180deg,#45D6DE,#12A7C8 30%,#037CB0)}
-.paper header::after{content:""; position:absolute; left:50%; bottom:-1px; width:var(--wide); height:calc(var(--wide)*.05); transform:translateX(-50%); background:url(sea/stack-floor-kelp.webp?v=0ab1fe25) center top/100% auto no-repeat}
+.paper header::after{content:""; position:absolute; left:50%; bottom:-1px; width:var(--wide); height:calc(var(--wide)*.05); transform:translateX(-50%); background:url(sea/stack-floor-kelp.webp?v=c8737045) center top/100% auto no-repeat}
 .paper header img{display:block; width:190px; height:auto; margin:0 auto 14px}
 .paper h1{font-family:var(--letters); font-size:clamp(1.8rem,6vw,2.6rem); line-height:1.1; color:#fff; text-shadow:0 3px 0 rgba(5,24,42,.6)}
 .paper .updated{margin:8px 0 0; font-weight:800; color:#fff; text-shadow:0 1px 4px rgba(2,38,68,.8)}

@@ -42,6 +42,20 @@
   function between(low, high) { return low + Math.random() * (high - low); }
   function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
 
+  // The game's open water, from the surface down, with so much of a water's own
+  // colour in it.
+  var OPEN = [[95, 208, 220], [73, 160, 190], [45, 125, 165], [26, 97, 139]];
+  function pour(pen, wash, share, x, y, wide, tall) {
+    var fill = pen.createLinearGradient(0, y, 0, y + tall);
+    OPEN.forEach(function (stop, n) {
+      fill.addColorStop(n / 3, 'rgb(' + stop.map(function (c, i) {
+        return Math.round(mix(c, wash[i], wash[3] * share));
+      }).join() + ')');
+    });
+    pen.fillStyle = fill;
+    pen.fillRect(x, y, wide, tall);
+  }
+
   // -------------------------------------------------------------- the canvases
 
   // One clock for all of them. A canvas is only drawn while it can be seen,
@@ -293,9 +307,6 @@
   var GAPS = [330, 670], GAP = 206, FAR_ENOUGH = 860;
   // How fast the water goes by whoever is swimming in it.
   var DRIFT = 45;
-  // The game's open water, from the surface down.
-  var OPEN = [[95, 208, 220], [73, 160, 190], [45, 125, 165], [26, 97, 139]];
-
   // One water at a time: fifty metres of it, two gaps to go through, and a bank
   // of bubbles into the next. Where things are is told by how far the boat has
   // come since it got here, so it is the same water however wide the window is.
@@ -389,16 +400,6 @@
       return mix(from.y, to.y, ease(clamp((x - from.x - 80) / (to.x - from.x - 160), 0, 1)));
     }
 
-    function water(pen, wide, here) {
-      var fill = pen.createLinearGradient(0, 0, 0, VIEW), wash = here.wash;
-      OPEN.forEach(function (stop, n) {
-        fill.addColorStop(n / 3, 'rgb(' + stop.map(function (c, i) {
-          return Math.round(mix(c, wash[i], wash[3] * 0.92));
-        }).join() + ')');
-      });
-      pen.fillStyle = fill;
-      pen.fillRect(0, 0, wide, VIEW);
-    }
     // A picture that goes on for ever, and how fast it goes by.
     function strip(pen, across, name, pace, wide, y, tall) {
       var picture = art(name);
@@ -447,7 +448,7 @@
       }
 
       var here = waters[at];
-      water(pen, across, here);
+      pour(pen, here.wash, 0.92, 0, 0, across, VIEW);
       strip(pen, across, 'far-' + here.scene, FAR, 1200, VIEW - SCENE_TALL, SCENE_TALL);
       strip(pen, across, 'middle-' + here.scene, MIDDLE, 864, VIEW - SCENE_TALL, SCENE_TALL);
       strip(pen, across, here.floor, FLOOR, FLOOR_WIDE, VIEW - 112, 112);
@@ -653,14 +654,7 @@
       if (!swimmers) settle(across);
       pen.save();
       pen.scale(scale, scale);
-      var wash = here.wash, fill = pen.createLinearGradient(0, 0, 0, TANK_VIEW);
-      OPEN.forEach(function (stop, n) {
-        fill.addColorStop(n / 3, 'rgb(' + stop.map(function (c, i) {
-          return Math.round(mix(c, wash[i], wash[3] * 0.7));
-        }).join() + ')');
-      });
-      pen.fillStyle = fill;
-      pen.fillRect(0, 0, across, TANK_VIEW);
+      pour(pen, here.wash, 0.7, 0, 0, across, TANK_VIEW);
       var back = art('far-' + here.scene), sand = art(here.floor);
       var broad = Math.max(across, 760), high = broad * 426 / 600;
       if (isHere(back)) pen.drawImage(back, (across - broad) / 2, TANK_VIEW - high, broad, high);
@@ -706,6 +700,9 @@
   window.SWING = SWING;
   window.standCanvas = stand;
   window.Bubbles = Bubbles;
+  window.Swimmer = Swimmer;
+  window.pourSea = pour;
+  window.fetchArt = fetchArt;
   openReef(document.getElementById('reef-life'));
   openWaters(document.getElementById('dive'));
   openTank(document.getElementById('tank'));
