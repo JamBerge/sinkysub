@@ -11,7 +11,7 @@
   var canvas = document.getElementById('stage-hull'), chips = document.getElementById('chips');
   var narrow = window.matchMedia('(max-width: 860px)');
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var filter = -1, current = 0, slots = [], boat = null, bubbles = new window.Bubbles(), time = 0, puffed = 0;
+  var filter = -1, current = 0, slots = [], coin = null, boat = null, bubbles = new window.Bubbles(), time = 0, puffed = 0;
 
   function place(group) {
     var g = groups[group];
@@ -23,12 +23,24 @@
     return hulls.map(function (hull, i) { return i; })
       .filter(function (i) { return filter < 0 || hulls[i].band === filter; });
   }
-  function badge(kind, at) {
-    var one = document.createElement('i');
-    one.className = kind;
-    if (at !== undefined) one.style.setProperty('--i', at);
+  function badge(kind, name) {
+    var one = document.createElement(kind);
+    one.className = name;
     one.setAttribute('aria-hidden', 'true');
     return one;
+  }
+  function medal(at) {
+    var one = badge('i', 'medal');
+    one.style.setProperty('--i', at);
+    return one;
+  }
+  // The coin is made once and kept, since it is always turning.
+  function payment() {
+    if (!coin) {
+      coin = badge('canvas', 'coin');
+      window.spinCoin(coin, 35);
+    }
+    return coin;
   }
   function show(i) {
     var hull = hulls[current = i], list = shown();
@@ -36,8 +48,8 @@
     canvas.setAttribute('aria-label', hull.name);
     name.textContent = hull.name;
     cost.textContent = '';
-    if (hull.medal !== null) cost.append(badge('medal', hull.medal));
-    else if (groups[hull.band].name === 'Atlas') cost.append(badge('coin'));
+    if (hull.medal !== null) cost.append(medal(hull.medal));
+    else if (groups[hull.band].name === 'Atlas') cost.append(payment());
     cost.append(hull.cost);
     where.textContent = place(hull.band);
     count.textContent = (list.indexOf(i) + 1) + ' OF ' + list.length;
