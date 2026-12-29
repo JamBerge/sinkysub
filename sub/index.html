@@ -89,14 +89,14 @@ doesn't send it anywhere.</span> <a id="more" href="/">More about Sinky Sub</a><
 const FRENCH = /^fr/i.test(navigator.language);
 if (FRENCH) {
   const words = {
-    name: "C'est pour toi!",
-    about: "Quelqu'un a dessiné un sous-marin dans Sinky Sub et te l'a envoyé.",
-    how: "Ouvre-le dans le jeu pour le garder dans ton Hangar. Tu n'as pas encore le jeu? "
+    name: "C’est pour toi!",
+    about: "Quelqu’un a dessiné un sous-marin dans Sinky Sub et te l’a envoyé.",
+    how: "Ouvre-le dans le jeu pour le garder dans ton Hangar. Tu n’as pas encore le jeu? "
       + "Installe-le, puis rouvre le lien.",
     open: "Ouvrir dans Sinky Sub",
-    get: "Télécharger dans l'App\u00A0Store",
+    get: "Télécharger dans l’App\u00A0Store",
     note: "Pour iPhone et iPad. Le dessin est tout entier dans le lien, et cette page ne "
-      + "l'envoie nulle part.",
+      + "l’envoie nulle part.",
     more: "Découvrir Sinky Sub",
   };
   for (const id in words) document.getElementById(id).textContent = words[id];
@@ -1231,7 +1231,7 @@ const code = location.hash.slice(1);
 if (code) {
   Promise.resolve(code).then(read).then(show).catch(() => {
     document.getElementById("about").textContent = FRENCH
-      ? "Quelqu'un t'a envoyé un sous-marin, mais il manque un bout au lien. Demande-lui de te le renvoyer."
+      ? "Quelqu’un t’a envoyé un sous-marin, mais il manque un bout au lien. Demande-lui de te le renvoyer."
       : "This link didn't come through whole. Ask your friend to send it again.";
     document.getElementById("how").hidden = true;
   });

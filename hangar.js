@@ -15,7 +15,7 @@
 
   function place(group) {
     var g = groups[group];
-    if (g.name === 'Atlas') return 'A coin for every full lap of the route';
+    if (g.name === 'Atlas') return 'A coin for every trip around the world';
     if (g.name === 'Hidden') return '';
     return g.from ? g.name + ', from ' + g.from + ' M' : g.name;
   }

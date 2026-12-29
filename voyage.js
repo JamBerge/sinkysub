@@ -313,7 +313,7 @@
     picture('book', inner).className = 'covers';
     var tabs = plan.waters.map(function (here, n) {
       var tab = make('button', 'tab', inner);
-      tab.setAttribute('aria-label', 'The page of ' + here.name);
+      tab.setAttribute('aria-label', 'The page for ' + here.name);
       tab.style.cssText = '--n:' + n + ';top:' + units(8 + TABS * n) + ';z-index:' + (12 - n) +
         ';background-image:url(' + window.fresh('voyage/tabs.webp') + ')';
       tab.addEventListener('click', function () { go(n); });
@@ -423,7 +423,7 @@
       say(kind, id ? plan.animals[id].kind : here.life.length + ' FRIENDS TO MEET');
       back.hidden = !id;
       byId('album-hint').hidden = !!id;
-      byId('album-prev').setAttribute('aria-label', id ? 'The animal before' : 'The water before');
+      byId('album-prev').setAttribute('aria-label', id ? 'The previous animal' : 'The previous water');
       byId('album-next').setAttribute('aria-label', id ? 'The next animal' : 'The next water');
       tabs.forEach(function (tab, n) {
         if (n === next) tab.setAttribute('aria-current', 'true');
